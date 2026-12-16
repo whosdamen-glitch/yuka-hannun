@@ -221,7 +221,7 @@
       if (s && typeof s === 'object') {
         if (/^\d{4}-\d{2}-\d{2}$/.test(s.birth || '')) state.birth = s.birth;
         if (REGION[s.region]) state.region = s.region;
-        if (s.order === 'first' || s.order === 'second') state.order = s.order;
+        if (s.order === 'first' || s.order === 'second' || s.order === 'third') state.order = s.order;
         if (['home', 'daycare0', 'daycare12'].indexOf(s.care) >= 0) state.care = s.care;
         if (s.rota === '2' || s.rota === '3') state.rota = s.rota;
         if (s.jev === 'inact' || s.jev === 'live') state.jev = s.jev;
@@ -306,18 +306,25 @@
   function firstMeet(birth) {
     if (birth < new Date(2024, 0, 1)) return 0;
     if (birth >= new Date(2027, 0, 1)) return 0; // 개편 제도로 대체
-    return state.order === 'first' ? 2000000 : 3000000;
+    return state.order === 'first' ? 2000000 : 3000000; // 둘째·셋째 이상 300만 원
   }
 
+  // 출생 순위 표기
+  var ORDER_LABEL = { first: '첫째', second: '둘째', third: '셋째 이상' };
+
   // 2027년 1월 1일 이후 출생아: 아이맞이지원금 + 아동기본수당 (예정)
+  // 아이맞이지원금 — 첫째 1,000만 · 둘째 1,200만 · 셋째 이상 1,500만 원, 우대지역 500만 원 추가
   function newPlan(birth) {
     if (birth < new Date(2027, 0, 1)) return null;
     var priority = state.region === 'priority' || state.region === 'special';
-    var base = state.order === 'first' ? 10000000 : 12000000;
+    var base = state.order === 'third' ? 15000000 : (state.order === 'second' ? 12000000 : 10000000);
     var grant = base + (priority ? 5000000 : 0);
     var baseMonthly = priority ? 300000 : 200000;
     var monthly01 = baseMonthly + (state.care === 'home' ? 300000 : 0);
-    return { grant: grant, baseMonthly: baseMonthly, monthly01: monthly01, priority: priority };
+    return {
+      grant: grant, base: base, orderLabel: ORDER_LABEL[state.order] || '첫째',
+      baseMonthly: baseMonthly, monthly01: monthly01, priority: priority
+    };
   }
 
   // 일정 행 → 실제 날짜
@@ -533,10 +540,11 @@
       el.totalHeading.textContent = '태어나면 받게 되는 지원금 (예정)';
       el.totalCash.textContent = won(np.grant);
       el.totalBreakdown.innerHTML =
-        '<li><span>아이맞이지원금 (1년간 분기 지급)</span><b>' + won(np.grant) + '</b></li>' +
+        '<li><span>아이맞이지원금 · ' + np.orderLabel + (np.priority ? ' · 우대지역 가산 포함' : '') +
+          ' (1년간 분기 지급)</span><b>' + won(np.grant) + '</b></li>' +
         '<li><span>아동기본수당 (0~1세 월)</span><b>' + won(np.monthly01) + '</b></li>' +
         '<li><span>아동기본수당 (2세 이후 월)</span><b>' + won(np.baseMonthly) + '</b></li>' +
-        '<li class="soon"><span>2027년 7월 시행 예정 제도입니다</span><b>예상</b></li>';
+        '<li class="soon"><span>2027.1.1 이후 출생아 · 2027.7 시행 예정</span><b>예상</b></li>';
       return;
     }
     el.totalHeading.textContent = '태어나서 24개월까지';
@@ -613,10 +621,11 @@
   function renderKv(birth, pb, ca, fm, np, age) {
     var unborn = age.totalDays < 0;
     if (np) {
-      el.moneyKv.innerHTML = kvRow('아이맞이지원금 (예정)', won(np.grant), true) +
+      el.moneyKv.innerHTML = kvRow('아이맞이지원금 (예정)', won(np.grant), true,
+          np.orderLabel + (np.priority ? ' · 우대지역 500만 원 추가' : '') + ' · 1년간 분기 4회') +
         kvRow('아동기본수당 0~1세 (월, 예정)', won(np.monthly01), true, '가정양육 가산 포함') +
         kvRow('아동기본수당 2세 이후 (월, 예정)', won(np.baseMonthly), false, '현금 50% + 상품권 50%') +
-        kvRow('적용 시점', '2027.7.1 이후', false, '법 개정 심사 중');
+        kvRow('적용 시점', '2027.1.1 이후 출생아 소급 적용', false, '2027.7 시행 · 세부 법개정 심사 중');
       return;
     }
     var cur = pb.cur;
@@ -698,7 +707,7 @@
   function updateSummaries() {
     var regionTxt = { metro: '수도권', nonmetro: '비수도권', priority: '인구감소(우대)', special: '인구감소(특별)' };
     var careTxt = { home: '가정양육', daycare0: '어린이집', daycare12: '첫돌부터 어린이집' };
-    var orderTxt = state.order === 'first' ? '첫째' : '둘째 이상';
+    var orderTxt = ORDER_LABEL[state.order] || '첫째';
     if (el.condSummary) {
       el.condSummary.textContent = regionTxt[state.region] + ' · ' + orderTxt + ' · ' + careTxt[state.care];
     }

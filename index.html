@@ -36,8 +36,11 @@
       본인 게시자 ID로 바꿉니다. (사이트 전체에 1번만 있으면 됩니다)
    2) 광고를 넣고 싶은 자리의 <div class="ad-slot"> 안에
       애드센스에서 받은 <ins class="adsbygoogle" ...> 코드를 붙여 넣습니다.
-   3) 광고가 붙으면 .ad-slot 의 'placeholder' 표시는 자동으로 가려집니다.
-      (CSS: .ad-slot:has(ins.adsbygoogle){...} 대신 .ad-slot.is-filled 사용)
+   3) 광고를 켤 때는 해당 div 에 is-active 클래스를 붙입니다(지금은 승인 전이라
+      is-active 가 없는 .ad-slot 은 CSS에서 숨겨 둡니다).
+      <div class="ad-slot is-active" data-slot="1">
+   4) 광고가 붙으면 .ad-slot 의 'placeholder' 표시는 is-filled 로 가려집니다.
+      <div class="ad-slot is-active is-filled" data-slot="1">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
   ─────────────────────────────────────────────────────────────
 -->
@@ -196,7 +199,8 @@
               <label for="order">출생 순위</label>
               <select id="order" name="order">
                 <option value="first">첫째</option>
-                <option value="second">둘째 이상</option>
+                <option value="second">둘째</option>
+                <option value="third">셋째 이상</option>
               </select>
             </div>
             <div class="field">
