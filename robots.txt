@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://whosdamen-glitch.github.io/yuka-hannun/sitemap.xml

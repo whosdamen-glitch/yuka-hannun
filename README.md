@@ -1,0 +1,127 @@
+# 육아한눈 — 아기 월령·예방접종·검진·육아수당 계산기
+
+후즈(whosdaman.cafe24.com)의 육아 디지털 상품과 이어지는 **검색 유입형 무료 웹 계산기** 1호입니다.
+빌드 도구·서버·외부 라이브러리 없이 HTML/CSS/JS만으로 동작하며, 정적 호스팅에 그대로 올리면 됩니다.
+
+- 기준일: 2026년 12월 16일 (부모급여·아동수당·첫만남이용권 / 질병관리청 표준예방접종일정표 2026 / 국민건강보험공단 영유아 건강검진)
+- 2027년 1월 1일 이후 출생아는 개편 예정 제도(아이맞이지원금·아동기본수당)를 예상치로 함께 표시
+
+## 파일 구성
+
+| 파일 | 역할 |
+| --- | --- |
+| `index.html` | 메인 계산기 (월령·육아수당·다음 일정·접종/검진 표·FAQ) |
+| `style.css` | 전체 스타일 (모바일 우선, 600px 이하에서 표가 카드형으로 바뀜) |
+| `app.js` | 계산 로직 + 일정 데이터 + 화면 렌더링 |
+| `guide.html` | SEO용 콘텐츠 페이지 — 2026 육아수당·표준예방접종일정표 총정리 |
+| `privacy.html` | 개인정보처리방침 (애드센스 심사 대응, 쿠키·제3자 광고 고지 포함) |
+| `robots.txt`, `sitemap.xml` | 검색엔진 수집용 |
+| `assets/favicon.svg` | 파비콘 |
+| `assets/og-cover.png` | SNS 공유 이미지 (1200×630) |
+| `assets/whoz-record-cover.png` | 후즈 육아 기록지 표지 (배너 이미지) |
+| `assets/_og.html` | OG 이미지 생성용 원본 (배포 시 삭제해도 됨) |
+
+## 로컬에서 확인하기
+
+`index.html`을 브라우저로 열면 바로 동작합니다. (fetch를 쓰지 않아 file:// 에서도 계산이 됩니다.)
+로컬 서버로 보고 싶다면 이 폴더에서:
+
+```bash
+python3 -m http.server 8000
+# 브라우저에서 http://localhost:8000
+```
+
+## 배포하기 (유지비 0원)
+
+### 1) Cloudflare Pages (추천 — 무료, 도메인 연결·HTTPS 자동)
+
+1. https://dash.cloudflare.com → Workers & Pages → Create → Pages → **Upload assets**
+2. 프로젝트 이름을 `yuka-hannun` 으로 만들고 이 폴더의 파일을 통째로 업로드
+3. 배포되면 `https://yuka-hannun.pages.dev` 주소가 생깁니다
+4. 이후 수정할 때는 같은 화면의 **Create new deployment** 로 폴더를 다시 올리면 됩니다
+   (GitHub 저장소와 연결하면 커밋할 때마다 자동 배포됩니다)
+
+### 2) GitHub Pages (무료)
+
+```bash
+cd web-tools/baby-care-calculator
+git init && git add . && git commit -m "add yuka-hannun calculator"
+git branch -M main
+git remote add origin https://github.com/<계정>/yuka-hannun.git
+git push -u origin main
+```
+저장소 → Settings → Pages → Source: **Deploy from a branch** → `main` / `/ (root)` → Save.
+1~2분 뒤 `https://<계정>.github.io/yuka-hannun/` 에서 열립니다.
+(하위 경로 배포라도 모든 링크가 상대경로라 그대로 동작합니다.)
+
+## 배포 후 반드시 바꿀 것 (4곳)
+
+`sitemap.xml`의 주석 안내와 함께, 실제 주소로 바꿔 주세요. 현재는 `https://yuka-hannun.pages.dev/` 로 들어가 있습니다.
+
+1. `index.html` — `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image`, JSON-LD의 `url`
+2. `guide.html` — `canonical`, `og:url`, `og:image`, JSON-LD의 `mainEntityOfPage`
+3. `privacy.html` — `canonical`
+4. `sitemap.xml`, `robots.txt` — `<loc>` 3개와 Sitemap 주소
+
+검색 한 번으로 바꾸려면:
+
+```bash
+grep -rl "yuka-hannun.pages.dev" . | xargs sed -i 's|https://yuka-hannun.pages.dev|https://실제도메인|g'
+```
+
+## 애드센스 넣기
+
+1. 애드센스에서 사이트를 추가하고 받은 게시자 ID(`ca-pub-…`)로 `index.html` 상단 주석 안의 `<script>` 한 줄을 살립니다.
+   (주석 처리된 코드가 그대로 들어 있습니다 — 주석을 풀고 ID만 바꾸면 됩니다.)
+2. 광고를 넣을 자리는 `class="ad-slot"` 인 `div` 3곳입니다 (`data-slot="1"`, `"2"`, `guide.html`의 `"g1"`, `"g2"`).
+   애드센스에서 만든 `<ins class="adsbygoogle" …>` 코드를 그 div 안에 붙여 넣고, 끝에
+   `<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>` 를 추가합니다.
+3. 광고가 붙으면 안내 문구를 지우고 해당 div에 `is-filled` 클래스를 넣어 주세요.
+   (`<div class="ad-slot is-filled">`)
+4. `ads.txt` 는 애드센스가 알려 주는 한 줄(`google.com, pub-XXXX, DIRECT, f08c47fec0942fa0`)을 이 폴더에 `ads.txt` 로 저장하면 됩니다.
+
+## 도메인 비용 (선택)
+
+| 항목 | 비용 |
+| --- | --- |
+| 호스팅 (Cloudflare Pages / GitHub Pages) | 0원 |
+| `*.pages.dev`, `*.github.io` 기본 주소 | 0원 |
+| `.com` / `.kr` 도메인 | 연 1만~2만 원대 (등록기관·이벤트에 따라 다름) |
+| Cloudflare를 등록기관으로 쓸 경우 `.com` | 원가 판매라 대체로 연 1만 원대 초반 |
+| HTTPS 인증서 | 무료 (자동) |
+
+도메인을 사면 Cloudflare Pages → Custom domains 에서 연결만 하면 됩니다. (DNS만 Cloudflare로 옮기면 됩니다.)
+
+## 해마다 갱신할 숫자 (app.js 상단)
+
+```js
+var REGION = { metro:{amount:100000}, nonmetro:{amount:105000}, priority:{amount:110000}, special:{amount:120000} };
+var PARENT_BENEFIT = { m0: 1000000, m1: 500000 };   // 부모급여 0세·1세
+var DAYCARE_FEE    = { m0: 584000,  m1: 515000  };   // 영유아보육료 단가
+function allowanceCap(year){ ... }                    // 아동수당 지급 연령 상한
+```
+접종 일정은 `VACCINES`, 검진은 `CHECKS` 배열에서 수정합니다. 금액이 바뀐 해에는 이 값들과
+화면의 "2026년 기준" 표기, `guide.html`의 표를 함께 고쳐 주세요.
+
+## 동작 확인 기록
+
+2026-12-16, Chromium(Playwright)로 아래를 확인했습니다.
+
+- 생년월일 입력 → 월령·수당·다음 일정·접종/검진 표가 즉시 갱신 (콘솔 오류 0건)
+- 부모급여 24개월 1,800만 원, 아동수당 156개월, 첫만남이용권 200만 원 계산 일치
+- 어린이집(첫돌부터) 선택 시 부모급여 24개월 1,200만 원으로 차액 반영
+- 어린이집(출생부터) 선택 시 부모급여 4,992,000원 + 보육료 바우처 13,008,000원
+- 인구감소 특별지역·둘째: 아동수당 24개월 2,880,000원
+- 체크박스 완료 표시·진행률·새로고침 후 유지(localStorage)·탭 전환·지난 일정 숨기기·입력 지우기·결과 복사·인쇄 동작
+- 320 / 390 / 768 / 1280px 에서 가로 스크롤 없음 (600px 이하에서 일정표가 카드형으로 전환)
+- guide.html / privacy.html: 깨진 내부 링크 0건, 콘솔 오류 0건
+
+### 테스트 스크립트 (다시 돌려 볼 때)
+
+`../_test-shots/run_test.py`(계산값·레이아웃), `test2.py`(체크·저장·탭·복사·인쇄), `shots.py`(구역별 스크린샷).
+Playwright와 Chromium이 필요합니다.
+
+```bash
+pip3 install playwright && python3 -m playwright install chromium   # 최초 1회
+python3 ../_test-shots/run_test.py
+```
