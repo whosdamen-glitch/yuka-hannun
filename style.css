@@ -759,3 +759,81 @@ h2{
 @media (min-width:1020px){
   .tool-grid{grid-template-columns:repeat(3,1fr)}
 }
+
+/* ============================================================
+   2026년 귀속 연말정산 계산기 (tax.html)
+   ============================================================ */
+
+/* 계산 과정 목록 */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.steps li{
+  display:flex;justify-content:space-between;gap:14px;align-items:baseline;
+  padding:9px 0;border-bottom:1px dashed var(--line);
+}
+.steps li span{font-size:14px;color:var(--ink-soft);min-width:0}
+.steps li span small{display:block;font-size:11.5px;color:var(--ink-dim);font-weight:500;line-height:1.45}
+.steps li b{font-size:14.5px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.steps li.is-total{border-bottom:0;border-top:1px solid var(--line-strong);margin-top:4px;padding-top:12px}
+.steps li.is-total span{color:var(--ink);font-weight:800}
+.steps li.is-total b{color:var(--sage-deep);font-size:17px;font-weight:850}
+
+/* 카드 한도 미터 */
+.meter-text{
+  margin:0 0 9px;font-size:13.5px;font-weight:700;color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+#meterBar > span{background:var(--sage-mid)}
+
+/* 체크카드 전환 안내 */
+.sim-msg{
+  margin:14px 0 0;padding:12px 14px;font-size:13.5px;color:var(--ink-soft);line-height:1.65;
+  background:var(--sage-soft);border:1px solid #CFE3D6;border-radius:var(--r-md);
+}
+.sim-msg b{color:var(--sage-deep)}
+
+/* 공제를 다 받지 못했을 때 */
+.notice-inline{
+  margin-top:12px;padding:11px 13px;font-size:12.5px;color:#7A3E22;line-height:1.65;
+  background:var(--peach-soft);border:1px solid #F2D6C6;border-radius:var(--r-md);
+}
+.notice-inline b{color:var(--peach)}
+
+/* 공제액 0원 행 */
+.months tr.is-dim td{color:var(--ink-dim)}
+.months tr.is-dim td b{color:var(--ink-soft);font-weight:600}
+
+/* 읽을거리 카드(링크 없는 카드) */
+.tool-card-static{cursor:default}
+.tool-card-static:hover{border-color:var(--line);transform:none;box-shadow:var(--shadow-sm)}
+.tool-card-static b{font-size:15.5px}
+
+/* 문서 링크 한 줄 */
+.doc-links{margin-top:16px}
+.doc-links .fine a{font-weight:700}
+
+/* 이미지 없는 프로모 */
+.promo-planner{grid-template-columns:minmax(0,1fr) !important}
+.promo-planner .promo-body{max-width:46em}
+.promo-planner .promo-body h2{font-size:clamp(20px,3.2vw,26px)}
+
+/* 테두리 있는 표 (문서 밖에서도) */
+.plain.plain-bordered{border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:#fff}
+.plain.plain-bordered th,.plain.plain-bordered td{padding:11px 12px}
+@media (max-width:600px){
+  .plain.plain-bordered{font-size:12.5px}
+  .plain.plain-bordered th,.plain.plain-bordered td{padding:9px 8px}
+}
+
+/* 인쇄 */
+@media print{
+  .steps li{padding:4px 0}
+  .sim-msg,.notice-inline{background:none;border:1px solid #ccc}
+  #cardsim .bar{display:none}
+}
+
+/* 연말정산 폼 버튼 폭 정리 */
+#calc .calc-actions .btn-ghost{flex:0 0 auto;font-size:14.5px;padding:14px 16px}
+@media (max-width:419px){
+  #calc .calc-actions{gap:8px}
+  #calc .calc-actions .btn{flex:1 1 100%;font-size:15px}
+}
