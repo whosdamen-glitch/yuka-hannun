@@ -404,6 +404,7 @@
       el.emptyHint.hidden = false;
       renderTables([], []);
       renderProgress([], []);
+      renderPicks(null);
       return;
     }
     el.results.hidden = false;
@@ -424,6 +425,25 @@
     renderTables(vacs, chks);
     renderProgress(vacs, chks);
     renderKv(birth, pb, ca, fm, np, age);
+    renderPicks(age.months);
+  }
+
+  /* 월령별 준비물 — 지금 단계 카드 강조 */
+  function renderPicks(months) {
+    var bands = $$('.pick-band');
+    if (!bands.length) return;
+    var key = null;
+    if (typeof months === 'number') {
+      if (months <= 6) key = '0';
+      else if (months <= 12) key = '7';
+      else if (months <= 24) key = '13';
+    }
+    bands.forEach(function (band) {
+      var on = key !== null && band.getAttribute('data-band') === key;
+      band.classList.toggle('is-now', on);
+      var chip = band.querySelector('.pick-now');
+      if (chip) chip.hidden = !on;
+    });
   }
 
   function renderAge(birth, age) {
