@@ -6,6 +6,8 @@
 - 기준일: 2026년 12월 16일 (부모급여·아동수당·첫만남이용권 / 질병관리청 표준예방접종일정표 2026 / 국민건강보험공단 영유아 건강검진)
 - 2027년 1월 1일 이후 출생아는 개편 예정 제도(아이맞이지원금·아동기본수당)를 예상치로 함께 표시
 
+**배포 주소:** <https://whosdamen-glitch.github.io/yuka-hannun/> — GitHub Pages(공개 저장소 `whosdamen-glitch/yuka-hannun`, `main` 브랜치 `/ (root)`, 유지비 0원·HTTPS 자동)
+
 ## 파일 구성
 
 | 파일 | 역할 |
@@ -33,7 +35,22 @@ python3 -m http.server 8000
 
 ## 배포하기 (유지비 0원)
 
-### 1) Cloudflare Pages (추천 — 무료, 도메인 연결·HTTPS 자동)
+### 현재: GitHub Pages (0원)
+
+- 저장소: <https://github.com/whosdamen-glitch/yuka-hannun> (Public)
+- 설정: Settings → Pages → Source **Deploy from a branch** → `main` / `/ (root)`
+- 주소: <https://whosdamen-glitch.github.io/yuka-hannun/> (1~2분 안에 빌드, HTTPS 자동)
+- `.nojekyll` 이 있어 Jekyll 처리 없이 파일이 그대로 올라갑니다. 하위 경로 배포지만 모든 링크가 상대경로라 그대로 동작합니다.
+
+수정한 내용을 올릴 때:
+
+```bash
+cd web-tools/baby-care-calculator
+git add . && git commit -m "update yuka-hannun"
+git push origin main      # push 하면 GitHub Pages가 자동으로 다시 빌드합니다
+```
+
+### 대안: Cloudflare Pages (무료)
 
 1. https://dash.cloudflare.com → Workers & Pages → Create → Pages → **Upload assets**
 2. 프로젝트 이름을 `yuka-hannun` 으로 만들고 이 폴더의 파일을 통째로 업로드
@@ -41,22 +58,9 @@ python3 -m http.server 8000
 4. 이후 수정할 때는 같은 화면의 **Create new deployment** 로 폴더를 다시 올리면 됩니다
    (GitHub 저장소와 연결하면 커밋할 때마다 자동 배포됩니다)
 
-### 2) GitHub Pages (무료)
+## 다른 도메인으로 옮길 때 바꿀 것 (4곳)
 
-```bash
-cd web-tools/baby-care-calculator
-git init && git add . && git commit -m "add yuka-hannun calculator"
-git branch -M main
-git remote add origin https://github.com/<계정>/yuka-hannun.git
-git push -u origin main
-```
-저장소 → Settings → Pages → Source: **Deploy from a branch** → `main` / `/ (root)` → Save.
-1~2분 뒤 `https://<계정>.github.io/yuka-hannun/` 에서 열립니다.
-(하위 경로 배포라도 모든 링크가 상대경로라 그대로 동작합니다.)
-
-## 배포 후 반드시 바꿀 것 (4곳)
-
-`sitemap.xml`의 주석 안내와 함께, 실제 주소로 바꿔 주세요. 현재는 `https://yuka-hannun.pages.dev/` 로 들어가 있습니다.
+지금은 `https://whosdamen-glitch.github.io/yuka-hannun/` 가 모든 파일에 반영되어 있습니다. 도메인을 새로 붙일 때는 아래 4곳을 바꿉니다.
 
 1. `index.html` — `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image`, JSON-LD의 `url`
 2. `guide.html` — `canonical`, `og:url`, `og:image`, JSON-LD의 `mainEntityOfPage`
