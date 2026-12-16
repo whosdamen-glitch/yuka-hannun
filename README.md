@@ -7,7 +7,7 @@
 - 2027년 1월 1일 이후 출생아는 개편 예정 제도(아이맞이지원금·아동기본수당)를 예상치로 함께 표시
 - 2026년 추가: 육아휴직급여·6+6 부모육아휴직제 계산기(`leave.html`), 어린이집 보육료·가정양육수당 비교 계산기(`nursery.html`), 2026년 귀속 연말정산 자녀·카드·의료비 공제 계산기(`tax.html`), 실손보험 청구액·의료비 세액공제 계산기(`medical.html`)
 
-**배포 주소:** <https://whosdamen-glitch.github.io/yuka-hannun/> — GitHub Pages(공개 저장소 `whosdamen-glitch/yuka-hannun`, `main` 브랜치 `/ (root)`, 유지비 0원·HTTPS 자동)
+**배포 주소:** <https://yukahannun.com/> — GitHub Pages(공개 저장소 `whosdamen-glitch/yuka-hannun`, `main` 브랜치 `/ (root)`, 유지비 0원·HTTPS 자동)
 
 ## 파일 구성
 
@@ -48,7 +48,7 @@ python3 -m http.server 8000
 
 - 저장소: <https://github.com/whosdamen-glitch/yuka-hannun> (Public)
 - 설정: Settings → Pages → Source **Deploy from a branch** → `main` / `/ (root)`
-- 주소: <https://whosdamen-glitch.github.io/yuka-hannun/> (1~2분 안에 빌드, HTTPS 자동)
+- 주소: <https://yukahannun.com/> (1~2분 안에 빌드, HTTPS 자동)
 - `.nojekyll` 이 있어 Jekyll 처리 없이 파일이 그대로 올라갑니다. 하위 경로 배포지만 모든 링크가 상대경로라 그대로 동작합니다.
 
 수정한 내용을 올릴 때:
@@ -69,7 +69,7 @@ git push origin main      # push 하면 GitHub Pages가 자동으로 다시 빌�
 
 ## 다른 도메인으로 옮길 때 바꿀 것 (5곳)
 
-지금은 `https://whosdamen-glitch.github.io/yuka-hannun/` 가 모든 파일에 반영되어 있습니다. 도메인을 새로 붙일 때는 아래 4곳을 바꿉니다.
+지금은 `https://yukahannun.com/` 가 모든 파일에 반영되어 있습니다. 도메인을 새로 붙일 때는 아래 4곳을 바꿉니다.
 
 1. `index.html` — `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image`, JSON-LD의 `url`
 2. `guide.html` — `canonical`, `og:url`, `og:image`, JSON-LD의 `mainEntityOfPage`

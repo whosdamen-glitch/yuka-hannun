@@ -686,7 +686,7 @@
       '· 이번 달 육아수당 ' + won(((pb.cur && pb.cur.cash) || 0) + ca.amount),
       '· 24개월 현금 합계 ' + won(pb.total + ca.first24),
       next ? '· 다음 일정 ' + next.name + ' ' + (next.dose || '') + ' ' + ymd(next.start) : '',
-      'https://whosdamen-glitch.github.io/yuka-hannun/'
+      'https://yukahannun.com/'
     ];
     return lines.filter(Boolean).join('\n');
   }
