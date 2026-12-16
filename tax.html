@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 연말정산 계산기 · 자녀·카드·의료비 공제로 얼마 돌려받나 | 육아한눈</title>
+<meta name="description" content="총급여와 자녀 수, 카드·현금영수증·의료비·교육비 사용액만 넣으면 2026년 귀속 연말정산(2027년 1~2월 정산) 예상 결정세액과 절세 효과가 바로 나옵니다. 자녀세액공제(만 9세 이상), 카드 공제 한도(자녀 1명 350만·2명 400만), 6세 이하 의료비 무한도, 체크카드 전환 시 추가 절세액까지 한 화면에.">
+<meta name="keywords" content="2026 연말정산 계산기, 연말정산 미리보기, 자녀세액공제, 신용카드 소득공제, 체크카드 소득공제, 전통시장 대중교통 공제, 의료비 세액공제, 교육비 세액공제, 연금계좌 세액공제, 출산세액공제, 맞벌이 연말정산, 보육수당 비과세, 2026년 귀속">
+<meta name="author" content="후즈">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#F9F6EE">
+<link rel="canonical" href="https://whosdamen-glitch.github.io/yuka-hannun/tax.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="육아한눈">
+<meta property="og:title" content="2026 연말정산 계산기 · 자녀·카드·의료비 공제">
+<meta property="og:description" content="총급여와 카드·의료비·자녀 수만 넣으면 예상 결정세액과 절세 효과, 체크카드 전환 시 추가 절세액까지 바로 나옵니다. 2026년 귀속 기준.">
+<meta property="og:url" content="https://whosdamen-glitch.github.io/yuka-hannun/tax.html">
+<meta property="og:image" content="https://whosdamen-glitch.github.io/yuka-hannun/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 연말정산 계산기 · 자녀·카드·의료비 공제">
+<meta name="twitter:description" content="총급여와 카드·의료비만 넣으면 예상 결정세액·절세 효과·체크카드 전환 팁까지. 2026년 귀속 기준.">
+<meta name="twitter:image" content="https://whosdamen-glitch.github.io/yuka-hannun/assets/og-cover.png">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="style.css">
+
+<!--
+  ─────────────────────────────────────────────────────────────
+   애드센스(Google AdSense) 연결 방법
+   1) 사이트 전체에 1번만 있으면 됩니다(index.html 상단 주석의 <script> 참고).
+   2) 광고를 넣고 싶은 자리의 <div class="ad-slot"> 안에
+      애드센스에서 받은 <ins class="adsbygoogle" ...> 코드를 붙여 넣습니다.
+   3) 광고를 켤 때는 해당 div 에 is-active 클래스를 붙입니다(지금은 승인 전이라
+      is-active 가 없는 .ad-slot 은 CSS에서 숨겨 둡니다).
+  ─────────────────────────────────────────────────────────────
+-->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "2026년 귀속 연말정산 자녀·카드·의료비 공제 계산기",
+      "url": "https://whosdamen-glitch.github.io/yuka-hannun/tax.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "description": "총급여와 자녀 수, 신용카드·체크카드·전통시장·대중교통 사용액, 의료비·교육비·연금계좌 납입액을 넣으면 2026년 귀속 연말정산 예상 결정세액과 항목별 절세 효과, 체크카드 전환 시 추가 절세액을 계산하는 무료 웹 도구.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "후즈",
+        "url": "https://whosdaman.cafe24.com"
+      },
+      "dateModified": "2026-12-17"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2026년 귀속 자녀세액공제, 우리 아이도 대상인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 귀속은 만 9세 이상 자녀가 대상입니다. 다만 2017년생은 부칙으로 빠져서, 실제로는 2016년 12월 31일 이전에 태어난 자녀가 자녀 수에 들어갑니다. 2017년생은 13세가 되는 2030년 귀속부터 다시 대상이 됩니다. 1명 25만 원, 2명 55만 원, 3명 이상은 55만 원에 2명을 넘는 1명당 40만 원을 더합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "신용카드 소득공제는 얼마부터 받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "카드·현금영수증·전통시장·대중교통 사용액 합계가 총급여의 25%를 넘어야 하고, 넘는 금액에만 공제율이 적용됩니다. 총급여 5,000만 원이면 1,250만 원까지는 공제가 없습니다. 공제율은 신용카드 15%, 체크카드·현금영수증 30%, 전통시장·대중교통 40%입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "카드 공제 한도는 자녀가 있으면 늘어나나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 사용분부터 자녀 수에 따라 늘어납니다. 총급여 7,000만 원 이하는 자녀 없음 300만 원, 1명 350만 원, 2명 이상 400만 원이고, 7,000만 원을 넘으면 250만·275만·300만 원입니다. 전통시장·대중교통 사용분은 기본 한도 위에 추가로 인정되어 총급여 7,000만 원 이하 300만 원, 초과 200만 원까지 더 받을 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "체크카드로 바꾸면 세금이 얼마나 줄어드나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "총급여의 25% 문턱을 넘긴 사용액부터 신용카드 15%, 체크카드 30%가 적용되므로, 신용카드 사용분을 체크카드로 옮긴 금액의 15%만큼 소득공제가 늘어납니다. 다만 카드 공제 한도를 이미 채웠다면 늘지 않습니다. 이 계산기는 전환 금액별로 늘어나는 소득공제와 줄어드는 세금을 함께 보여 줍니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "6세 이하 자녀 의료비는 한도가 없나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 본인과 6세 이하 자녀, 65세 이상, 장애인의 의료비는 700만 원 한도 없이 공제됩니다. 다만 총급여의 3%를 넘는 금액부터이고, 실손보험금으로 받은 금액은 빼야 합니다. 미숙아·선천성이상아는 20%, 난임시술비는 30%로 공제율이 더 높습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "실손보험금을 받은 의료비는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "받은 실손보험금과 본인부담상한제 초과환급금은 의료비 지출액에서 빼고 남은 금액만 공제 대상입니다. 의료비 100만 원 중 실손보험금 70만 원을 받았다면 30만 원만 넣어야 합니다. 이 계산기의 의료비 칸에도 실손보험금을 차감한 금액을 넣어 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "맞벌이는 자녀 공제를 누가 받는 게 유리한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "자녀를 기본공제 대상자로 올린 사람이 그 자녀의 자녀세액공제·의료비·교육비·카드 사용액까지 받습니다. 자녀가 둘이면 한 명씩 나눠 올려 각자 공제를 받을 수 있고, 급여가 높은 사람이 무조건 유리한 것은 아니므로 두 사람의 결정세액을 각각 계산해 비교하는 편이 좋습니다. 같은 자녀를 부부가 함께 올리면 나중에 가산세가 붙습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "연금저축은 언제까지 넣어야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 12월 31일까지 입금된 금액만 2026년 귀속에 반영됩니다. 연금저축 600만 원, IRP를 합쳐 900만 원까지 세액공제 대상이고, 총급여 5,500만 원 이하면 15%, 넘으면 12%입니다. 900만 원을 채우면 소득세 135만 원(지방세 포함 148만 5천 원)이 줄어듭니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "보육수당 비과세가 늘었다는데 총급여에 넣나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "넣지 않습니다. 2026년 귀속부터 6세 이하 자녀 1인당 월 20만 원까지 비과세라서 총급여에 포함되지 않습니다. 맞벌이는 각각 받을 수 있고, 자녀가 둘이면 월 40만 원까지 비과세입니다. 계산기의 총급여에는 비과세를 뺀 과세 급여를 넣어 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2026년 12월 2일 국회를 통과한 개정안이 이번 연말정산에 적용되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "적용되지 않습니다. 2027년 1월 1일 시행이라 2027년 귀속 연말정산(2028년 초)부터 반영됩니다. 이 계산기는 2026년 귀속 기준으로, 2026년 12월 16일 국세청이 안내한 2026년 귀속분 개정사항(보육수당 자녀 1인당 20만 원, 카드 한도 자녀 수 상향, 교육비 확대, 자녀세액공제 만 9세)만 반영했습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 급여와 카드 사용액이 서버로 전송되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 모든 계산은 브라우저 안에서만 이루어지고 입력값은 어디에도 전송되지 않습니다. 다시 방문했을 때 편하도록 이 브라우저에만 저장하며, '입력 지우기' 버튼으로 언제든 지울 수 있습니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "육아한눈", "item": "https://whosdamen-glitch.github.io/yuka-hannun/" },
+        { "@type": "ListItem", "position": 2, "name": "2026 연말정산 계산기", "item": "https://whosdamen-glitch.github.io/yuka-hannun/tax.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#calc">본문으로 바로가기</a>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="./" aria-label="육아한눈 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M12 21c0-5 3.2-8.2 8-8.6-.2 4.8-3.4 8-8 8.6Z" fill="currentColor" opacity=".9"/><path d="M12 21c0-5-3.2-8.2-8-8.6.2 4.8 3.4 8 8 8.6Z" fill="currentColor" opacity=".55"/><path d="M12 21V9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-txt">육아한눈<small>후즈</small></span>
+    </a>
+    <nav class="head-nav" aria-label="주요 메뉴">
+      <a href="./">육아수당 계산기</a>
+      <a href="nursery.html">보육료·양육수당</a>
+      <a href="leave.html">육아휴직급여</a>
+      <a href="tax.html" aria-current="page">연말정산</a>
+      <a href="guide.html">총정리</a>
+      <a class="nav-cta" href="https://whosdaman.cafe24.com/surl/P/54?utm_source=yukahannun&utm_medium=nav&utm_campaign=tax" target="_blank" rel="noopener">육아 가계부</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ── 히어로 + 입력 ───────────────────────────────────── -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">2026년 귀속 · 2027년 1~2월 정산 기준</p>
+        <h1>2026 연말정산,<br class="only-pc"> <span class="hl">카드·의료비·자녀</span>로 얼마 돌려받나</h1>
+        <p class="lede">총급여와 가족 조건, 카드·의료비 사용액만 넣으면 <strong>예상 결정세액</strong>과 <strong>항목별 절세 효과</strong>가 바로 나옵니다. <strong>체크카드로 얼마를 옮기면 세금이 얼마 줄어드는지</strong>도 숫자로 보여 드립니다.</p>
+        <p class="hero-src">근거: 소득세법 제47조·제50조·제55조·제59조·제59조의2~4, 조세특례제한법 제126조의2, 2026. 12. 16. 국세청 「연말정산 꼼꼼하게 챙겨서 혜택으로 돌려받으세요」. 2026. 12. 2. 개정안은 2027년 시행이라 이번 정산에는 들어가지 않습니다. <a href="#sources">출처 보기</a></p>
+        <ul class="hero-points">
+          <li>
+            <span class="hp-i" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M5 10.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span><b>결정세액까지</b> 근로소득공제·기본세율·근로소득세액공제를 그대로</span>
+          </li>
+          <li>
+            <span class="hp-i" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M5 10.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span><b>항목별 절세액</b> 카드·의료비·교육비·연금이 각각 얼마인지</span>
+          </li>
+          <li>
+            <span class="hp-i" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M5 10.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span><b>체크카드 전환</b> 옮길 금액과 줄어드는 세금을 함께</span>
+          </li>
+        </ul>
+      </div>
+
+      <form class="calc-card" id="calc" novalidate>
+        <div class="field">
+          <label for="gross">2026년 총급여 (비과세 제외)</label>
+          <div class="money-input">
+            <input type="text" inputmode="numeric" id="gross" name="gross" placeholder="예: 52,000,000" autocomplete="off" aria-describedby="gross-help">
+            <span class="unit" aria-hidden="true">원</span>
+          </div>
+          <p class="help" id="gross-help">2026년 원천징수영수증의 총급여입니다. 식대·보육수당 같은 비과세는 빠진 금액이에요.</p>
+        </div>
+
+        <details class="more">
+          <summary>가족 조건 <span class="sum-val" id="famSummary">자녀 0명</span></summary>
+          <div class="field-row">
+            <div class="field">
+              <label for="children">자녀 수</label>
+              <select id="children" name="children">
+                <option value="0">0명</option>
+                <option value="1">1명</option>
+                <option value="2">2명</option>
+                <option value="3">3명</option>
+                <option value="4">4명</option>
+                <option value="5">5명</option>
+                <option value="6">6명 이상</option>
+              </select>
+              <p class="help">20세 이하 자녀·손자녀. 1명당 150만 원 소득공제</p>
+            </div>
+            <div class="field">
+              <label for="childEligible">자녀세액공제 대상</label>
+              <select id="childEligible" name="childEligible">
+                <option value="0">0명</option>
+              </select>
+              <p class="help">만 9세 이상 (2017년생 제외)</p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="birth">2026년에 출산·입양한 자녀</label>
+            <select id="birth" name="birth">
+              <option value="0">없음</option>
+              <option value="1">첫째 (세액공제 30만 원)</option>
+              <option value="2">둘째 (세액공제 50만 원)</option>
+              <option value="3">셋째 이상 (세액공제 70만 원)</option>
+            </select>
+            <p class="help">나이 순서가 아니라 출산·입양 신고 순서 기준입니다.</p>
+          </div>
+          <div class="toggle-group">
+            <label class="toggle-card">
+              <input type="checkbox" id="spouseNoIncome">
+              <span class="tc-body"><b>배우자 소득 없음</b><small>배우자를 기본공제 대상(150만 원)으로 올립니다. 맞벌이는 끄세요.</small></span>
+            </label>
+            <label class="toggle-card">
+              <input type="checkbox" id="under6">
+              <span class="tc-body"><b>6세 이하 자녀가 있어요</b><small>자녀 의료비 700만 원 한도가 사라집니다</small></span>
+            </label>
+          </div>
+        </details>
+
+        <details class="more">
+          <summary>카드·현금영수증 사용액 <span class="sum-val" id="cardSummary">입력 없음</span></summary>
+          <div class="field-row">
+            <div class="field">
+              <label for="credit">신용카드</label>
+              <div class="money-input">
+                <input type="text" inputmode="numeric" id="credit" name="credit" placeholder="0" autocomplete="off">
+                <span class="unit" aria-hidden="true">원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="debit">체크카드·현금영수증</label>
+              <div class="money-input">
+                <input type="text" inputmode="numeric" id="debit" name="debit" placeholder="0" autocomplete="off">
+                <span class="unit" aria-hidden="true">원</span>
+              </div>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="market">전통시장</label>
+              <div class="money-input">
+                <input type="text" inputmode="numeric" id="market" name="market" placeholder="0" autocomplete="off">
+                <span class="unit" aria-hidden="true">원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="transit">대중교통</label>
+              <div class="money-input">
+                <input type="text" inputmode="numeric" id="transit" name="transit" placeholder="0" autocomplete="off">
+                <span class="unit" aria-hidden="true">원</span>
+              </div>
+            </div>
+          </div>
+          <p class="help">2026년 1~12월 사용액(국외 사용 제외). 전통시장·대중교통은 신용카드로 긁었어도 여기에 따로 넣어 주세요. 그 금액은 40%로 계산합니다.</p>
+        </details>
+
+        <details class="more">
+          <summary>의료비·교육비 <span class="sum-val" id="careSummary">입력 없음</span></summary>
+          <div class="field">
+            <label for="medical">의료비 (실손보험금 차감 후)</label>
+            <div class="money-input">
+              <input type="text" inputmode="numeric" id="medical" name="medical" placeholder="0" autocomplete="off">
+              <span class="unit" aria-hidden="true">원</span>
+            </div>
+            <p class="help">총급여의 3%를 넘는 금액의 15%. 실손보험금을 받았다면 그만큼 빼 주세요.</p>
+          </div>
+          <div class="field">
+            <label for="education">자녀 교육비 (취학 전·초중고)</label>
+            <div class="money-input">
+              <input type="text" inputmode="numeric" id="education" name="education" placeholder="0" autocomplete="off">
+              <span class="unit" aria-hidden="true">원</span>
+            </div>
+            <p class="help">자녀 1명당 300만 원 한도(대학생 900만 원). 9세 미만·초2 이하 예능학원·체육시설도 포함됩니다.</p>
+          </div>
+        </details>
+
+        <details class="more">
+          <summary>연금계좌·보장성보험 <span class="sum-val" id="saveSummary">입력 없음</span></summary>
+          <div class="field">
+            <label for="pension">연금저축·IRP 납입액</label>
+            <div class="money-input">
+              <input type="text" inputmode="numeric" id="pension" name="pension" placeholder="0" autocomplete="off">
+              <span class="unit" aria-hidden="true">원</span>
+            </div>
+            <p class="help">12월 31일까지 입금된 금액. 연금저축만이면 600만 원까지 공제됩니다.</p>
+          </div>
+          <div class="toggle-group">
+            <label class="toggle-card">
+              <input type="checkbox" id="pensionIrp">
+              <span class="tc-body"><b>IRP·DC형 추가납입 포함</b><small>합산 900만 원까지 공제 한도가 늘어납니다</small></span>
+            </label>
+          </div>
+          <div class="field">
+            <label for="insurance">보장성보험료 <span class="opt">선택</span></label>
+            <div class="money-input">
+              <input type="text" inputmode="numeric" id="insurance" name="insurance" placeholder="0" autocomplete="off">
+              <span class="unit" aria-hidden="true">원</span>
+            </div>
+            <p class="help">연 100만 원 한도로 12% 세액공제. 자녀 보장성보험은 기본공제에 올린 사람이 받습니다.</p>
+          </div>
+        </details>
+
+        <div class="calc-actions">
+          <button type="submit" class="btn btn-primary">예상 세액 계산</button>
+          <button type="button" class="btn btn-ghost" id="demoBtn">예시 값</button>
+          <button type="button" class="btn btn-ghost" id="reset">입력 지우기</button>
+        </div>
+        <p class="privacy-note">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true"><path d="M6 10V8a6 6 0 1 1 12 0v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><rect x="4" y="10" width="16" height="11" rx="2.5" stroke="currentColor" stroke-width="1.7"/></svg>
+          급여·카드 사용액은 서버로 보내지 않고 이 브라우저 안에서만 계산합니다.
+        </p>
+      </form>
+
+      <div class="empty-hint" id="emptyHint">
+        <p>총급여를 넣으면 예상 결정세액과 절세 효과가 바로 나타납니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 결과 ────────────────────────────────────────────── -->
+  <section class="results" id="results" aria-live="polite" hidden>
+    <div class="wrap">
+      <div class="dash">
+        <article class="card card-money">
+          <h2 class="card-h">예상 결정세액 <span class="chip">2026년 귀속</span></h2>
+          <p class="big-num money" id="decidedTax">—</p>
+          <p class="big-sub" id="decidedSub">—</p>
+          <p class="fine">1년 동안 회사가 미리 뗀 세금(기납부세액)과의 차이만큼 돌려받거나 더 냅니다. 여기서는 결정세액만 보여 드립니다.</p>
+        </article>
+
+        <article class="card card-total">
+          <h2 class="card-h">이 공제로 아낀 세금</h2>
+          <p class="big-num" id="savingTotal">—</p>
+          <p class="big-sub" id="savingSub">—</p>
+          <div class="bar" aria-hidden="true"><div id="savingBar"></div></div>
+          <ul class="legend" id="savingLegend"></ul>
+        </article>
+
+        <article class="card">
+          <h2 class="card-h">소득공제 합계</h2>
+          <p class="big-num" id="incomeTotal">—</p>
+          <p class="big-sub" id="incomeSub">—</p>
+          <ul class="mini-list" id="incomeList"></ul>
+        </article>
+
+        <article class="card">
+          <h2 class="card-h">세액공제 합계</h2>
+          <p class="big-num" id="taxCreditTotal">—</p>
+          <p class="big-sub" id="taxCreditSub">—</p>
+          <ul class="mini-list" id="taxCreditList"></ul>
+          <div class="notice-inline" id="wastedLine" hidden></div>
+        </article>
+
+        <article class="card card-wide">
+          <h2 class="card-h">항목별 절세 효과</h2>
+          <div class="table-wrap">
+            <table class="months" id="itemTable">
+              <caption class="sr">항목별 공제액과 줄어드는 세금</caption>
+              <thead>
+                <tr><th scope="col">항목</th><th scope="col">공제액</th><th scope="col">세금 절감</th><th scope="col">지방세 포함</th></tr>
+              </thead>
+              <tbody id="itemBody"></tbody>
+            </table>
+          </div>
+          <p class="cmp-note" id="itemNote"></p>
+        </article>
+
+        <article class="card card-wide" id="cardsim">
+          <h2 class="card-h">카드 공제 한도와 체크카드 전환</h2>
+          <p class="meter-text" id="meterText">—</p>
+          <div class="bar" aria-hidden="true"><div id="meterBar"><span id="meterFill"></span></div></div>
+          <p class="cmp-note" id="meterNote"></p>
+          <div class="table-wrap">
+            <table class="months" id="simTable">
+              <caption class="sr">체크카드 전환 금액별 소득공제와 세금 변화</caption>
+              <thead>
+                <tr><th scope="col">체크카드로 전환</th><th scope="col">늘어나는 소득공제</th><th scope="col">줄어드는 소득세</th><th scope="col">지방세 포함</th></tr>
+              </thead>
+              <tbody id="simBody"></tbody>
+            </table>
+          </div>
+          <p class="sim-msg" id="simMsg"></p>
+        </article>
+
+        <article class="card card-wide">
+          <h2 class="card-h">계산 과정</h2>
+          <ul class="steps" id="calcSteps"></ul>
+          <p class="fine">국민연금(연금보험료)은 총급여의 4.5%로 단순 가정했습니다. 주택자금·기부금·월세·자녀 보장성보험 등 다른 공제는 넣지 않아 실제 결정세액과 차이가 날 수 있습니다.</p>
+        </article>
+      </div>
+
+      <!-- 광고 슬롯 1 — 애드센스 <ins class="adsbygoogle"> 코드를 이 div 안에 붙여 넣으세요 -->
+      <div class="ad-slot" data-slot="t1" aria-label="광고">
+        <span class="ad-tag">AD</span>
+        <span class="ad-ph">광고 영역</span>
+      </div>
+
+      <div class="action-row">
+        <button class="btn btn-ghost btn-sm" id="copyBtn" type="button">결과 복사</button>
+        <button class="btn btn-ghost btn-sm" id="printBtn" type="button">인쇄 / PDF 저장</button>
+        <span class="action-note" id="copyDone" role="status"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 2026년 귀속 달라진 점 ────────────────────────────── -->
+  <section class="section" id="changes">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>2026년 귀속, 이번 연말정산에서 달라진 것</h2>
+        <p>국세청이 2026년 12월 16일 안내한 <strong>2026년 귀속분부터 적용되는 개정사항</strong> 중 직장인이 바로 체감하는 것만 추렸습니다. 2026년 12월 2일 국회를 통과한 개정안은 2027년 시행이라 여기에 없습니다.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="plain plain-bordered">
+          <thead><tr><th scope="col">항목</th><th scope="col">2025년 귀속까지</th><th scope="col">2026년 귀속 (이번 정산)</th></tr></thead>
+          <tbody>
+            <tr><td>6세 이하 자녀 보육수당 비과세</td><td>근로자 1인당 월 20만 원</td><td><b>자녀 1인당 월 20만 원</b> (맞벌이 각각)</td></tr>
+            <tr><td>자녀세액공제 나이</td><td>만 8세 이상</td><td><b>만 9세 이상</b> (2017년생 제외)</td></tr>
+            <tr><td>신용카드 등 기본 한도</td><td>총급여에 따라 300만·250만 원</td><td><b>자녀 1명 350만(275만), 2명 이상 400만(300만) 원</b></td></tr>
+            <tr><td>교육비 세액공제</td><td>미취학 아동 학원비</td><td><b>9세 미만 또는 초2 이하</b> 예능학원·체육시설도 15%</td></tr>
+            <tr><td>교육비 대학생 소득요건</td><td>자녀 소득 100만 원 이하</td><td><b>소득요건 폐지</b> (1명당 900만 원 한도 유지)</td></tr>
+            <tr><td>월세액 세액공제</td><td>세대당 1명</td><td>주소를 달리하는 <b>무주택 맞벌이 각각</b> (부부 합산 1,000만 원)</td></tr>
+            <tr><td>혼인세액공제</td><td>2024~2025년 혼인신고</td><td>2024~<b>2026년</b> 혼인신고, 1인 50만 원 (2026년이 마지막)</td></tr>
+            <tr><td>출산·입양 세액공제</td><td>계속 적용</td><td>2026년 출생까지 적용, <b>2027년 1월 1일 이후 출생분부터 폐지</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">표의 괄호 안 금액은 총급여 7,000만 원 초과자의 기본 한도입니다. 세부 요건은 국세청 연말정산 종합 안내에서 확인하세요.</p>
+    </div>
+  </section>
+
+  <!-- ── 카드 공제 구조 ──────────────────────────────────── -->
+  <section class="section section-alt" id="cardrule">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>카드 소득공제, 25% 문턱부터</h2>
+        <p>쓴 금액 전부가 아니라 <strong>총급여의 25%를 넘는 금액</strong>에만 공제율이 붙습니다. 그래서 문턱을 채우기 전까지는 어떤 카드로 긁어도 결과가 같습니다.</p>
+      </div>
+      <div class="two-col">
+        <div class="card panel">
+          <h3>결제수단별 공제율 (2026년)</h3>
+          <div class="table-wrap">
+            <table class="plain">
+              <thead><tr><th scope="col">구분</th><th scope="col">공제율</th></tr></thead>
+              <tbody>
+                <tr><td>신용카드</td><td><b>15%</b></td></tr>
+                <tr><td>체크카드·현금영수증·선불카드</td><td><b>30%</b></td></tr>
+                <tr><td>전통시장</td><td><b>40%</b></td></tr>
+                <tr><td>대중교통</td><td><b>40%</b></td></tr>
+                <tr><td>도서·공연·영화·수영장·헬스장 <span class="dim">(총급여 7,000만 원 이하)</span></td><td><b>30%</b></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fine">문턱(총급여 25%)은 공제율이 낮은 신용카드 → 체크카드 → 전통시장·대중교통 순서로 차감합니다. 그래서 문턱을 넘긴 뒤 쓰는 돈부터 결제수단이 공제액을 가릅니다.</p>
+        </div>
+        <div class="card panel">
+          <h3>기본 한도와 추가 한도</h3>
+          <div class="table-wrap">
+            <table class="plain">
+              <thead><tr><th scope="col">총급여</th><th scope="col">자녀 없음</th><th scope="col">1명</th><th scope="col">2명 이상</th></tr></thead>
+              <tbody>
+                <tr><td>7,000만 원 이하</td><td>300만</td><td><b>350만</b></td><td><b>400만</b></td></tr>
+                <tr><td>7,000만 원 초과</td><td>250만</td><td><b>275만</b></td><td><b>300만</b></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fine">기본 한도를 넘는 전통시장·대중교통 공제액은 따로 더 인정됩니다(총급여 7,000만 원 이하 연 300만 원, 초과 연 200만 원). 한도는 ‘돌려받는 세금’이 아니라 <b>소득에서 빼 주는 금액의 상한</b>입니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 놓치기 쉬운 것 ──────────────────────────────────── -->
+  <section class="section" id="checklist">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>놓치기 쉬운 7가지</h2>
+        <p>국세청이 안내한 자주 하는 실수와 2026년 확대 항목 중, 아이 키우는 집에 바로 해당하는 것만 골랐습니다.</p>
+      </div>
+      <div class="tool-grid">
+        <div class="tool-card tool-card-static">
+          <span class="tool-tag">의료비</span>
+          <b>6세 이하 자녀 의료비는 한도 없음</b>
+          <small>본인·6세 이하·65세 이상·장애인 의료비는 700만 원 한도를 받지 않습니다. 총급여 3%를 넘는 금액부터 15% 공제됩니다.</small>
+        </div>
+        <div class="tool-card tool-card-static">
+          <span class="tool-tag">실손보험</span>
+          <b>실손보험금은 빼고 넣기</b>
+          <small>보험금으로 보전받은 금액은 의료비가 아닙니다. 국세청 오답노트에서 가장 자주 나오는 항목입니다.</small>
+        </div>
+        <div class="tool-card tool-card-static">
+          <span class="tool-tag">연금계좌</span>
+          <b>12월 31일까지 입금</b>
+          <small>연금저축 600만 원, IRP 합쳐 900만 원. 900만 원을 채우면 소득세 135만 원(지방세 포함 148만 5천 원)이 줄어듭니다.</small>
+        </div>
+        <div class="tool-card tool-card-static">
+          <span class="tool-tag">맞벌이</span>
+          <b>자녀는 한 명씩 나눠 올리기</b>
+          <small>자녀를 기본공제에 올린 사람이 그 자녀의 세액공제·의료비·교육비를 받습니다. 자녀가 둘이면 나눠 받을 수 있습니다.</small>
+        </div>
+        <div class="tool-card tool-card-static">
+          <span class="tool-tag">보육수당</span>
+          <b>비과세는 총급여에 넣지 않기</b>
+          <small>6세 이하 자녀 1인당 월 20만 원은 비과세라 총급여에서 빠집니다. 회사에 비과세 적용을 요청해야 받습니다.</small>
+        </div>
+        <div class="tool-card tool-card-static">
+          <span class="tool-tag">표준세액공제</span>
+          <b>13만 원은 자동</b>
+          <small>의료비·교육비·연금·보험 공제 합계가 13만 원보다 작으면 표준세액공제 13만 원이 적용됩니다. 계산기에 반영되어 있습니다.</small>
+        </div>
+        <div class="tool-card tool-card-static">
+          <span class="tool-tag">증빙</span>
+          <b>간소화에 안 뜨는 것</b>
+          <small>안경·콘택트렌즈(1인당 50만 원), 산후조리원(출산 1회 200만 원), 일부 학원비는 영수증을 직접 챙겨야 합니다.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 함께 쓰는 도구 ──────────────────────────────────── -->
+  <section class="section section-alt" id="tools">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>함께 쓰면 좋은 도구</h2>
+        <p>연말정산에 넣을 금액은 1년 동안의 기록에서 나옵니다. 육아 지원금과 휴직 급여까지 같이 계산해 두면 가계가 한눈에 들어옵니다.</p>
+      </div>
+      <div class="tool-grid">
+        <a class="tool-card" href="./">
+          <span class="tool-tag">1호 · 육아수당</span>
+          <b>아기 월령·예방접종·검진·육아수당 한눈 계산기</b>
+          <small>생년월일 하나로 이번 달 부모급여·아동수당과 다음 접종·검진 날짜를 함께 확인합니다.</small>
+          <span class="tool-go">계산기 열기 →</span>
+        </a>
+        <a class="tool-card" href="nursery.html">
+          <span class="tool-tag">3호 · 보육료</span>
+          <b>어린이집 보육료·양육수당 비교 계산기</b>
+          <small>어린이집에 보내면 통장 현금이 얼마나 줄고, 보육료 바우처까지 더한 총 지원가치는 어떻게 달라지는지 비교합니다.</small>
+          <span class="tool-go">계산기 열기 →</span>
+        </a>
+        <a class="tool-card" href="leave.html">
+          <span class="tool-tag">2호 · 고용보험</span>
+          <b>육아휴직급여 · 6+6 부모육아휴직제 계산기</b>
+          <small>통상임금과 휴직 기간으로 매월 수령액·총액, 배우자와 합산한 금액까지 계산합니다.</small>
+          <span class="tool-go">계산기 열기 →</span>
+        </a>
+        <a class="tool-card" href="guide.html">
+          <span class="tool-tag">읽을거리</span>
+          <b>2026 육아수당·예방접종 총정리</b>
+          <small>부모급여·아동수당·첫만남이용권 금액과 신청 시기, 표준예방접종일정표를 한 페이지에.</small>
+          <span class="tool-go">총정리 보기 →</span>
+        </a>
+      </div>
+      <div class="doc-links">
+        <p class="fine">더 자세히 읽어 보기 —
+          <a href="https://whozlife.tistory.com/9" target="_blank" rel="noopener">2026 연말정산 직장인 맞벌이·자녀 세액공제 총정리</a> ·
+          <a href="https://whozlife.tistory.com/10" target="_blank" rel="noopener">직장인 실손보험 청구 누락 없이 챙기는 방법</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 후즈 배너 ──────────────────────────────────────── -->
+  <section class="section">
+    <div class="wrap">
+      <div class="promo promo-planner">
+        <div class="promo-body">
+          <p class="promo-tag">후즈 · 2026~2027 육아 지원금 가계부</p>
+          <h2>연말정산 영수증,<br>1년 동안 한곳에 모아 두세요</h2>
+          <p>부모급여·아동수당·첫만남이용권·아이맞이지원금 <strong>수령 일정표</strong>와 육아휴직 급여 계산, 월별 고정비·양육비 트래커, <strong>연말정산·실손보험 청구 서류 체크표</strong>를 A4 10페이지에 담았습니다. 인쇄해서 쓰거나 태블릿에 넣어 바로 쓰세요.</p>
+          <ul class="promo-points">
+            <li>PDF 10페이지 · A4 인쇄용</li>
+            <li>연말정산 체크표 포함</li>
+            <li>결제 후 바로 내려받기</li>
+          </ul>
+          <a class="btn btn-primary" href="https://whosdaman.cafe24.com/surl/P/54?utm_source=yukahannun&utm_medium=banner&utm_campaign=tax" target="_blank" rel="noopener">후즈 육아 가계부 보러 가기 →</a>
+          <p class="promo-fine">운영하는 쇼핑몰의 자사 상품입니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 광고 슬롯 2 (본문 하단) -->
+  <div class="wrap">
+    <div class="ad-slot" data-slot="t2" aria-label="광고">
+      <span class="ad-tag">AD</span>
+      <span class="ad-ph">광고 영역</span>
+    </div>
+  </div>
+
+  <!-- ── FAQ ────────────────────────────────────────────── -->
+  <section class="section" id="faq">
+    <div class="wrap narrow">
+      <h2>자주 묻는 질문</h2>
+      <details class="faq">
+        <summary>2026년 귀속 자녀세액공제, 우리 아이도 대상인가요?</summary>
+        <p>2026년 귀속은 <b>만 9세 이상</b> 자녀가 대상입니다. 다만 부칙이 2017년생을 따로 빼 두어서, 실제로는 <b>2016년 12월 31일 이전에 태어난 자녀</b>가 자녀 수에 들어갑니다. 2017년생은 13세가 되는 2030년 귀속부터 다시 대상이 됩니다. 금액은 1명 25만 원, 2명 55만 원, 3명 이상은 55만 원에 2명을 넘는 1명당 40만 원을 더합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>카드 소득공제는 얼마부터 받을 수 있나요?</summary>
+        <p>카드·현금영수증·전통시장·대중교통 사용액 합계가 <b>총급여의 25%</b>를 넘어야 하고, 넘는 금액에만 공제율이 붙습니다. 총급여 5,000만 원이면 1,250만 원까지는 공제가 0원입니다. 공제율은 신용카드 15%, 체크카드·현금영수증 30%, 전통시장·대중교통 40%입니다.</p>
+      </details>
+      <details class="faq">
+        <summary>체크카드로 바꾸면 세금이 얼마나 줄어드나요?</summary>
+        <p>문턱을 넘긴 사용액부터 신용카드 15%, 체크카드 30%라서, 신용카드 사용분을 체크카드로 옮긴 금액의 <b>15%</b>만큼 소득공제가 늘어납니다. 그 소득공제에 본인 세율(보통 15%)을 곱한 만큼 세금이 줄어듭니다. 다만 카드 공제 한도를 이미 채웠다면 늘지 않으니, 계산기에서 <b>카드 공제 한도</b> 막대를 먼저 확인하세요.</p>
+      </details>
+      <details class="faq">
+        <summary>6세 이하 자녀 의료비는 정말 한도가 없나요?</summary>
+        <p>네. 본인·6세 이하 자녀·65세 이상·장애인의 의료비는 700만 원 한도 없이 공제됩니다(총급여 3% 초과분의 15%). 다만 <b>총급여 3% 문턱</b>은 똑같이 적용되고, 실손보험금을 받은 금액은 빼야 합니다. 미숙아·선천성이상아 20%, 난임시술비 30%는 공제율이 더 높습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>맞벌이인데 자녀 공제를 누가 받는 게 유리한가요?</summary>
+        <p>자녀를 기본공제 대상자로 올린 사람이 그 자녀의 자녀세액공제·의료비·교육비·카드 사용액까지 받습니다. 자녀가 둘이면 <b>한 명씩 나눠</b> 올려 각자 공제를 받을 수 있습니다. 급여가 높은 사람이 무조건 유리한 것은 아니므로, 각자 총급여를 넣어 결정세액을 비교해 보세요. 같은 자녀를 부부가 함께 올리면 나중에 가산세가 붙습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>연금저축은 언제까지 넣어야 하나요?</summary>
+        <p><b>2026년 12월 31일까지 입금</b>된 금액만 이번 정산에 들어갑니다. 연금저축 600만 원, IRP를 합쳐 900만 원까지 공제되고, 총급여 5,500만 원 이하면 15%(지방세 포함 16.5%), 넘으면 12%입니다. 금융사 마감 시각이 달라 며칠 여유를 두는 편이 안전합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>보육수당 비과세가 늘었다는데 총급여에 넣나요?</summary>
+        <p>넣지 않습니다. 2026년 귀속부터 6세 이하 자녀 <b>1인당 월 20만 원</b>까지 비과세라 총급여에 포함되지 않습니다(맞벌이는 각각). 자녀가 둘이면 월 40만 원까지 비과세입니다. 회사 급여 담당자에게 비과세 적용 여부를 확인하세요.</p>
+      </details>
+      <details class="faq">
+        <summary>계산 결과와 실제 환급액이 다른 이유는 무엇인가요?</summary>
+        <p>이 계산기는 근로소득공제·기본공제·국민연금·카드·의료비·교육비·연금계좌·보험료만 반영한 <b>참고값</b>입니다. 실제로는 ①1년 동안 회사가 미리 뗀 세금(기납부세액) ②주택자금·기부금·월세·자녀 보장성보험 등 다른 공제 ③부양가족 소득요건 ④소득공제 종합한도에 따라 달라집니다. 최종 금액은 홈택스 간소화 자료와 회사 정산으로 확인하세요.</p>
+      </details>
+      <details class="faq">
+        <summary>2026년 12월 2일 국회를 통과한 개정안이 이번에 적용되나요?</summary>
+        <p>적용되지 않습니다. 2027년 1월 1일 시행이라 <b>2027년 귀속 연말정산(2028년 초)</b>부터 반영됩니다. 이 계산기는 2026년 귀속 기준이고, 2026년 12월 16일 국세청이 안내한 2026년 귀속분 개정사항만 넣었습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>입력한 급여와 카드 사용액이 서버로 전송되나요?</summary>
+        <p>아니요. 계산은 브라우저 안에서만 이루어지고 입력값은 어디에도 전송되지 않습니다. 다시 방문했을 때 편하도록 이 브라우저에만 저장하며, <b>‘입력 지우기’</b>를 누르면 모두 지워집니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ── 계산 기준 ───────────────────────────────────────── -->
+  <section class="section section-alt" id="sources">
+    <div class="wrap narrow">
+      <h2>계산 기준과 출처</h2>
+      <p class="fine">기준일 <b>2026년 12월 17일</b>, 대상은 <b>2026년 1월 1일~12월 31일</b>에 쓴 돈과 낸 돈입니다. 아래 공식 자료로 계산했으며, 실제 세액은 개인 조건과 회사 정산에 따라 달라질 수 있습니다.</p>
+      <ul class="src-list">
+        <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7871&amp;mi=6503" target="_blank" rel="noopener nofollow">국세청 · 과세표준 및 세율</a> — 근로소득공제율, 기본세율, 근로소득세액공제 한도</li>
+        <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7874&amp;mi=6438" target="_blank" rel="noopener nofollow">국세청 · 근로소득(특별세액공제)</a> — 의료비·교육비 한도와 공제율</li>
+        <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239095&amp;mi=41143" target="_blank" rel="noopener nofollow">국세청 · 자녀세액공제·출산세액공제</a> — 만 9세 이상, 1명 25만~3명 95만 원</li>
+        <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7794&amp;mi=2304" target="_blank" rel="noopener nofollow">국세청 · 연말정산 종합 안내(신용카드 등)</a> — 25% 문턱, 공제율, 기본·추가 한도</li>
+        <li><a href="https://www.law.go.kr" target="_blank" rel="noopener nofollow">국가법령정보센터</a> — 소득세법 제47조·제55조·제59조·제59조의2~4, 조세특례제한법 제126조의2, 소득세법 부칙(법률 제21548호)</li>
+        <li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148957544" target="_blank" rel="noopener nofollow">정책브리핑 · 2026년 달라지는 세제</a> — 보육수당 자녀 1인당 20만 원, 예체능 학원비</li>
+        <li><a href="https://www.hometax.go.kr" target="_blank" rel="noopener nofollow">홈택스</a> — 연말정산 간소화 서비스(2027년 1월 15일 개통), 미리보기</li>
+      </ul>
+      <p class="fine">이 도구는 정보 제공용 참고 계산기이며 세무 상담을 대신하지 않습니다. 개별 공제 가능 여부는 국세상담센터(국번 없이 126)에서 확인하세요.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <p class="foot-logo">육아한눈</p>
+      <p class="foot-desc">육아수당·보육료·육아휴직·연말정산을 한 화면에.<br>운영 <a href="https://whosdaman.cafe24.com/?utm_source=yukahannun&utm_medium=footer" target="_blank" rel="noopener">후즈</a></p>
+    </div>
+    <div class="foot-links">
+      <a href="./">육아수당·접종 계산기</a>
+      <a href="nursery.html">어린이집 보육료 계산기</a>
+      <a href="leave.html">육아휴직급여 계산기</a>
+      <a href="guide.html">2026 육아수당·접종 총정리</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="mailto:whosdamen@gmail.com">문의 whosdamen@gmail.com</a>
+    </div>
+    <div class="foot-biz">
+      <p>상호 후즈 · 대표 유혁재 · 사업자등록번호 874-28-01670</p>
+      <p>통신판매업 신고: 간이과세자로 면제 · 이메일 whosdamen@gmail.com</p>
+      <p class="copy">© 2026 후즈. 이 사이트의 계산 결과는 참고용입니다.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="tax.js"></script>
+</body>
+</html>
