@@ -894,3 +894,70 @@ h2{
 @media (max-width:359px){
   .calc-actions-3 .btn{font-size:14.5px;padding:12px 10px}
 }
+
+/* ============================================================
+   월령별 준비물 · 쿠팡파트너스 (index.html #picks)
+   ============================================================ */
+.pick-nav{display:flex;flex-wrap:wrap;gap:7px;margin:-2px 0 16px}
+.pick-nav a{
+  font-size:12.5px;font-weight:700;color:var(--sage-deep);text-decoration:none;
+  background:#fff;border:1px solid var(--line-strong);border-radius:999px;padding:5px 12px;
+}
+.pick-nav a:hover{border-color:var(--sage-mid);background:var(--sage-soft)}
+
+.pick-disclosure{
+  display:flex;gap:9px;align-items:flex-start;
+  margin:0 0 18px;padding:11px 14px;
+  background:#FCFAF5;border:1px dashed var(--line-strong);border-radius:var(--r-md);
+  font-size:12.5px;line-height:1.6;color:var(--ink-soft);
+}
+.pick-disclosure b{
+  flex:none;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--sage-deep);
+  background:var(--sage-soft);border-radius:999px;padding:2px 8px;margin-top:1px;
+}
+.pick-disclosure span{min-width:0}
+
+.pick-bands{display:grid;gap:14px;grid-template-columns:1fr;align-items:start}
+@media (min-width:880px){ .pick-bands{grid-template-columns:1fr 1fr} }
+
+.pick-band{
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:clamp(16px,3vw,22px);box-shadow:var(--shadow-sm);scroll-margin-top:76px;
+  transition:border-color .15s, box-shadow .15s;
+}
+.pick-band.is-now{border-color:var(--sage-mid);box-shadow:0 0 0 3px rgba(109,175,144,.16), var(--shadow-sm)}
+.pick-head{display:grid;gap:6px;margin-bottom:14px}
+.pick-age-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pick-age{
+  font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--sage-deep);
+  background:var(--sage-soft);border-radius:999px;padding:3px 10px;
+}
+.pick-now{
+  font-size:11px;font-weight:800;color:#fff;background:var(--peach);
+  border-radius:999px;padding:3px 9px;letter-spacing:-.01em;
+}
+.pick-now[hidden]{display:none}
+.pick-head h3{margin:0;font-size:17.5px;font-weight:850;letter-spacing:-.02em;line-height:1.35}
+.pick-sub{margin:0;font-size:13px;color:var(--ink-soft);line-height:1.6}
+
+.pick-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pick-item a{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"name go" "why go";
+  column-gap:10px;row-gap:1px;align-items:center;
+  padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-md);
+  background:#FCFAF5;text-decoration:none;color:inherit;
+  transition:border-color .15s, background .15s;
+}
+.pick-item a:hover{border-color:var(--sage-mid);background:var(--sage-soft)}
+.pick-item a:focus-visible{outline:2px solid var(--sage-mid);outline-offset:2px}
+.pi-name{grid-area:name;font-size:14px;font-weight:700;color:var(--ink);line-height:1.4}
+.pi-why{grid-area:why;font-size:12px;color:var(--ink-soft);line-height:1.55}
+.pi-go{grid-area:go;font-size:11.5px;font-weight:800;color:var(--sage-deep);white-space:nowrap}
+.pi-go::after{content:" →"}
+
+.pick-fine{margin:14px 0 0;font-size:12px;color:var(--ink-dim);line-height:1.6}
+
+@media print{
+  #picks{display:none !important}
+}
