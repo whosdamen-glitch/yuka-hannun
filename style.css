@@ -536,3 +536,171 @@ h2{
   .results[hidden]{display:block !important}
   a[href]::after{content:""}
 }
+
+/* ============================================================
+   육아휴직급여 계산기 (leave.html)
+   ============================================================ */
+
+/* 금액 입력 */
+.money-input{position:relative;display:block}
+.money-input input{
+  width:100%;font:inherit;font-size:19px;font-weight:700;letter-spacing:.01em;color:var(--ink);
+  background:#FDFCF9;border:1px solid var(--line-strong);border-radius:var(--r-md);
+  padding:13px 42px 13px 14px;min-height:56px;text-align:right;
+  font-variant-numeric:tabular-nums;
+  appearance:none;-webkit-appearance:none;
+  transition:border-color .15s, box-shadow .15s, background .15s;
+}
+.money-input input:focus{
+  outline:none;border-color:var(--sage-mid);background:#fff;
+  box-shadow:0 0 0 4px rgba(109,175,144,.18);
+}
+.money-input input::placeholder{font-size:16px;font-weight:500;color:var(--ink-dim)}
+.money-input .unit{
+  position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  font-size:14px;font-weight:700;color:var(--ink-soft);pointer-events:none;
+}
+.field label .opt{
+  display:inline-block;margin-left:4px;font-size:10.5px;font-weight:600;color:var(--ink-dim);
+  border:1px solid var(--line-strong);border-radius:999px;padding:1px 6px;vertical-align:1px;
+}
+
+/* 조건 선택 */
+.toggle-group{display:grid;gap:8px}
+.toggle-card{
+  display:flex;gap:10px;align-items:flex-start;cursor:pointer;
+  border:1px solid var(--line);border-radius:var(--r-md);background:#FCFAF5;padding:11px 13px;
+  transition:border-color .15s, background .15s;
+}
+.toggle-card:hover{border-color:var(--line-strong)}
+.toggle-card input{
+  appearance:none;-webkit-appearance:none;flex:none;margin:1px 0 0;
+  width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line-strong);background:#fff;
+  display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s;
+}
+.toggle-card input:checked{background:var(--sage);border-color:var(--sage)}
+.toggle-card input:checked::after{
+  content:"";width:10px;height:6px;border:2px solid #fff;border-top:0;border-right:0;
+  transform:rotate(-45deg) translate(1px,-1px);
+}
+.toggle-card .tc-body{display:grid;gap:1px;min-width:0;line-height:1.45}
+.toggle-card .tc-body b{font-size:14px;font-weight:700;color:var(--ink)}
+.toggle-card .tc-body small{font-size:12px;color:var(--ink-dim)}
+.toggle-card.is-on{border-color:var(--sage-mid);background:var(--sage-soft)}
+.toggle-card.is-on .tc-body small{color:var(--sage-deep)}
+
+.spouse-box{
+  display:grid;gap:12px;padding:14px;margin-top:2px;
+  border:1px dashed var(--line-strong);border-radius:var(--r-md);background:#FCFAF5;
+}
+.spouse-box[hidden]{display:none}
+.spouse-box .help{margin-top:-2px}
+
+/* 결과 카드 */
+.dash.solo .card-money{grid-column:1 / -1}
+@media (min-width:720px){ .card-wide{grid-column:1 / -1} }
+.mini-list li small{display:block;font-size:11.5px;color:var(--ink-dim);font-weight:500;line-height:1.4}
+.chip.six{background:var(--sage);color:#fff;font-size:10px;padding:1px 6px;vertical-align:1px}
+.results .sub-h{margin:26px 0 10px;font-size:16px;font-weight:800;letter-spacing:-.02em}
+
+/* 월별 막대 */
+.mbars{
+  display:flex;align-items:flex-end;gap:4px;height:108px;margin:16px 0 10px;padding-bottom:20px;
+}
+.mbar{flex:1 1 0;min-width:0;height:100%;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.mbar > span{display:block;width:100%;max-width:26px;background:var(--sage-mid);border-radius:4px 4px 2px 2px}
+.mbar.is-six > span{background:var(--sage)}
+.mbar > em{position:absolute;bottom:-19px;font-style:normal;font-size:10.5px;color:var(--ink-dim);font-variant-numeric:tabular-nums}
+@media (max-width:420px){ .mbar > em{font-size:9.5px} }
+
+/* 월별 계산표 */
+.months{
+  width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-md);font-size:13.5px;
+}
+.months th,.months td{
+  padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);
+  white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.months th:first-child,.months td:first-child{text-align:left}
+.months thead th{background:#FCFAF5;font-size:12px;font-weight:800;color:var(--ink-soft)}
+.months tbody tr:nth-child(even){background:#FDFCF9}
+.months tbody tr:last-child td{border-bottom:0}
+.months td b{font-weight:800;color:var(--ink)}
+.months td:nth-child(4) b{color:var(--sage-deep)}
+.months .m-date{display:block;font-size:11px;font-weight:500;color:var(--ink-dim)}
+.months .spouse-col{display:none}
+.months.is-six .spouse-col{display:table-cell}
+
+@media (max-width:640px){
+  .months{display:block;border:0;background:none;border-radius:0;font-size:14px}
+  .months thead{display:none}
+  .months tbody{display:block}
+  .months tbody tr{
+    display:block;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);
+    padding:12px 13px;margin-bottom:8px;
+  }
+  .months tbody tr:nth-child(even){background:#fff}
+  .months td{
+    display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    padding:3px 0;border:0;white-space:normal;text-align:right;
+  }
+  .months td::before{
+    content:attr(data-l);flex:none;text-align:left;
+    font-size:12px;font-weight:600;color:var(--ink-dim);
+  }
+  .months td:first-child{
+    display:block;padding:0 0 6px;margin-bottom:5px;border-bottom:1px dashed var(--line);
+    font-size:14.5px;font-weight:800;color:var(--ink);
+  }
+  .months td:first-child::before{content:none}
+  .months .spouse-col{display:none}
+  .months.is-six .spouse-col{display:flex}
+}
+
+/* 상단 후즈 배너 */
+.promo-strip{
+  display:flex;align-items:center;gap:12px;margin:4px 0 22px;padding:12px 16px;
+  background:linear-gradient(180deg,#F2F8F4,#EAF3ED);border:1px solid #CFE3D6;
+  border-radius:var(--r-md);text-decoration:none;color:var(--ink);
+  transition:border-color .15s, box-shadow .15s;
+}
+.promo-strip:hover{border-color:var(--sage-mid);box-shadow:var(--shadow-sm)}
+.promo-strip img{
+  flex:none;width:46px;height:65px;object-fit:cover;object-position:top;
+  border-radius:6px;border:1px solid var(--line);background:#fff;
+}
+.promo-strip .ps-body{flex:1 1 auto;min-width:0;display:grid;gap:2px}
+.promo-strip b{font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.promo-strip small{font-size:12px;color:var(--ink-soft);line-height:1.45}
+.promo-strip .ps-go{flex:none;font-size:12.5px;font-weight:800;color:var(--sage-deep);white-space:nowrap}
+@media (max-width:520px){
+  .promo-strip{gap:10px;padding:11px 12px}
+  .promo-strip img{width:38px;height:54px}
+  .promo-strip .ps-go{display:none}
+}
+
+/* 함께 쓰는 도구 */
+.tool-grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:760px){ .tool-grid{grid-template-columns:1fr 1fr} }
+.tool-card{
+  display:grid;gap:6px;padding:clamp(16px,3vw,22px);text-decoration:none;color:inherit;
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);
+  transition:border-color .15s, transform .15s, box-shadow .15s;
+}
+.tool-card:hover{border-color:var(--sage-mid);transform:translateY(-1px);box-shadow:var(--shadow)}
+.tool-tag{
+  justify-self:start;font-size:11px;font-weight:800;letter-spacing:.05em;color:var(--sage);
+  background:var(--sage-soft);border-radius:999px;padding:3px 9px;
+}
+.tool-card b{font-size:16.5px;font-weight:850;letter-spacing:-.03em;line-height:1.4;color:var(--ink)}
+.tool-card small{font-size:13px;color:var(--ink-soft);line-height:1.6}
+.tool-go{margin-top:4px;font-size:12.5px;font-weight:800;color:var(--sage-deep)}
+
+/* 인쇄 */
+@media print{
+  .months{font-size:10.5px}
+  .months th,.months td{padding:5px 6px}
+  .mbars,.promo-strip,.toggle-group,.spouse-box{display:none !important}
+  .months .spouse-col,.months.is-six .spouse-col{display:table-cell !important}
+}
