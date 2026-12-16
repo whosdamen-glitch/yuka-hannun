@@ -837,3 +837,60 @@ h2{
   #calc .calc-actions{gap:8px}
   #calc .calc-actions .btn{flex:1 1 100%;font-size:15px}
 }
+
+/* ============================================================
+   실손·의료비 계산기 (medical.html)
+   ============================================================ */
+
+/* 청구 전 모드에서 수령액 입력 흐리게 */
+.field.is-dimmed{opacity:.5}
+.field input:disabled{background:#F3EFE4;cursor:not-allowed}
+
+/* 실손24·서류 체크 팁 */
+.tip-list{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:9px}
+.tip-list li{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-md);
+  background:#FCFAF5;font-size:13.5px;color:var(--ink-soft);line-height:1.65;
+}
+.tip-list li b{color:var(--ink)}
+.tip-list .ti{
+  flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;
+  background:var(--sage-soft);color:var(--sage);font-weight:850;font-size:12px;margin-top:1px;
+}
+.tip-list li.is-alert{background:var(--peach-soft);border-color:#F2D6C6}
+.tip-list li.is-alert .ti{background:#F7DCCB;color:var(--peach)}
+.tip-list li.is-alert b{color:var(--peach)}
+
+/* 가족별 표 위 안내 */
+#excessNote:not([hidden]),#blankNote:not([hidden]){margin:0 0 10px}
+
+/* 계산 예시·일정 표의 첫 열 폭 */
+#rule .plain td:first-child{font-weight:600;color:var(--ink)}
+
+/* 결과 카드의 긴 안내 문구 */
+.card-money .fine{margin-top:10px}
+.card#tipsCard .cmp-note a{font-weight:700}
+
+/* 인쇄 */
+@media print{
+  .tip-list li{background:none;border:1px solid #ccc}
+  .field.is-dimmed{opacity:1}
+}
+
+/* [hidden]이 display:grid 규칙에 덮이지 않도록 */
+.field-row[hidden],.toggle-group[hidden]{display:none !important}
+
+/* 내비가 6개가 되며 760px 부근에서 좁아지는 문제 보정 */
+@media (min-width:720px) and (max-width:899px){
+  .head-nav{gap:9px}
+  .head-nav a{font-size:12.5px}
+  .head-nav .nav-cta{font-size:12px;padding:6px 10px}
+}
+
+/* 실손 계산기 버튼 3개 배치 */
+.calc-actions-3{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.calc-actions-3 .btn-primary{grid-column:1 / -1}
+@media (max-width:359px){
+  .calc-actions-3 .btn{font-size:14.5px;padding:12px 10px}
+}

@@ -3,9 +3,9 @@
 후즈(whosdaman.cafe24.com)의 육아 디지털 상품과 이어지는 **검색 유입형 무료 웹 계산기** 1호입니다.
 빌드 도구·서버·외부 라이브러리 없이 HTML/CSS/JS만으로 동작하며, 정적 호스팅에 그대로 올리면 됩니다.
 
-- 기준일: 2026년 12월 16일 (부모급여·아동수당·첫만남이용권 / 질병관리청 표준예방접종일정표 2026 / 국민건강보험공단 영유아 건강검진 / 육아휴직급여는 고용보험법 시행령 제95조·제95조의3 / 영유아보육료·가정양육수당은 교육부 2026년도 보육사업안내)
+- 기준일: 2026년 12월 17일 (부모급여·아동수당·첫만남이용권 / 질병관리청 표준예방접종일정표 2026 / 국민건강보험공단 영유아 건강검진 / 육아휴직급여는 고용보험법 시행령 제95조·제95조의3 / 영유아보육료·가정양육수당은 교육부 2026년도 보육사업안내 / 연말정산·의료비는 소득세법 제59조의4와 2026년 귀속 국세청 안내 / 실손보험은 4세대 표준약관과 금융위 2026.11.19. 실손24 자료)
 - 2027년 1월 1일 이후 출생아는 개편 예정 제도(아이맞이지원금·아동기본수당)를 예상치로 함께 표시
-- 2026년 추가: 육아휴직급여·6+6 부모육아휴직제 계산기(`leave.html`), 어린이집 보육료·가정양육수당 비교 계산기(`nursery.html`), 2026년 귀속 연말정산 자녀·카드·의료비 공제 계산기(`tax.html`)
+- 2026년 추가: 육아휴직급여·6+6 부모육아휴직제 계산기(`leave.html`), 어린이집 보육료·가정양육수당 비교 계산기(`nursery.html`), 2026년 귀속 연말정산 자녀·카드·의료비 공제 계산기(`tax.html`), 실손보험 청구액·의료비 세액공제 계산기(`medical.html`)
 
 **배포 주소:** <https://whosdamen-glitch.github.io/yuka-hannun/> — GitHub Pages(공개 저장소 `whosdamen-glitch/yuka-hannun`, `main` 브랜치 `/ (root)`, 유지비 0원·HTTPS 자동)
 
@@ -22,6 +22,8 @@
 | `nursery.js` | 보육료·가정양육수당 비교 로직(부모급여 차액·0/1/2/3~5세반 단가·양육수당·아동수당·2027 개편 예상) + 화면 렌더링 |
 | `tax.html` | 2026년 귀속 연말정산 계산기 (결정세액·소득/세액공제 합계·항목별 절세·카드 한도 미터·체크카드 전환 시뮬레이션·달라진 점·체크리스트·FAQ) |
 | `tax.js` | 연말정산 로직 — 근로소득공제·기본세율·근로소득세액공제·신용카드 등 소득공제(문턱 25%, 자녀별 한도, 추가 한도)·자녀/출산·의료비·교육비·연금계좌·보장성보험·표준세액공제 + 화면 렌더링 |
+| `medical.html` | 실손보험 청구액·의료비 세액공제 계산기 (가족별 급여·비급여 병원비, 실손 예상 청구액, 실손 차감 후 공제, 실손24·서류 체크, 필요 서류, FAQ) |
+| `medical.js` | 실손 계산 로직(4세대 급여 20%·비급여 30%, 통원 최소공제 1만·2만·3만, 비급여 회당 20만 한도) + 의료비 세액공제(3% 문턱, 일반 700만 한도, 15·20·30%, 문턱 차감 순서) + 화면 렌더링 |
 | `guide.html` | SEO용 콘텐츠 페이지 — 2026 육아수당·표준예방접종일정표 총정리 |
 | `privacy.html` | 개인정보처리방침 (애드센스 심사 대응, 쿠키·제3자 광고 고지 포함) |
 | `robots.txt`, `sitemap.xml` | 검색엔진 수집용 |
@@ -71,7 +73,7 @@ git push origin main      # push 하면 GitHub Pages가 자동으로 다시 빌�
 
 1. `index.html` — `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image`, JSON-LD의 `url`
 2. `guide.html` — `canonical`, `og:url`, `og:image`, JSON-LD의 `mainEntityOfPage`
-3. `leave.html`, `nursery.html`, `tax.html` — `canonical`, `og:url`, `og:image`, `twitter:image`, JSON-LD의 `url`·`item`
+3. `leave.html`, `nursery.html`, `tax.html`, `medical.html` — `canonical`, `og:url`, `og:image`, `twitter:image`, JSON-LD의 `url`·`item`
 4. `privacy.html` — `canonical`
 5. `sitemap.xml`, `robots.txt` — `<loc>` 6개와 Sitemap 주소
 
@@ -85,7 +87,7 @@ grep -rl "yuka-hannun.pages.dev" . | xargs sed -i 's|https://yuka-hannun.pages.d
 
 1. 애드센스에서 사이트를 추가하고 받은 게시자 ID(`ca-pub-…`)로 `index.html` 상단 주석 안의 `<script>` 한 줄을 살립니다.
    (주석 처리된 코드가 그대로 들어 있습니다 — 주석을 풀고 ID만 바꾸면 됩니다.)
-2. 광고를 넣을 자리는 `class="ad-slot"` 인 `div` 10곳입니다 (`index.html`의 `data-slot="1"`, `"2"`, `guide.html`의 `"g1"`, `"g2"`, `leave.html`의 `"l1"`, `"l2"`, `nursery.html`의 `"n1"`, `"n2"`, `tax.html`의 `"t1"`, `"t2"`).
+2. 광고를 넣을 자리는 `class="ad-slot"` 인 `div` 12곳입니다 (`index.html`의 `data-slot="1"`, `"2"`, `guide.html`의 `"g1"`, `"g2"`, `leave.html`의 `"l1"`, `"l2"`, `nursery.html`의 `"n1"`, `"n2"`, `tax.html`의 `"t1"`, `"t2"`, `medical.html`의 `"m1"`, `"m2"`).
    애드센스에서 만든 `<ins class="adsbygoogle" …>` 코드를 그 div 안에 붙여 넣고, 끝에
    `<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>` 를 추가합니다.
 3. 지금은 애드센스 승인 전이라 `is-active` 클래스가 없는 광고 슬롯은 CSS에서 숨겨 둡니다
@@ -163,6 +165,20 @@ var C = {
 자녀세액공제 대상 나이는 소득세법 부칙에 따라 해마다 올라갑니다(2026년 만 9세 → 2027년 만 10세 → … → 2030년 만 13세).
 `tax.html`의 "달라진 점" 표·FAQ와 `tax.js`의 안내 문구도 같은 해 기준으로 맞춥니다.
 
+실손·의료비(`medical.js` 상단 `C` 객체, 4세대·2026년 귀속):
+
+```js
+var C = {
+  RATE_COVERED: 0.20, RATE_NON: 0.30,        // 4세대 급여·비급여 자기부담률
+  MIN_CLINIC: 10000, MIN_TERTIARY: 20000, MIN_NON: 30000,  // 통원 최소공제
+  NON_VISIT_CAP: 200000, ANNUAL_CAP: 50000000,
+  THRESHOLD: 0.03, GENERAL_LIMIT: 7000000,   // 의료비 3% 문턱, 일반 700만 원 한도
+  RATE_MED: 0.15, RATE_PREMATURE: 0.20, RATE_INFERTILITY: 0.30, LOCAL_RATE: 0.10
+};
+```
+5세대(2026.5.6~)가 일반화되면 이 값과 `medical.html`의 4세대 안내·FAQ를 함께 손봐야 합니다.
+비중증 비급여 50%·최소 5만 원, 급여 통원의 건강보험 본인부담률 연동이 핵심 차이입니다.
+
 ## 동작 확인 기록
 
 2026-12-16, Chromium(Playwright)로 아래를 확인했습니다.
@@ -220,10 +236,23 @@ Chromium(Playwright)으로 198개 항목을 확인해 전부 통과했습니다(
 - 레이아웃: 390 / 768 / 1,280px 가로 스크롤 없음, 640px 이하에서 항목별·전환 표가 카드형 전환, 인쇄/A4 PDF 6쪽
 - 다섯 페이지 내비·도구 카드·푸터 상호 연결, 깨진 내부 링크 0건, 콘솔·페이지 오류 0건, sitemap에 `tax.html` 추가
 
+### 실손·의료비 계산기(medical.html) 확인 기록 — 2026-12-17
+
+계산 엔진 93개 항목(`web-tools/medical-tests/engine-test.js`, quickjs 러너)과 Chromium(Playwright) 화면 점검을 통과했습니다.
+
+- 4세대 청구: 의원 급여 3만 원 → 자기부담 1만·보험금 2만 / 8,000원 → 0원, 비급여 5만 → 2만, 비급여 80만 → 회당 20만 한도로 20만, 상급종합 급여 5만 → 3만, 입원 급여 300만 → 240만
+- 예상 청구(예시): 본인 114만 + 6세 이하 자녀 208만 = 322만 원(병원비 440만, 내 부담 118만)
+- 의료비 공제: 총급여 5,000만·본인 300만 → 22만 5,000원, 일반 1,050만 → 105만(700만 한도), 일반 100만이 문턱을 못 채우면 남은 50만을 본인에서 차감, 6세 이하 1,000만 → 127만 5,000원
+- 실손 차감: 본인 500만·실손 100만 → 공제 37만 5,000원(미차감 52만 5,000원, 15만 원 감소), 실손=병원비면 공제 0원, 실손이 병원비보다 많으면 초과 안내
+- 미숙아 20%·난임 30%, 65세 이상·장애인 토글(700만 원 한도 없음), 문턱 차감 순서(일반 → 본인·6세 이하·65세 이상 → 미숙아 → 난임), 지방세 포함 10%
+- 화면: 총급여만 넣으면 결과 숨김, 예시 값 → 청구 322만·공제 9만 7,500원(지방세 포함 10만 7,250원), 청구 전 모드 1만 9,500원, 예상보다 적게 받은 금액 52만 원 안내, 초과 수령·미입력 안내, 결과 복사
+- 레이아웃: 320 / 360 / 390 / 600 / 768 / 1,024 / 1,280 / 1,440px 가로 넘침 0, 720~900px 내비 한 줄 유지
+- 여섯 페이지 내비·도구 카드·푸터 상호 연결, sitemap에 `medical.html` 추가, 콘솔·페이지 오류 0건, 실패 요청 0건
+
 ### 테스트 스크립트 (다시 돌려 볼 때)
 
 `../_test-shots/run_test.py`(계산값·레이아웃), `test2.py`(체크·저장·탭·복사·인쇄), `shots.py`(구역별 스크린샷).
-육아휴직급여 계산기는 `web-tools/leave-tests/test.py`, 어린이집 보육료 계산기는 `web-tools/nursery-tests/test.py` 하나로 계산 엔진·화면·링크·레이아웃을 모두 확인합니다(서버는 스크립트가 직접 띄웁니다). 연말정산 계산 엔진은 `web-tools/tax-tests/run_engine_test.py`(quickjs 러너)로 확인합니다.
+육아휴직급여 계산기는 `web-tools/leave-tests/test.py`, 어린이집 보육료 계산기는 `web-tools/nursery-tests/test.py` 하나로 계산 엔진·화면·링크·레이아웃을 모두 확인합니다(서버는 스크립트가 직접 띄웁니다). 연말정산 계산 엔진은 `web-tools/tax-tests/run_engine_test.py`(quickjs 러너)로 확인합니다. 실손·의료비 계산 엔진은 `web-tools/medical-tests/engine-test.js`(+`run_engine_test.py`)와 `page_test.py`로 확인합니다.
 Playwright와 Chromium이 필요합니다(이 워크스페이스는 `LD_LIBRARY_PATH=/workspace/.libs/usr/lib/x86_64-linux-gnu` 필요).
 
 ```bash
