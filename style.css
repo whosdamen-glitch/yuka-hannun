@@ -704,3 +704,58 @@ h2{
   .mbars,.promo-strip,.toggle-group,.spouse-box{display:none !important}
   .months .spouse-col,.months.is-six .spouse-col{display:table-cell !important}
 }
+
+/* ============================================================
+   어린이집 보육료·양육수당 비교 계산기 (nursery.html)
+   ============================================================ */
+
+/* 출생연월 fieldset */
+.calc-card fieldset{border:0;margin:0;padding:0;min-width:0}
+.calc-card legend{font-size:13px;font-weight:700;color:var(--ink-soft);padding:0;margin:0 0 7px}
+
+/* 라디오 선택 카드 */
+.toggle-card input[type=radio]{border-radius:50%}
+.toggle-card input[type=radio]:checked::after{
+  width:8px;height:8px;border:0;border-radius:50%;background:#fff;transform:none;
+}
+.toggle-card input[type=radio]:focus-visible{outline:2px solid var(--sage-mid);outline-offset:2px}
+
+/* 결론 카드 */
+.card-diff{background:linear-gradient(180deg,#F4FAF6,#EFF7F1);border-color:#CFE3D6}
+.card-h .chip{margin-left:2px;letter-spacing:0;font-weight:700;vertical-align:1px}
+
+/* 두 경우 비교 막대 */
+.cmp{display:grid;gap:12px;margin-top:4px}
+.cmp-row{
+  padding:11px 13px;border:1px solid var(--line);border-radius:var(--r-md);background:#FCFAF5;
+  transition:border-color .15s, background .15s;
+}
+.cmp-row.is-on{border-color:var(--sage-mid);background:#fff;box-shadow:var(--shadow-sm)}
+.cmp-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:7px}
+.cmp-name{font-size:13.5px;font-weight:800;color:var(--ink)}
+.cmp-sum{font-size:15px;font-weight:850;color:var(--sage-deep);font-variant-numeric:tabular-nums}
+.cmp-bar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--bg-alt)}
+.cmp-bar .seg{display:block;height:100%;transition:width .45s ease}
+.seg-cash{background:var(--sage)}
+.seg-fee{background:var(--sage-mid)}
+.cmp-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:7px;font-size:12px;color:var(--ink-soft)}
+.cmp-legend b{color:var(--ink);font-variant-numeric:tabular-nums}
+.cmp-note{margin:13px 0 0;font-size:12.5px;color:var(--ink-dim);line-height:1.6}
+
+/* 월령별 표 */
+.nur-table td:nth-child(6){color:var(--sage-deep);font-weight:750;font-variant-numeric:tabular-nums}
+.nur-table tr.is-now{background:var(--sage-soft)}
+.nur-table tr.is-now td:first-child{font-weight:800;color:var(--sage-deep)}
+@media (max-width:640px){
+  .nur-table tr.is-now{border-color:var(--sage-mid)}
+  .nur-table td:nth-child(6){text-align:right}
+}
+@media print{
+  .cmp-row{break-inside:avoid}
+  .card-diff{background:#fff}
+}
+
+/* 도구 카드 3열 */
+@media (min-width:1020px){
+  .tool-grid{grid-template-columns:repeat(3,1fr)}
+}

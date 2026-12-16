@@ -3,9 +3,9 @@
 후즈(whosdaman.cafe24.com)의 육아 디지털 상품과 이어지는 **검색 유입형 무료 웹 계산기** 1호입니다.
 빌드 도구·서버·외부 라이브러리 없이 HTML/CSS/JS만으로 동작하며, 정적 호스팅에 그대로 올리면 됩니다.
 
-- 기준일: 2026년 12월 16일 (부모급여·아동수당·첫만남이용권 / 질병관리청 표준예방접종일정표 2026 / 국민건강보험공단 영유아 건강검진 / 육아휴직급여는 고용보험법 시행령 제95조·제95조의3)
+- 기준일: 2026년 12월 16일 (부모급여·아동수당·첫만남이용권 / 질병관리청 표준예방접종일정표 2026 / 국민건강보험공단 영유아 건강검진 / 육아휴직급여는 고용보험법 시행령 제95조·제95조의3 / 영유아보육료·가정양육수당은 교육부 2026년도 보육사업안내)
 - 2027년 1월 1일 이후 출생아는 개편 예정 제도(아이맞이지원금·아동기본수당)를 예상치로 함께 표시
-- 2026년 추가: 육아휴직급여·6+6 부모육아휴직제 계산기(`leave.html`)
+- 2026년 추가: 육아휴직급여·6+6 부모육아휴직제 계산기(`leave.html`), 어린이집 보육료·가정양육수당 비교 계산기(`nursery.html`)
 
 **배포 주소:** <https://whosdamen-glitch.github.io/yuka-hannun/> — GitHub Pages(공개 저장소 `whosdamen-glitch/yuka-hannun`, `main` 브랜치 `/ (root)`, 유지비 0원·HTTPS 자동)
 
@@ -18,6 +18,8 @@
 | `app.js` | 계산 로직 + 일정 데이터 + 화면 렌더링 |
 | `leave.html` | 육아휴직급여·6+6 부모육아휴직제 계산기 (입력, 결과 카드, 월별 계산표, 제도 설명, FAQ) |
 | `leave.js` | 육아휴직급여 계산 로직(구간 상한·하한·6+6·한부모) + 화면 렌더링 |
+| `nursery.html` | 어린이집 보육료·가정양육수당 비교 계산기 (결론 카드, 두 경우 비교 막대, 86개월 누적, 월령별 표, 2026 단가표, 2027 개편, FAQ) |
+| `nursery.js` | 보육료·가정양육수당 비교 로직(부모급여 차액·0/1/2/3~5세반 단가·양육수당·아동수당·2027 개편 예상) + 화면 렌더링 |
 | `guide.html` | SEO용 콘텐츠 페이지 — 2026 육아수당·표준예방접종일정표 총정리 |
 | `privacy.html` | 개인정보처리방침 (애드센스 심사 대응, 쿠키·제3자 광고 고지 포함) |
 | `robots.txt`, `sitemap.xml` | 검색엔진 수집용 |
@@ -61,14 +63,15 @@ git push origin main      # push 하면 GitHub Pages가 자동으로 다시 빌�
 4. 이후 수정할 때는 같은 화면의 **Create new deployment** 로 폴더를 다시 올리면 됩니다
    (GitHub 저장소와 연결하면 커밋할 때마다 자동 배포됩니다)
 
-## 다른 도메인으로 옮길 때 바꿀 것 (4곳)
+## 다른 도메인으로 옮길 때 바꿀 것 (5곳)
 
 지금은 `https://whosdamen-glitch.github.io/yuka-hannun/` 가 모든 파일에 반영되어 있습니다. 도메인을 새로 붙일 때는 아래 4곳을 바꿉니다.
 
 1. `index.html` — `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image`, JSON-LD의 `url`
 2. `guide.html` — `canonical`, `og:url`, `og:image`, JSON-LD의 `mainEntityOfPage`
-3. `privacy.html` — `canonical`
-4. `sitemap.xml`, `robots.txt` — `<loc>` 3개와 Sitemap 주소
+3. `leave.html`, `nursery.html` — `canonical`, `og:url`, `og:image`, `twitter:image`, JSON-LD의 `url`·`item`
+4. `privacy.html` — `canonical`
+5. `sitemap.xml`, `robots.txt` — `<loc>` 5개와 Sitemap 주소
 
 검색 한 번으로 바꾸려면:
 
@@ -80,7 +83,7 @@ grep -rl "yuka-hannun.pages.dev" . | xargs sed -i 's|https://yuka-hannun.pages.d
 
 1. 애드센스에서 사이트를 추가하고 받은 게시자 ID(`ca-pub-…`)로 `index.html` 상단 주석 안의 `<script>` 한 줄을 살립니다.
    (주석 처리된 코드가 그대로 들어 있습니다 — 주석을 풀고 ID만 바꾸면 됩니다.)
-2. 광고를 넣을 자리는 `class="ad-slot"` 인 `div` 6곳입니다 (`index.html`의 `data-slot="1"`, `"2"`, `guide.html`의 `"g1"`, `"g2"`, `leave.html`의 `"l1"`, `"l2"`).
+2. 광고를 넣을 자리는 `class="ad-slot"` 인 `div` 8곳입니다 (`index.html`의 `data-slot="1"`, `"2"`, `guide.html`의 `"g1"`, `"g2"`, `leave.html`의 `"l1"`, `"l2"`, `nursery.html`의 `"n1"`, `"n2"`).
    애드센스에서 만든 `<ins class="adsbygoogle" …>` 코드를 그 div 안에 붙여 넣고, 끝에
    `<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>` 를 추가합니다.
 3. 지금은 애드센스 승인 전이라 `is-active` 클래스가 없는 광고 슬롯은 CSS에서 숨겨 둡니다
@@ -125,6 +128,18 @@ var MAX_MONTHS     = 18;        // 1년 6개월
 ```
 금액이 바뀌면 `leave.html`의 "2026년 기준" 표·FAQ, `guide.html` 8번 섹션도 함께 고칩니다.
 
+어린이집 보육료(`nursery.js` 상단):
+
+```js
+var PARENT = { 0: 1000000, 1: 500000 };                  // 부모급여 0세·1세
+var FEE    = { 0: 584000, 1: 515000, 2: 426000, 3: 280000 };  // 0·1·2세반, 3~5세반(누리과정)
+var HOME   = 100000;                                      // 가정양육수당 (24~85개월)
+var CHILD  = { metro:100000, nonmetro:105000, priority:110000, special:120000 };
+var NEW_BASE = { metro:200000, nonmetro:200000, priority:300000, special:300000 };  // 2027 아동기본수당
+var NEW_HOME_ADD = 300000;                                // 2027 0~1세 가정양육 가산
+```
+보육료 단가가 바뀐 해에는 `nursery.html`의 "2026년 단가" 표·FAQ와 이 값들을 함께 고칩니다.
+
 ## 동작 확인 기록
 
 2026-12-16, Chromium(Playwright)로 아래를 확인했습니다.
@@ -153,10 +168,23 @@ Chromium(Playwright)으로 113개 항목을 확인해 전부 통과했습니다(
 - 레이아웃: 390 / 768 / 1280px 가로 스크롤 없음, 640px 이하에서 월별 표가 카드형으로 전환
 - `index.html`·`guide.html` 내부 링크와 sitemap 갱신 확인, 콘솔 오류 0건
 
+### 어린이집 보육료 계산기(nursery.html) 확인 기록 — 2026-12-16
+
+Chromium(Playwright)으로 198개 항목을 확인해 전부 통과했습니다(`web-tools/nursery-tests/test.py`).
+
+- 계산 엔진: 0세 1,100,000원(현금) / 어린이집 516,000 + 보육료 584,000 = 1,100,000원 (총 지원가치 동일)
+- 1세: 가정양육 600,000원 → 어린이집 현금 100,000 + 보육료 515,000 = 615,000원 (+1만 5천)
+- 2세: 200,000원 → 현금 100,000 + 426,000 = 526,000원 (+32만 6천) / 3~5세: +18만 원 / 72개월 이후: 보육료 0
+- 86개월 누적(수도권): 가정양육 32,800,000원 vs 어린이집 41,972,000원(현금 13,592,000 + 보육료 28,380,000)
+- 지역별 아동수당(비수도권·우대·특별) 반영, 2027년생은 아동기본수당·가정양육 가산 30만 원으로 24개월까지만 계산
+- 화면: 예시 버튼, 이용 형태 전환, 지역 변경, 새로고침 후 유지(localStorage), 입력 지우기, 결과 복사
+- 레이아웃: 390 / 768 / 1280px 가로 스크롤 없음(640px 이하에서 월령별 표가 카드형), 내비 한 줄 유지
+- 네 페이지 모두 내비·도구 카드·푸터에서 서로 연결, 내부 링크 전부 200, 콘솔 오류 0건
+
 ### 테스트 스크립트 (다시 돌려 볼 때)
 
 `../_test-shots/run_test.py`(계산값·레이아웃), `test2.py`(체크·저장·탭·복사·인쇄), `shots.py`(구역별 스크린샷).
-육아휴직급여 계산기는 `web-tools/leave-tests/test.py` 하나로 계산 엔진·화면·링크·레이아웃을 모두 확인합니다.
+육아휴직급여 계산기는 `web-tools/leave-tests/test.py`, 어린이집 보육료 계산기는 `web-tools/nursery-tests/test.py` 하나로 계산 엔진·화면·링크·레이아웃을 모두 확인합니다(서버는 스크립트가 직접 띄웁니다).
 Playwright와 Chromium이 필요합니다(이 워크스페이스는 `LD_LIBRARY_PATH=/workspace/.libs/usr/lib/x86_64-linux-gnu` 필요).
 
 ```bash
