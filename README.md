@@ -77,11 +77,13 @@ grep -rl "yuka-hannun.pages.dev" . | xargs sed -i 's|https://yuka-hannun.pages.d
 
 1. 애드센스에서 사이트를 추가하고 받은 게시자 ID(`ca-pub-…`)로 `index.html` 상단 주석 안의 `<script>` 한 줄을 살립니다.
    (주석 처리된 코드가 그대로 들어 있습니다 — 주석을 풀고 ID만 바꾸면 됩니다.)
-2. 광고를 넣을 자리는 `class="ad-slot"` 인 `div` 3곳입니다 (`data-slot="1"`, `"2"`, `guide.html`의 `"g1"`, `"g2"`).
+2. 광고를 넣을 자리는 `class="ad-slot"` 인 `div` 4곳입니다 (`data-slot="1"`, `"2"`, `guide.html`의 `"g1"`, `"g2"`).
    애드센스에서 만든 `<ins class="adsbygoogle" …>` 코드를 그 div 안에 붙여 넣고, 끝에
    `<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>` 를 추가합니다.
-3. 광고가 붙으면 안내 문구를 지우고 해당 div에 `is-filled` 클래스를 넣어 주세요.
-   (`<div class="ad-slot is-filled">`)
+3. 지금은 애드센스 승인 전이라 `is-active` 클래스가 없는 광고 슬롯은 CSS에서 숨겨 둡니다
+   (`.ad-slot:not(.is-active){display:none}`). 광고를 켤 때 그 div 에 `is-active` 를 붙이면
+   빈 점선 박스가 보이고, 광고 코드가 붙었으면 `is-filled` 도 함께 넣어 안내 문구를 지웁니다.
+   (예: `<div class="ad-slot is-active is-filled" data-slot="1">`)
 4. `ads.txt` 는 애드센스가 알려 주는 한 줄(`google.com, pub-XXXX, DIRECT, f08c47fec0942fa0`)을 이 폴더에 `ads.txt` 로 저장하면 됩니다.
 
 ## 도메인 비용 (선택)
@@ -119,6 +121,8 @@ function allowanceCap(year){ ... }                    // 아동수당 지급 연
 - 체크박스 완료 표시·진행률·새로고침 후 유지(localStorage)·탭 전환·지난 일정 숨기기·입력 지우기·결과 복사·인쇄 동작
 - 320 / 390 / 768 / 1280px 에서 가로 스크롤 없음 (600px 이하에서 일정표가 카드형으로 전환)
 - guide.html / privacy.html: 깨진 내부 링크 0건, 콘솔 오류 0건
+- 2026-12-16 갱신: 출생 순위를 첫째 / 둘째 / 셋째 이상 3개로 분리 — 2027년 이후 출생아 아이맞이지원금 첫째 1,000만 · 둘째 1,200만 · 셋째 이상 1,500만 원(우대지역 +500만 원), 2026년 이전 출생아 셋째는 첫만남이용권 300만 원 — guide.html 표와 일치
+- 2026-12-16 갱신: 애드센스 승인 전에는 `is-active` 가 없는 `.ad-slot` 이 보이지 않음(점선 박스 숨김), `is-active` 를 붙이면 다시 표시
 
 ### 테스트 스크립트 (다시 돌려 볼 때)
 
