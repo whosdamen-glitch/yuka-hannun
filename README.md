@@ -254,14 +254,14 @@ Chromium(Playwright)으로 198개 항목을 확인해 전부 통과했습니다(
 
 ### 2027 공휴일·연차 계산기(holiday.html) 확인 기록 — 2026-12-17
 
-계산 엔진 150개 항목(`web-tools/holiday-tests/engine-test.js`, quickjs 러너)과 Chromium(Playwright) 화면 점검을 통과했습니다.
+계산 엔진 155개 항목(`web-tools/holiday-tests/engine-test.js`, quickjs 러너)과 Chromium(Playwright) 화면 점검을 통과했습니다.
 
 - 연간 집계가 월력요항과 일치: 이름 있는 공휴일 24일 · 대체공휴일 7일 · 평일 공휴일 15일 · 일요일 52일 · 토요일 52일 · 주5일제 실제 휴일 119일 · 3일 이상 연휴 10번 · 가장 긴 연휴 설날 4일(2/6~2/9)
 - 공휴일 24일의 날짜·요일 전수 확인(1/1 금, 2/6 토, 2/7 일, 2/9 화 대체, 5/1 토 노동절, 5/3 월 대체, 7/17 토 제헌절, 7/19 월 대체, 10/3 일 개천절, 10/4 월 대체, 10/9 토 한글날, 10/11 월 대체, 12/25 토, 12/27 월 대체)
 - 현충일(6/6 일)은 대체공휴일 없이 2일 연휴, 5/4·6/7은 근무일로 계산
 - 연차 조합: 2/5~2/9 5일(연차 1) · 5/1~5/9 9일(연차 3) · 9/11~9/19 9일(연차 2) · 10/2~10/11 10일(연차 4) · 12/24~12/27 4일(연차 1)
-- 스타일별 결과(연차 15일): 균형 → 연차 5일로 24일(최장 9/10~9/19 10일), 길게 한 번 → 연차 5일로 20일, 짧게 여러 번 → 연차 5일로 24일, 연차 0일이면 3일 이상 연휴 10번 31일
-- 시즌 매핑: 3일 이상 연휴 10번 모두 시즌이 붙고, 시즌 9개·명소 25곳의 HTML 노출 확인
+- 스타일별 결과(연차 15일): 균형 → 연차 8일로 32일(최장 9/10~9/19 10일 + 짧은 휴가 5번), 짧게 여러 번 → 연차 8일로 36일(8번), 길게 한 번 → 연차 6일로 24일, 연차 0일이면 3일 이상 연휴 10번 31일
+- 시즌 매핑: 3일 이상 연휴 10번 모두 시즌이 붙고, 시즌 9개·국내 명소 29곳의 HTML 노출 확인
 - 일본: 2027년 일본 공휴일 17일, 한·일 겹치는 연휴 3건(5/1~5/5 골든위크, 7/17~19 바다의 날, 10/9~11 스포츠의 날), 여행 카드 8개·제휴 슬롯 4개
 - 화면: 390px·1,280px 가로 넘침 0, 콘솔 오류 0, 연차 입력·스타일 변경·필터(대상별)·목표 플래너·복사·입력 지우기 동작
 - 일곱 페이지 내비·도구 카드·푸터 상호 연결, `sitemap.xml`에 `holiday.html` 추가
@@ -269,7 +269,7 @@ Chromium(Playwright)으로 198개 항목을 확인해 전부 통과했습니다(
 ### 테스트 스크립트 (다시 돌려 볼 때)
 
 `../_test-shots/run_test.py`(계산값·레이아웃), `test2.py`(체크·저장·탭·복사·인쇄), `shots.py`(구역별 스크린샷).
-육아휴직급여 계산기는 `web-tools/leave-tests/test.py`, 어린이집 보육료 계산기는 `web-tools/nursery-tests/test.py` 하나로 계산 엔진·화면·링크·레이아웃을 모두 확인합니다(서버는 스크립트가 직접 띄웁니다). 연말정산 계산 엔진은 `web-tools/tax-tests/run_engine_test.py`(quickjs 러너)로 확인합니다. 실손·의료비 계산 엔진은 `web-tools/medical-tests/engine-test.js`(+`run_engine_test.py`)와 `page_test.py`로 확인합니다. 2027 공휴일·연차 계산기는 `web-tools/holiday-tests/run_engine_test.py`(150항목)와 `render_check.py`(390·1,280px 화면·상호작용), `zoom_check.py`(구역 확대 캡처)로 확인합니다.
+육아휴직급여 계산기는 `web-tools/leave-tests/test.py`, 어린이집 보육료 계산기는 `web-tools/nursery-tests/test.py` 하나로 계산 엔진·화면·링크·레이아웃을 모두 확인합니다(서버는 스크립트가 직접 띄웁니다). 연말정산 계산 엔진은 `web-tools/tax-tests/run_engine_test.py`(quickjs 러너)로 확인합니다. 실손·의료비 계산 엔진은 `web-tools/medical-tests/engine-test.js`(+`run_engine_test.py`)와 `page_test.py`로 확인합니다. 2027 공휴일·연차 계산기는 `web-tools/holiday-tests/run_engine_test.py`(155항목)와 `render_check.py`(390·1,280px 화면·상호작용), `zoom_check.py`(구역 확대 캡처)로 확인합니다.
 Playwright와 Chromium이 필요합니다(이 워크스페이스는 `LD_LIBRARY_PATH=/workspace/.libs/usr/lib/x86_64-linux-gnu` 필요).
 
 ```bash

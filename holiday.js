@@ -499,7 +499,7 @@
         var others = all.filter(function (o) {
           return !overlaps(o, bestSingle) && o.cost <= rest;
         });
-        var extra = greedy(others, rest, 2, sortByEff);
+        var extra = greedy(others, rest, 3, sortByEff);
         plan = {
           trips: [bestSingle].concat(extra.trips).sort(function (x, y) { return x.startIdx - y.startIdx; }),
           used: bestSingle.cost + extra.used,
@@ -509,8 +509,21 @@
         plan = { trips: [], used: 0, total: 0 };
       }
     } else {
-      // 균형 — 4일 이하 연차로 최대 5번, 효율이 좋은 것부터
-      plan = greedy(all.filter(function (o) { return o.cost <= 4; }), budget, 5, sortByEff);
+      // 균형 — 가장 긴 휴가 하나 + 연차 1~2일짜리 짧은 휴가 여러 번
+      if (bestSingle) {
+        var restB = budget - bestSingle.cost;
+        var shortsB = all.filter(function (o) {
+          return !overlaps(o, bestSingle) && o.cost <= Math.min(2, restB);
+        });
+        var extraB = greedy(shortsB, restB, 5, sortByEff);
+        plan = {
+          trips: [bestSingle].concat(extraB.trips).sort(function (x, y) { return x.startIdx - y.startIdx; }),
+          used: bestSingle.cost + extraB.used,
+          total: bestSingle.total + extraB.total
+        };
+      } else {
+        plan = { trips: [], used: 0, total: 0 };
+      }
     }
 
     var free = runs().filter(function (r) { return r.days >= 3; });
