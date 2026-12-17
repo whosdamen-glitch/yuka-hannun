@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027년 공휴일·황금연휴 &amp; 연차 최적화 계산기 | 육아한눈</title>
+<meta name="description" content="2027년 법정공휴일 24일과 대체공휴일 7일, 3일 이상 황금연휴 10번을 달력으로 한눈에. 보유 연차와 스타일만 넣으면 연차 1일로 6일, 3일로 9일처럼 가장 길게 쉬는 조합을 계산하고, 연휴에 맞는 시즌별 국내·일본 여행지와 연휴 여행 준비물까지 정리했습니다.">
+<meta name="keywords" content="2027 공휴일, 2027년 공휴일, 2027 대체공휴일, 2027 황금연휴, 연차 계산기, 연차 최적화, 연차 조합, 2027 달력, 설날 연휴, 추석 연휴, 개천절 연휴, 한글날 연휴, 노동절, 제헌절 공휴일">
+<meta name="author" content="후즈">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#F9F6EE">
+<!-- Google Analytics 4 (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C4Y4EF5WC3"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-C4Y4EF5WC3');
+</script>
+<link rel="canonical" href="https://yukahannun.com/holiday.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="육아한눈">
+<meta property="og:title" content="2027년 공휴일·황금연휴 &amp; 연차 최적화 계산기">
+<meta property="og:description" content="2027년 공휴일 24일·3일 이상 연휴 10번. 연차 1일로 6일, 3일로 9일 쉬는 조합과 국내·일본 시즌 여행지, 여행 준비물까지 한 페이지에.">
+<meta property="og:url" content="https://yukahannun.com/holiday.html">
+<meta property="og:image" content="https://yukahannun.com/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027년 공휴일·황금연휴 &amp; 연차 최적화 계산기">
+<meta name="twitter:description" content="연차 1일로 6일, 3일로 9일. 2027년 공휴일과 연차 조합, 국내·일본 시즌 여행지를 한 번에.">
+<meta name="twitter:image" content="https://yukahannun.com/assets/og-cover.png">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "2027년 공휴일·황금연휴 연차 최적화 계산기",
+      "url": "https://yukahannun.com/holiday.html",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "description": "2027년 법정공휴일 24일과 대체공휴일 7일, 3일 이상 연휴 10번을 달력으로 보여 주고, 보유 연차와 스타일에 따라 가장 길게 쉬는 연차 조합을 계산하는 무료 웹 도구.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": { "@type": "Organization", "name": "후즈", "url": "https://whosdaman.cafe24.com" },
+      "dateModified": "2026-12-17"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2027년 공휴일은 며칠인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이름이 붙은 공휴일이 대체공휴일까지 24일입니다. 여기에 매주 일요일 52일을 더하면 76일이지만, 설날(2월 7일)·현충일(6월 6일)·광복절(8월 15일)·개천절(10월 3일)이 일요일과 겹쳐 실제로 이름이 붙은 날은 72일이 됩니다. 주5일제로 토요일까지 쉬면 119일입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년 가장 긴 연휴는 언제인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "설날 연휴입니다. 2월 6일(토)부터 2월 9일(화)까지 나흘이고, 설날이 일요일과 겹쳐 2월 9일이 대체공휴일이 되면서 생긴 연휴입니다. 연차를 쓰지 않고 쉬는 3일 이상 연휴는 모두 10번입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "연차를 하루만 써서 가장 길게 쉬는 방법은?",
+          "acceptedAnswer": { "@type": "Answer", "text": "추석 연휴에 하루를 붙이는 조합입니다. 9월 11일(토)부터 9월 16일(목)까지 6일을 연차 1일로 쉬거나, 9월 13일(월) 하루를 써서 9월 11일부터 9월 19일까지 9일을 쉬는 조합도 가능합니다. 계산기에 보유 연차를 넣으면 이런 조합을 순서대로 보여 줍니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년에 노동절과 제헌절도 공휴일인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 2026년 4월 30일 개정된 「관공서의 공휴일에 관한 규정」으로 5월 1일 노동절과 7월 17일 제헌절이 공휴일이 됐고, 두 날 모두 대체공휴일 적용 대상입니다. 2027년에는 노동절이 토요일이라 5월 3일, 제헌절이 토요일이라 7월 19일이 대체공휴일입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "임시공휴일이 생기면 계산 결과도 바뀌나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "바뀔 수 있습니다. 이 계산기는 2026년 6월 29일 발표된 2027년 월력요항과 현행 규정으로 확정된 날만 넣었습니다. 정부가 임시공휴일을 지정하면 휴일이 늘어나므로, 발표 뒤에 다시 확인해 주세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "회사가 토요일에 쉬지 않으면 어떻게 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이 계산기는 주5일제(토·일 휴무) 기준입니다. 토요일이 근무일이면 토요일과 겹친 공휴일에 대체공휴일이 생기지 않는 경우가 있어 실제 쉬는 날이 달라집니다. 회사 취업규칙과 근로계약을 먼저 확인하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 연차 일수가 저장되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 계산은 브라우저 안에서만 이루어지고 입력값은 서버로 전송되지 않습니다. 다시 방문했을 때 편하도록 이 브라우저에만 저장하며, '입력 지우기'를 누르면 지워집니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#calc">본문으로 바로가기</a>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="./" aria-label="육아한눈 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M12 21c0-5 3.2-8.2 8-8.6-.2 4.8-3.4 8-8 8.6Z" fill="currentColor" opacity=".9"/><path d="M12 21c0-5-3.2-8.2-8-8.6.2 4.8 3.4 8 8 8.6Z" fill="currentColor" opacity=".55"/><path d="M12 21V9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-txt">육아한눈<small>후즈</small></span>
+    </a>
+    <nav class="head-nav" aria-label="주요 메뉴">
+      <a href="./">육아수당 계산기</a>
+      <a href="nursery.html">보육료·양육수당</a>
+      <a href="leave.html">육아휴직급여</a>
+      <a href="tax.html">연말정산</a>
+      <a href="medical.html">실손·의료비</a>
+      <a href="holiday.html" aria-current="page">공휴일·연차</a>
+      <a href="guide.html">총정리</a>
+      <a class="nav-cta" href="https://whosdaman.cafe24.com/surl/P/57?utm_source=yukahannun&utm_medium=nav&utm_campaign=holiday" target="_blank" rel="noopener">새해 플래너</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ── 히어로 + 연차 입력 ─────────────────────────────── -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">2027년 확정 · 우주항공청 월력요항 기준</p>
+        <h1>2027년, 연차 <span class="hl">3일</span>로<br class="only-pc"> 9일을 쉬는 법</h1>
+        <p class="lede">2027년은 <strong>이름이 붙은 공휴일이 24일</strong>, 주5일제로는 <strong>119일</strong>을 쉽니다. 3일 이상 연휴가 <strong>10번</strong>이고 설날은 나흘입니다. 보유 연차와 스타일만 고르면 <strong>가장 길게 쉬는 조합</strong>을 계산해 드립니다.</p>
+        <p class="hero-src">근거: 「관공서의 공휴일에 관한 규정」 제2조·제3조(대통령령 제36290호, 2026. 5. 1. 시행), 우주항공청 「2027년 월력요항」 발표(2026. 6. 29.) — 관공서 공휴일 72일·주5일제 휴일 119일·3일 이상 연휴 10번. <a href="#sources">출처 보기</a></p>
+        <ul class="hero-points">
+          <li>
+            <span class="hp-i" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M5 10.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span><b>월별 달력</b> 공휴일·대체공휴일·주말을 한 장에</span>
+          </li>
+          <li>
+            <span class="hp-i" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M5 10.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span><b>연차 조합</b> 연차 N일 → 총 M일, 겹치지 않게</span>
+          </li>
+          <li>
+            <span class="hp-i" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M5 10.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span><b>시즌 명소</b> 국내·일본, 그 연휴에 가기 좋은 곳</span>
+          </li>
+        </ul>
+      </div>
+
+      <form class="calc-card" id="calc" novalidate>
+        <div class="field">
+          <label for="leaveDays">올해 남은 연차</label>
+          <div class="money-input">
+            <input type="text" inputmode="numeric" id="leaveDays" name="leaveDays" placeholder="예: 15" value="15" autocomplete="off" aria-describedby="leaveHelp">
+            <span class="unit" aria-hidden="true">일</span>
+          </div>
+          <p class="help" id="leaveHelp">회사에서 부여받은 연차 일수입니다. 반차만 남았다면 0.5일 단위 대신 하루로 넣어도 계획을 잡을 수 있습니다.</p>
+        </div>
+
+        <fieldset class="field hd-style">
+          <legend>쉬는 스타일</legend>
+          <div class="toggle-group">
+            <label class="toggle-card">
+              <input type="radio" name="style" value="short">
+              <span class="tc-body"><b>짧게 여러 번</b><small>연차 1~2일씩 붙여 4~6일 휴가를 여러 번</small></span>
+            </label>
+            <label class="toggle-card">
+              <input type="radio" name="style" value="balance" checked>
+              <span class="tc-body"><b>적당히 균형</b><small>긴 휴가 한두 번 + 짧은 휴가 몇 번</small></span>
+            </label>
+            <label class="toggle-card">
+              <input type="radio" name="style" value="long">
+              <span class="tc-body"><b>길게 한 번</b><small>가장 긴 휴가 하나에 연차를 몰아서</small></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="results" id="heroResult" aria-live="polite">
+          <p class="big-num money" id="heroTotal">연차 5일 → 24일</p>
+          <p class="big-sub" id="heroSub">3일 이상 연휴 10번(31일)은 연차 없이 쉬는 날입니다. 그 위에 연차를 붙인 조합입니다.</p>
+          <ul class="mini-list" id="heroMini">
+            <li><span>가장 긴 휴가</span><b>9월 10일(금) ~ 9월 19일(일) · 10일</b></li>
+            <li><span>남는 연차</span><b>10일</b></li>
+            <li><span>연차 0일 연휴</span><b>10번 · 31일</b></li>
+          </ul>
+        </div>
+
+        <div class="calc-actions">
+          <a class="btn btn-primary" href="#plan">추천 조합 자세히 보기</a>
+          <button type="button" class="btn btn-ghost btn-sm" id="printBtn">인쇄</button>
+        </div>
+        <p class="privacy-note">
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2l6 2.5v5c0 4-2.5 6.8-6 8.5-3.5-1.7-6-4.5-6-8.5v-5L10 2z" stroke="currentColor" stroke-width="1.5"/></svg>
+          입력값은 서버로 보내지 않고 이 브라우저에만 저장합니다.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ── 연간 요약 + 12개월 달력 ──────────────────────────── -->
+  <section class="section" id="calendar">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>2027년 공휴일 한눈에</h2>
+        <p>2026년 개정으로 <strong>노동절(5월 1일)</strong>과 <strong>제헌절(7월 17일)</strong>이 공휴일에 들어왔습니다. 아래 숫자는 우주항공청이 발표한 2027년 월력요항과 같은 기준입니다.</p>
+      </div>
+
+      <div class="hd-stats">
+        <div class="hd-stat">
+          <span class="hd-stat-k">이름 있는 공휴일</span>
+          <b class="hd-stat-v" id="sumNamed">24일</b>
+          <small>대체공휴일 7일 포함</small>
+        </div>
+        <div class="hd-stat">
+          <span class="hd-stat-k">주5일제 실제 휴일</span>
+          <b class="hd-stat-v" id="sumOff">119일</b>
+          <small>일요일 52일 포함</small>
+        </div>
+        <div class="hd-stat">
+          <span class="hd-stat-k">3일 이상 연휴</span>
+          <b class="hd-stat-v" id="sumLong">10번</b>
+          <small>연차 0일 기준</small>
+        </div>
+        <div class="hd-stat">
+          <span class="hd-stat-k">가장 긴 연휴</span>
+          <b class="hd-stat-v" id="sumLongest">설날 4일</b>
+          <small>2월 6일~9일</small>
+        </div>
+      </div>
+
+      <div class="hd-legend" aria-hidden="true">
+        <span class="hd-key hd-key-hol">공휴일</span>
+        <span class="hd-key hd-key-sub">대체공휴일</span>
+        <span class="hd-key hd-key-sat">토요일</span>
+        <span class="hd-key hd-key-sun">일요일</span>
+      </div>
+
+      <div class="hd-cal" id="calGrid">
+        <noscript><p class="fine">달력은 자바스크립트로 그립니다. 아래 공휴일 목록은 스크립트 없이도 볼 수 있습니다.</p></noscript>
+      </div>
+
+      <div class="table-wrap">
+        <table class="plain hd-table">
+          <caption class="sr">2027년 법정공휴일 24일 목록</caption>
+          <thead>
+            <tr><th scope="col">날짜</th><th scope="col">요일</th><th scope="col">공휴일</th><th scope="col">비고</th></tr>
+          </thead>
+          <tbody>
+            <tr data-hd="2027-01-01"><td>1월 1일</td><td>금</td><td class="hd-name">신정</td><td class="dim">1월 1일</td></tr>
+            <tr data-hd="2027-02-06"><td>2월 6일</td><td>토</td><td class="hd-name">설날 연휴</td><td class="dim">음력 12월 말일 · 토요일(대체공휴일 없음)</td></tr>
+            <tr data-hd="2027-02-07"><td>2월 7일</td><td>일</td><td class="hd-name">설날</td><td class="dim">음력 1월 1일 · 일요일</td></tr>
+            <tr data-hd="2027-02-08"><td>2월 8일</td><td>월</td><td class="hd-name">설날 연휴</td><td class="dim">음력 1월 2일</td></tr>
+            <tr data-hd="2027-02-09"><td>2월 9일</td><td>화</td><td class="hd-name">대체공휴일</td><td class="dim">설날이 일요일과 겹침</td></tr>
+            <tr data-hd="2027-03-01"><td>3월 1일</td><td>월</td><td class="hd-name">삼일절</td><td class="dim">국경일</td></tr>
+            <tr data-hd="2027-05-01"><td>5월 1일</td><td>토</td><td class="hd-name">노동절</td><td class="dim">토요일 · 2026년부터 공휴일</td></tr>
+            <tr data-hd="2027-05-03"><td>5월 3일</td><td>월</td><td class="hd-name">대체공휴일</td><td class="dim">노동절이 토요일과 겹침</td></tr>
+            <tr data-hd="2027-05-05"><td>5월 5일</td><td>수</td><td class="hd-name">어린이날</td><td class="dim">수요일</td></tr>
+            <tr data-hd="2027-05-13"><td>5월 13일</td><td>목</td><td class="hd-name">부처님오신날</td><td class="dim">음력 4월 8일</td></tr>
+            <tr data-hd="2027-06-06"><td>6월 6일</td><td>일</td><td class="hd-name">현충일</td><td class="dim">일요일 · 대체공휴일 없음</td></tr>
+            <tr data-hd="2027-07-17"><td>7월 17일</td><td>토</td><td class="hd-name">제헌절</td><td class="dim">토요일 · 2026년부터 공휴일</td></tr>
+            <tr data-hd="2027-07-19"><td>7월 19일</td><td>월</td><td class="hd-name">대체공휴일</td><td class="dim">제헌절이 토요일과 겹침</td></tr>
+            <tr data-hd="2027-08-15"><td>8월 15일</td><td>일</td><td class="hd-name">광복절</td><td class="dim">국경일 · 일요일</td></tr>
+            <tr data-hd="2027-08-16"><td>8월 16일</td><td>월</td><td class="hd-name">대체공휴일</td><td class="dim">광복절이 일요일과 겹침</td></tr>
+            <tr data-hd="2027-09-14"><td>9월 14일</td><td>화</td><td class="hd-name">추석 연휴</td><td class="dim">음력 8월 14일</td></tr>
+            <tr data-hd="2027-09-15"><td>9월 15일</td><td>수</td><td class="hd-name">추석</td><td class="dim">음력 8월 15일</td></tr>
+            <tr data-hd="2027-09-16"><td>9월 16일</td><td>목</td><td class="hd-name">추석 연휴</td><td class="dim">음력 8월 16일</td></tr>
+            <tr data-hd="2027-10-03"><td>10월 3일</td><td>일</td><td class="hd-name">개천절</td><td class="dim">국경일 · 일요일</td></tr>
+            <tr data-hd="2027-10-04"><td>10월 4일</td><td>월</td><td class="hd-name">대체공휴일</td><td class="dim">개천절이 일요일과 겹침</td></tr>
+            <tr data-hd="2027-10-09"><td>10월 9일</td><td>토</td><td class="hd-name">한글날</td><td class="dim">국경일 · 토요일</td></tr>
+            <tr data-hd="2027-10-11"><td>10월 11일</td><td>월</td><td class="hd-name">대체공휴일</td><td class="dim">한글날이 토요일과 겹침</td></tr>
+            <tr data-hd="2027-12-25"><td>12월 25일</td><td>토</td><td class="hd-name">기독탄신일</td><td class="dim">토요일</td></tr>
+            <tr data-hd="2027-12-27"><td>12월 27일</td><td>월</td><td class="hd-name">대체공휴일</td><td class="dim">기독탄신일이 토요일과 겹침</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">신정(1월 1일)과 현충일(6월 6일)은 주말과 겹쳐도 대체공휴일이 생기지 않습니다. 설날·추석 연휴는 일요일과 겹칠 때만, 국경일·노동절·어린이날·부처님오신날·기독탄신일은 토·일요일과 겹칠 때 대체공휴일이 생깁니다(같은 규정 제3조).</p>
+    </div>
+  </section>
+
+  <!-- ── 3일 이상 연휴 ───────────────────────────────────── -->
+  <section class="section section-alt" id="breaks">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>연차 없이 쉬는 3일 이상 연휴 10번</h2>
+        <p>주5일제 기준으로 토·일요일과 공휴일이 이어지는 구간입니다. 여기에 연차를 붙이면 아래 계산기의 조합이 만들어집니다.</p>
+      </div>
+      <div class="tool-grid">
+        <article class="tool-card tool-card-static hd-break" data-run="2027-01-01">
+          <span class="tool-tag">1월 · 3일</span>
+          <b>1월 1일(금) ~ 3일(일)</b>
+          <small>신정 + 주말. 새해 첫 연휴라 12월 31일 연차를 붙이면 4일이 됩니다.</small>
+          <span class="hd-break-place">이 시즌엔 <a href="#season-newyear">대관령 양떼목장·실내 아쿠아리움</a></span>
+        </article>
+        <article class="tool-card tool-card-static hd-break" data-run="2027-02-06">
+          <span class="tool-tag">2월 · 4일</span>
+          <b>2월 6일(토) ~ 9일(화)</b>
+          <small>설날 연휴 + 일요일 대체공휴일. <b>2027년 가장 긴 연휴</b>입니다.</small>
+          <span class="hd-break-place">이 시즌엔 <a href="#season-seollal">강릉 겨울 바다·경주</a></span>
+        </article>
+        <article class="tool-card tool-card-static hd-break" data-run="2027-02-27">
+          <span class="tool-tag">2~3월 · 3일</span>
+          <b>2월 27일(토) ~ 3월 1일(월)</b>
+          <small>삼일절 연휴. 매화·산수유 철과 겹치는 해에 맞춰 봄꽃 나들이를 잡기 좋습니다.</small>
+          <span class="hd-break-place">이 시즌엔 <a href="#season-earlyspring">광양 매화마을·구례 산수유</a></span>
+        </article>
+        <article class="tool-card tool-card-static hd-break" data-run="2027-05-01">
+          <span class="tool-tag">5월 · 3일</span>
+          <b>5월 1일(토) ~ 3일(월)</b>
+          <small>노동절 + 일요일 + 대체공휴일. 5월 4일 연차를 붙이면 어린이날까지 5일이 이어집니다.</small>
+          <span class="hd-break-place">이 시즌엔 <a href="#season-may">에버랜드·어린이대공원</a></span>
+        </article>
+        <article class="tool-card tool-card-static hd-break" data-run="2027-07-17">
+          <span class="tool-tag">7월 · 3일</span>
+          <b>7월 17일(토) ~ 19일(월)</b>
+          <small>제헌절 + 일요일 + 대체공휴일. 여름휴가를 7월로 당기는 사람에게 남는 구간입니다.</small>
+          <span class="hd-break-place">이 시즌엔 <a href="#season-summer">양양 낙산사·무주 덕유산</a></span>
+        </article>
+        <article class="tool-card tool-card-static hd-break" data-run="2027-08-14">
+          <span class="tool-tag">8월 · 3일</span>
+          <b>8월 14일(토) ~ 16일(월)</b>
+          <small>광복절 + 일요일 + 대체공휴일. 8월 17일 연차를 붙이면 4일, 13일까지 붙이면 5일입니다.</small>
+          <span class="hd-break-place">이 시즌엔 <a href="#season-summer">해운대·경포·대천</a></span>
+        </article>
+        <article class="tool-card tool-card-static hd-break" data-run="2027-09-14">
+          <span class="tool-tag">9월 · 3일</span>
+          <b>9월 14일(화) ~ 16일(목)</b>
+          <small>추석 연휴. 앞뒤로 연차 2일만 붙여도 9일이 되는, 2027년 가성비가 가장 좋은 구간입니다.</small>
+          <span class="hd-break-place">이 시즌엔 <a href="#season-chuseok">전주 한옥마을·안동 하회마을</a></span>
+        </article>
+        <article class="tool-card tool-card-static hd-break" data-run="2027-10-02">
+          <span class="tool-tag">10월 · 3일</span>
+          <b>10월 2일(토) ~ 4일(월)</b>
+          <small>개천절 + 일요일 + 대체공휴일. 10월 5~8일 연차 4일을 쓰면 한글날까지 10일이 됩니다.</small>
+          <span class="hd-break-place">이 시즌엔 <a href="#season-autumn">설악산·하늘공원 억새</a></span>
+        </article>
+        <article class="tool-card tool-card-static hd-break" data-run="2027-10-09">
+          <span class="tool-tag">10월 · 3일</span>
+          <b>10월 9일(토) ~ 11일(월)</b>
+          <small>한글날 + 일요일 + 대체공휴일. 개천절 연휴와 4일만 떨어져 있어 두 번으로 나눠 쓸 수 있습니다.</small>
+          <span class="hd-break-place">이 시즌엔 <a href="#season-autumn">경복궁 야간관람·남이섬</a></span>
+        </article>
+        <article class="tool-card tool-card-static hd-break" data-run="2027-12-25">
+          <span class="tool-tag">12월 · 3일</span>
+          <b>12월 25일(토) ~ 27일(월)</b>
+          <small>기독탄신일 + 일요일 + 대체공휴일. 12월 24일 연차를 붙이면 4일이 됩니다.</small>
+          <span class="hd-break-place">이 시즌엔 <a href="#season-yearend">롯데월드·제주 감귤 체험</a></span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 연차 최적화 결과 ────────────────────────────────── -->
+  <section class="section" id="plan">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>추천 연차 조합</h2>
+        <p id="planHeadline">연차 5일을 쓰고 24일을 쉬는 조합입니다. 연차는 한 번에 5일까지만 몰아 쓰고, 같은 연휴를 두 번 세지 않았습니다.</p>
+      </div>
+
+      <div class="hd-plan" id="planTrips" aria-live="polite"></div>
+
+      <div class="hd-sub">
+        <h3>연차 1일로 가장 오래 쉬는 조합</h3>
+        <p class="fine">한 번의 휴가에 쓴 연차 대비 총 휴가일이 큰 순서입니다. 같은 연휴에서 나온 비슷한 조합은 하나만 남겼습니다.</p>
+        <div class="table-wrap">
+          <table class="plain hd-deal" id="dealTable">
+            <thead><tr><th scope="col">휴가 기간</th><th scope="col">총 휴가</th><th scope="col">연차</th><th scope="col">연차 1일당</th><th scope="col">연휴</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="hd-sub">
+        <h3>연차 0일로 쉬는 날</h3>
+        <p class="fine">연차를 하나도 쓰지 않고 쉬는 3일 이상 연휴입니다. 합계 <b id="freeTotal">31일</b>입니다.</p>
+        <ul class="hd-chips" id="freeChips"></ul>
+      </div>
+
+      <div class="notice-inline">
+        <b>계산 기준</b>
+        <p>주5일제(토·일 휴무) 직장인 기준입니다. 연차는 하루 단위로만 세고, 반차·반반차는 반영하지 않았습니다. 한 번의 휴가에 쓰는 연차는 최대 5일, 한 번의 휴가는 최대 12일로 제한했습니다. 회사 취업규칙·단체협약에 따라 실제 휴무일이 다를 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 시즌별 명소 ─────────────────────────────────────── -->
+  <section class="section section-alt" id="seasons">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>연휴마다 어디로 갈까 — 시즌별 국내 명소</h2>
+        <p>2027년 연휴는 계절이 또렷하게 갈립니다. 1·2월은 설경과 온천, 3월은 매화, 5월은 가정의 달, 8월은 바다, 10월은 단풍과 억새, 12월은 연말입니다. 연휴 카드와 추천 조합에서 시즌을 고르면 그 시기에 맞는 곳만 골라 두었습니다.</p>
+      </div>
+
+      <div class="hd-filter" role="group" aria-label="추천 대상으로 명소 걸러 보기">
+        <button type="button" class="btn btn-ghost btn-sm is-on" data-filter="all">전체</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-filter="아이 동반">아이 동반</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-filter="커플">커플</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-filter="힐링">혼자·힐링</button>
+      </div>
+
+      <div class="hd-seasons">
+        <section class="hd-season" id="season-newyear">
+          <header class="hd-season-head">
+            <span class="hd-season-tag">1월 1~3일 · 연차 0일</span>
+            <h3>새해 · 한겨울</h3>
+            <p>짧은 연휴라 이동 거리를 줄이는 편이 좋습니다. 눈 덮인 고원과 실내 수족관처럼 날씨 영향을 덜 받는 곳을 골랐습니다.</p>
+          </header>
+          <div class="hd-places">
+            <article class="hd-place" data-tags="아이 동반 커플">
+              <h4>대관령 양떼목장</h4>
+              <p class="hd-place-meta">강원 평창 · <span class="hd-place-tags">아이 동반 · 커플</span></p>
+              <p>해발 약 920m 고원이 눈에 덮이면 1.2km 순환 산책로를 따라 설원 능선이 이어집니다. 겨울에는 방목을 마친 양들이 축사에 있어 먹이 주기 체험으로 만납니다.</p>
+              <p class="hd-place-tip"><b>팁</b> 겨울철 09:00~17:00, 매표 마감 16:00. 36개월 미만 영유아는 무료입니다(입장료 대인 9,000원·소인 7,000원, 2026년 12월 기준). 눈길이 얼면 미끄럽습니다.</p>
+            </article>
+            <article class="hd-place" data-tags="아이 동반 커플">
+              <h4>알펜시아 스키장</h4>
+              <p class="hd-place-meta">강원 평창 · <span class="hd-place-tags">아이 동반 · 커플</span></p>
+              <p>숙소와 슬로프가 한자리에 있어 첫 스키·눈썰매 나들이에 동선이 짧습니다.</p>
+              <p class="hd-place-tip"><b>팁</b> 셔틀과 장비 렌털 운영 여부를 예약 전에 확인하세요. 대관령 양떼목장과 차로 20분 안쪽이라 1박 2일 코스로 묶기 좋습니다.</p>
+            </article>
+            <article class="hd-place" data-tags="아이 동반">
+              <h4>코엑스 아쿠아리움</h4>
+              <p class="hd-place-meta">서울 강남 · <span class="hd-place-tags">아이 동반</span></p>
+              <p>한겨울 실내에서 유모차로 돌 수 있는 대형 수족관입니다. 바깥이 추운 1월에 반나절 일정으로 안전합니다.</p>
+              <p class="hd-place-tip"><b>팁</b> 지하철 2호선 삼성역·9호선 봉은사역과 실내로 이어집니다. 주말은 개장 직후 입장이 가장 여유롭습니다.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="hd-season" id="season-seollal">
+          <header class="hd-season-head">
+            <span class="hd-season-tag">2월 6~9일 · 연차 0일 · 4일</span>
+            <h3>설날 연휴</h3>
+            <p>2027년 가장 긴 연휴입니다. 귀성 일정이 끝난 뒤 하루를 붙여 가까운 곳으로 움직이기 좋습니다.</p>
+          </header>
+          <div class="hd-places">
+            <article class="hd-place" data-tags="아이 동반 커플">
+              <h4>강릉 안목해변 커피거리 · 경포호</h4>
+              <p class="hd-place-meta">강원 강릉 · <span class="hd-place-tags">아이 동반 · 커플</span></p>
+              <p>겨울 동해 바다와 호수를 한 번에 보는 코스입니다. 연휴에 가족이 모여 하루 정도 움직이기 좋은 거리입니다.</p>
+              <p class="hd-place-tip"><b>팁</b> KTX 강릉선으로 강릉역까지 온 뒤 시내버스나 렌터카로 이동합니다. 설날 당일은 문을 닫는 가게가 많아 전날·다음 날에 배치하세요.</p>
+            </article>
+            <article class="hd-place" data-tags="아이 동반 힐링">
+              <h4>경주 황리단길 · 불국사</h4>
+              <p class="hd-place-meta">경북 경주 · <span class="hd-place-tags">아이 동반 · 힐링</span></p>
+              <p>한겨울에도 사람이 덜 몰려 유적을 천천히 볼 수 있습니다. 황리단길은 카페와 식당이 모여 있어 아이와 중간 휴식이 쉽습니다.</p>
+              <p class="hd-place-tip"><b>팁</b> KTX 신경주역에서 버스나 택시로 시내까지 이동합니다. 연휴에는 식당 영업 여부를 미리 확인하세요.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="hd-season" id="season-earlyspring">
+          <header class="hd-season-head">
+            <span class="hd-season-tag">2월 27일~3월 1일 · 연차 0일</span>
+            <h3>삼일절 · 늦겨울</h3>
+            <p>매화와 산수유가 가장 먼저 봄을 알리는 시기입니다. 개화 시기는 해마다 달라 출발 전에 현지 소식을 확인하세요.</p>
+          </header>
+          <div class="hd-places">
+            <article class="hd-place" data-tags="커플 힐링">
+              <h4>광양 매화마을</h4>
+              <p class="hd-place-meta">전남 광양 · <span class="hd-place-tags">커플 · 힐링</span></p>
+              <p>평년 기준 3월 초순이 매화 절정입니다. 삼일절 연휴가 매화 철과 겹치는 해에 맞춰 가기 좋습니다.</p>
+              <p class="hd-place-tip"><b>팁</b> 주차장에서 마을까지 오르막이 이어져 유모차보다 아기띠가 편합니다.</p>
+            </article>
+            <article class="hd-place" data-tags="커플 힐링">
+              <h4>구례 산수유마을</h4>
+              <p class="hd-place-meta">전남 구례 · <span class="hd-place-tags">커플 · 힐링</span></p>
+              <p>평년 기준 3월 중순, 마을 전체가 노란 산수유로 물듭니다. 지리산 자락이라 봄바람이 늦게까지 서늘합니다.</p>
+              <p class="hd-place-tip"><b>팁</b> 마을 안 길이 좁아 주차 후 걸어 다니는 편이 빠릅니다. 겹쳐 입을 옷을 챙기세요.</p>
+            </article>
+            <article class="hd-place" data-tags="아이 동반 커플">
+              <h4>수원 화성</h4>
+              <p class="hd-place-meta">경기 수원 · <span class="hd-place-tags">아이 동반 · 커플</span></p>
+              <p>성곽을 따라 걷는 길이 완만해 유모차로도 돌 수 있습니다. 3월 초 수도권에서 반나절 나들이로 부담이 없습니다.</p>
+              <p class="hd-place-tip"><b>팁</b> 수원역에서 버스로 화성행궁 쪽으로 이동합니다. 행궁동 골목에 식당과 카페가 모여 있습니다.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="hd-season" id="season-may">
+          <header class="hd-season-head">
+            <span class="hd-season-tag">5월 1~3일 · 5월 5일 · 5월 13일</span>
+            <h3>5월 가정의 달</h3>
+            <p>2027년 5월은 공휴일이 세 번이라 연차를 조금만 붙여도 두 번의 긴 휴가를 만들 수 있습니다. 아이 동반 일정이 가장 많은 달입니다.</p>
+          </header>
+          <div class="hd-places">
+            <article class="hd-place" data-tags="아이 동반">
+              <h4>에버랜드</h4>
+              <p class="hd-place-meta">경기 용인 · <span class="hd-place-tags">아이 동반</span></p>
+              <p>어린이날 전후로 가족 단위 방문이 가장 많은 시기입니다. 수도권에서 당일로 다녀오기 좋습니다.</p>
+              <p class="hd-place-tip"><b>팁</b> 주차와 입장권을 미리 예약하고 개장 직후에 들어가면 인기 시설 대기가 짧습니다. 유아 놀이터와 수유실 위치를 먼저 확인하세요.</p>
+            </article>
+            <article class="hd-place" data-tags="아이 동반">
+              <h4>서울 어린이대공원</h4>
+              <p class="hd-place-meta">서울 광진 · <span class="hd-place-tags">아이 동반</span></p>
+              <p>공원 입장이 무료이고 동물원·놀이시설이 한곳에 있어 어린이날에 반나절로 충분합니다.</p>
+              <p class="hd-place-tip"><b>팁</b> 지하철 5호선·7호선 어린이대공원역에서 바로 이어집니다. 5월 5일은 오전이 상대적으로 덜 붐빕니다.</p>
+            </article>
+            <article class="hd-place" data-tags="힐링 커플">
+              <h4>조계사 연등 · 종로 연등행렬</h4>
+              <p class="hd-place-meta">서울 종로 · <span class="hd-place-tags">힐링 · 커플</span></p>
+              <p>부처님오신날 무렵 조계사와 청계천 일대에 전통등이 걸리고 연등회 연등행렬이 종로를 지납니다. 연등회는 유네스코 인류무형문화유산입니다.</p>
+              <p class="hd-place-tip"><b>팁</b> 행사 날짜는 해마다 부처님오신날 전후 주말로 정해지니 그해 일정을 확인하세요. 1호선 종각역·3호선 안국역에서 도보권입니다.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="hd-season" id="season-earlysummer">
+          <header class="hd-season-head">
+            <span class="hd-season-tag">6월 5~6일 · 연차 0일</span>
+            <h3>초여름 · 현충일</h3>
+            <p>이틀뿐인 연휴라 서울 근교로 짧게 움직이는 편이 낫습니다. 5일 연차를 붙이면 6월 10일까지 이어집니다.</p>
+          </header>
+          <div class="hd-places">
+            <article class="hd-place" data-tags="아이 동반 힐링">
+              <h4>국립서울현충원</h4>
+              <p class="hd-place-meta">서울 동작 · <span class="hd-place-tags">아이 동반 · 힐링</span></p>
+              <p>현충일 당일 추모 분위기 속에 아이와 함께 걷기 좋은 곳입니다. 6월 초 숲길이 짙은 초록입니다.</p>
+              <p class="hd-place-tip"><b>팁</b> 현충일 오전에는 참배객이 많습니다. 4호선·9호선 동작역에서 도보로 이어집니다.</p>
+            </article>
+            <article class="hd-place" data-tags="아이 동반 커플">
+              <h4>서울숲 · 뚝섬한강공원</h4>
+              <p class="hd-place-meta">서울 성동 · <span class="hd-place-tags">아이 동반 · 커플</span></p>
+              <p>초여름 한강 바람과 숲 그늘이 함께 있어 유모차 산책에 좋습니다. 사슴 방사장과 놀이터가 있습니다.</p>
+              <p class="hd-place-tip"><b>팁</b> 수인분당선 서울숲역에서 바로 이어집니다. 주말 오후는 주차 대기가 길어 대중교통이 빠릅니다.</p>
+            </article>
+            <article class="hd-place" data-tags="커플 힐링">
+              <h4>아침고요수목원</h4>
+              <p class="hd-place-meta">경기 가평 · <span class="hd-place-tags">커플 · 힐링</span></p>
+              <p>6월 초 정원이 가장 짙어지는 시기입니다. 계곡 옆 산책로라 초여름에도 덥지 않습니다.</p>
+              <p class="hd-place-tip"><b>팁</b> 대중교통보다 차가 편합니다. 주차장에서 정원까지 완만한 오르막이 있어 바퀴가 큰 유모차가 유리합니다.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="hd-season" id="season-summer">
+          <header class="hd-season-head">
+            <span class="hd-season-tag">7월 17~19일 · 8월 14~16일</span>
+            <h3>여름휴가 · 제헌절·광복절</h3>
+            <p>2027년 여름 연휴는 두 번입니다. 7월에 한 번, 8월에 한 번 나눠 쓰거나 8월 연휴에 연차를 붙여 본휴가로 쓰는 방법이 있습니다.</p>
+          </header>
+          <div class="hd-places">
+            <article class="hd-place" data-tags="아이 동반 커플">
+              <h4>양양 낙산사 · 낙산해변</h4>
+              <p class="hd-place-meta">강원 양양 · <span class="hd-place-tags">아이 동반 · 커플</span></p>
+              <p>동해 바다를 바로 앞에 둔 사찰과 해변이 이어집니다. 7월 중순부터 피서객이 늘고, 8월에는 해수욕과 일출을 함께 볼 수 있습니다.</p>
+              <p class="hd-place-tip"><b>팁</b> 동서울터미널·강남에서 양양행 시외버스가 있습니다. 절에서 해변까지 내려가는 길이 가팔라 아기띠가 편합니다.</p>
+            </article>
+            <article class="hd-place" data-tags="아이 동반 힐링">
+              <h4>무주 덕유산 리조트</h4>
+              <p class="hd-place-meta">전북 무주 · <span class="hd-place-tags">아이 동반 · 힐링</span></p>
+              <p>여름에는 곤돌라를 타고 해발 1,500m 안팎의 서늘한 능선을 오를 수 있습니다. 7월 말~8월 초 무더위를 피하기 좋습니다.</p>
+              <p class="hd-place-tip"><b>팁</b> 곤돌라 운행 시간과 날씨에 따른 운휴 여부를 확인하세요. 리조트 숙소와 워터파크를 함께 쓰는 일정이 일반적입니다.</p>
+            </article>
+            <article class="hd-place" data-tags="커플 아이 동반">
+              <h4>해운대 · 광안리 해수욕장</h4>
+              <p class="hd-place-meta">부산 · <span class="hd-place-tags">커플 · 아이 동반</span></p>
+              <p>8월 중순이 해수욕과 야경이 함께 좋은 시기입니다. 광안대교 야경은 밤 일정으로 따로 잡기 좋습니다.</p>
+              <p class="hd-place-tip"><b>팁</b> KTX 부산역에서 지하철로 이동하고, 두 해변 모두 역에서 도보권입니다. 8월 초·중순 주차는 사실상 어렵습니다.</p>
+            </article>
+            <article class="hd-place" data-tags="아이 동반">
+              <h4>경포해변 · 경포호</h4>
+              <p class="hd-place-meta">강원 강릉 · <span class="hd-place-tags">아이 동반</span></p>
+              <p>바다와 호수를 오가며 하루를 보낼 수 있습니다. 수도권에서 KTX로 2시간 안팎이라 2박 3일 휴가에 맞습니다.</p>
+              <p class="hd-place-tip"><b>팁</b> KTX 강릉역에서 버스로 해변까지 이동합니다. 해수욕장 개장·운영 기간은 해마다 공지가 다릅니다.</p>
+            </article>
+            <article class="hd-place" data-tags="아이 동반">
+              <h4>대천해수욕장</h4>
+              <p class="hd-place-meta">충남 보령 · <span class="hd-place-tags">아이 동반</span></p>
+              <p>수도권에서 가까운 대형 해수욕장이라 광복절 짧은 연휴에 차로 다녀오기 좋습니다.</p>
+              <p class="hd-place-tip"><b>팁</b> 장항선 대천역에서 버스로 이동합니다. 연휴에는 오전 9시 이전 도착이 주차에 유리합니다.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="hd-season" id="season-chuseok">
+          <header class="hd-season-head">
+            <span class="hd-season-tag">9월 14~16일 · 연차 0일</span>
+            <h3>추석 · 초가을</h3>
+            <p>추석 연휴는 화~목요일이라 앞뒤로 연차를 붙이는 맛이 가장 큽니다. 늦더위가 꺾여 걷기 좋은 시기입니다.</p>
+          </header>
+          <div class="hd-places">
+            <article class="hd-place" data-tags="아이 동반 커플">
+              <h4>전주 한옥마을</h4>
+              <p class="hd-place-meta">전북 전주 · <span class="hd-place-tags">아이 동반 · 커플</span></p>
+              <p>추석 연휴에 한복 입고 걷기 좋은 골목입니다. 늦여름 더위가 꺾이는 시기라 낮 이동이 편합니다.</p>
+              <p class="hd-place-tip"><b>팁</b> KTX 전주역에서 버스로 이동합니다. 연휴에는 주차장이 일찍 차니 대중교통이 낫습니다.</p>
+            </article>
+            <article class="hd-place" data-tags="아이 동반 힐링">
+              <h4>안동 하회마을</h4>
+              <p class="hd-place-meta">경북 안동 · <span class="hd-place-tags">아이 동반 · 힐링</span></p>
+              <p>낙동강이 감싸는 전통 마을로, 초가을 강바람과 함께 걸을 수 있습니다. 추석에 전통 분위기를 느끼기 좋습니다.</p>
+              <p class="hd-place-tip"><b>팁</b> 마을 입장은 유료이고 관람 시간이 정해져 있어 도착 전에 확인하세요. 안동 시외버스터미널에서 버스로 이동합니다.</p>
+            </article>
+            <article class="hd-place" data-tags="아이 동반">
+              <h4>한국민속촌</h4>
+              <p class="hd-place-meta">경기 용인 · <span class="hd-place-tags">아이 동반</span></p>
+              <p>추석 연휴에 전통 민속 체험 프로그램을 운영해 온 곳입니다. 수도권에서 당일로 다녀오기 좋습니다.</p>
+              <p class="hd-place-tip"><b>팁</b> 연휴 프로그램과 운영 시간은 해마다 달라 공지로 확인하세요. 유모차 대여가 가능합니다.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="hd-season" id="season-autumn">
+          <header class="hd-season-head">
+            <span class="hd-season-tag">10월 2~4일 · 10월 9~11일</span>
+            <h3>가을 · 개천절·한글날</h3>
+            <p>산림청 단풍 예측 기준으로 10월 초에는 강원 북부 산지부터 물들기 시작하고, 전국 절정은 10월 중·하순입니다. 10월 초 연휴는 초입 단풍과 억새를 보는 시기입니다.</p>
+          </header>
+          <div class="hd-places">
+            <article class="hd-place" data-tags="커플 힐링">
+              <h4>설악산 권금성 케이블카</h4>
+              <p class="hd-place-meta">강원 속초 · <span class="hd-place-tags">커플 · 힐링</span></p>
+              <p>10월 초 강원 북부 산지부터 단풍이 시작됩니다. 설악산 절정은 보통 10월 중·하순이라 연휴에는 초입 단풍을 봅니다.</p>
+              <p class="hd-place-tip"><b>팁</b> 케이블카는 대기가 길어 개장 직후나 평일 오전이 낫습니다. 산행 없이 권금성 전망대만 다녀오는 코스도 있습니다.</p>
+            </article>
+            <article class="hd-place" data-tags="커플 힐링">
+              <h4>하늘공원 억새밭</h4>
+              <p class="hd-place-meta">서울 마포 · <span class="hd-place-tags">커플 · 힐링</span></p>
+              <p>10월 중·하순이 억새 절정입니다. 해 질 무렵 은빛 억새와 노을이 겹칩니다.</p>
+              <p class="hd-place-tip"><b>팁</b> 6호선 월드컵경기장역에서 도보 30~40분, 언덕이라 아기띠가 편합니다. 난지천공원 주차장에서 맹꽁이 전기차를 타고 오를 수도 있습니다.</p>
+            </article>
+            <article class="hd-place" data-tags="커플 힐링">
+              <h4>경복궁 야간관람</h4>
+              <p class="hd-place-meta">서울 종로 · <span class="hd-place-tags">커플 · 힐링</span></p>
+              <p>해마다 봄·가을 두 차례 야간관람을 운영합니다. 조명 아래 경회루와 근정전을 보는 코스입니다.</p>
+              <p class="hd-place-tip"><b>팁</b> 사전 인터넷 예매가 필수에 가깝습니다(1일 3,000매, 1인 4매, 관람료 3,000원, 2026년 하반기 기준). 월·화요일은 운영하지 않고 만 6세 이하와 한복 착용자는 무료입니다.</p>
+            </article>
+            <article class="hd-place" data-tags="아이 동반 커플">
+              <h4>남이섬</h4>
+              <p class="hd-place-meta">강원 춘천 · <span class="hd-place-tags">아이 동반 · 커플</span></p>
+              <p>10월 중순부터 은행나무길이 노랗게 물듭니다. 섬 전체가 평지라 유모차로 돌기 좋습니다.</p>
+              <p class="hd-place-tip"><b>팁</b> 선착장에서 배로 입장하며 주차 후 도보 이동입니다. 단풍철 주말에는 입장 대기가 길어 오전이 낫습니다.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="hd-season" id="season-yearend">
+          <header class="hd-season-head">
+            <span class="hd-season-tag">12월 25~27일 · 연차 0일</span>
+            <h3>연말 · 성탄</h3>
+            <p>한 해를 정리하는 연휴입니다. 아이와 실내에서 하루, 어른끼리 짧게 여행하는 일정이 어울립니다.</p>
+          </header>
+          <div class="hd-places">
+            <article class="hd-place" data-tags="아이 동반 커플">
+              <h4>롯데월드 어드벤처</h4>
+              <p class="hd-place-meta">서울 송파 · <span class="hd-place-tags">아이 동반 · 커플</span></p>
+              <p>연말 시즌 장식과 퍼레이드가 실내에서 이어져 한겨울에도 아이와 하루를 보내기 좋습니다.</p>
+              <p class="hd-place-tip"><b>팁</b> 2호선·8호선 잠실역과 바로 이어집니다. 연말 주말은 오전 입장이 대기에서 유리합니다.</p>
+            </article>
+            <article class="hd-place" data-tags="아이 동반 커플">
+              <h4>제주 감귤 체험</h4>
+              <p class="hd-place-meta">제주 · <span class="hd-place-tags">아이 동반 · 커플</span></p>
+              <p>12월은 노지 감귤 수확이 끝물로 이어지는 시기라 체험 농가가 아이와 함께하기 좋습니다.</p>
+              <p class="hd-place-tip"><b>팁</b> 항공으로 들어가 렌터카를 쓰는 일정이 일반적입니다. 체험 농가는 예약제가 많아 미리 확인하세요.</p>
+            </article>
+            <article class="hd-place" data-tags="커플 힐링">
+              <h4>청계천 · 광화문 연말 조명</h4>
+              <p class="hd-place-meta">서울 종로 · <span class="hd-place-tags">커플 · 힐링</span></p>
+              <p>12월 도심 하천과 광장에 연말 조명이 들어옵니다. 실내외를 오가며 짧게 걷기 좋습니다.</p>
+              <p class="hd-place-tip"><b>팁</b> 5호선 광화문역·1호선 종각역에서 도보권입니다. 조명 점등 기간은 해마다 달라 공지를 확인하세요.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <div class="hd-gear">
+        <p class="hd-gear-title">아이와 나들이, 챙기면 편한 것</p>
+        <ul class="hd-gear-list">
+          <li>
+            <a href="https://link.coupang.com/a/jw3g00rGz6" target="_blank" rel="noopener noreferrer sponsored">
+              <b>휴대용 유모차</b>
+              <span>기차·차 트렁크에 들어가는 접이식. 연휴 이동이 많은 5월·8월에 특히 체감이 큽니다.</span>
+              <span class="pi-go"><span class="go-long">쿠팡에서 </span>보기</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://link.coupang.com/a/jw88tdXtRc" target="_blank" rel="noopener noreferrer sponsored">
+              <b>휴대용 부스터시트</b>
+              <span>여행지 식당에서 어른 의자에 앉혀 먹일 때. 설날·추석처럼 외식이 많은 연휴에 유용합니다.</span>
+              <span class="pi-go"><span class="go-long">쿠팡에서 </span>보기</span>
+            </a>
+          </li>
+        </ul>
+        <p class="pick-disclosure">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 상품 선택과 구매는 직접 판단해 주세요.</p>
+      </div>
+
+      <p class="fine">명소 운영 시간·요금·행사 일정은 해마다 바뀝니다. 이 페이지는 장소의 위치와 계절 특성만 정리했고, 방문 전에 각 장소 공식 안내로 확인하세요.</p>
+    </div>
+  </section>
+
+  <!-- ── 일본 여행 ──────────────────────────────────────── -->
+  <section class="section" id="japan">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>해외도 한 번 — 연휴로 다녀오는 일본</h2>
+        <p>일본 여행은 <strong>한국 연휴와 일본 연휴가 겹치는지</strong>가 비용을 가릅니다. 2027년에는 두 나라 공휴일이 <strong>5월 1~5일, 7월 17~19일, 10월 9~11일</strong>에 겹칩니다. 이때는 항공·숙소가 가장 비싸고, 겹치지 않는 연휴는 같은 돈으로 한 단계 좋은 숙소를 잡을 수 있습니다.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="plain hd-cross">
+          <caption class="sr">2027년 한국과 일본 공휴일이 겹치는 연휴</caption>
+          <thead><tr><th scope="col">기간</th><th scope="col">한국</th><th scope="col">일본</th><th scope="col">여행 영향</th></tr></thead>
+          <tbody>
+            <tr data-cross="2027-05-01"><td>5월 1일(토)~5일(수)</td><td>노동절·어린이날</td><td>골든위크 5연휴</td><td class="dim">가장 비쌈 · 5월 13~16일로 대체 추천</td></tr>
+            <tr data-cross="2027-07-17"><td>7월 17일(토)~19일(월)</td><td>제헌절 연휴</td><td>바다의 날 3연휴</td><td class="dim">항공·숙소 상승</td></tr>
+            <tr data-cross="2027-10-09"><td>10월 9일(토)~11일(월)</td><td>한글날 연휴</td><td>스포츠의 날 3연휴</td><td class="dim">단풍 성수기와 겹침</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">일본 공휴일은 국립천문대 「2027년 역요항」 기준입니다. 오봉(8월 13~16일)과 연말연시(12월 29일~1월 3일)는 법정 공휴일은 아니지만 실제 성수기입니다.</p>
+
+      <div class="hd-jp">
+        <article class="hd-jp-card">
+          <div class="hd-jp-top"><span class="hd-fit hd-fit-ok">딱 맞음</span><span class="hd-jp-align">설날 2월 6~9일</span></div>
+          <h3>삿포로 · 니세코</h3>
+          <p class="hd-jp-region">홋카이도 · 아이 동반 · 커플</p>
+          <p>삿포로 눈축제는 보통 2월 초순에 열립니다. 오도리공원 눈 조형과 스스키노 거리를 하루에 볼 수 있고, 니세코와 노보리베쓰 온천을 2박 3일로 묶기 좋습니다.</p>
+          <p class="hd-place-tip"><b>팁</b> 김포~신치토세 직항은 2시간 30분 안팎입니다. 눈축제 기간 숙소는 1년 전부터 차니 3~4개월 전에 예약하세요. 방한 장갑·방수 부츠가 필수입니다.</p>
+        </article>
+        <article class="hd-jp-card">
+          <div class="hd-jp-top"><span class="hd-fit hd-fit-need">연차 필요</span><span class="hd-jp-align">삼일절 2월 27일~3월 1일</span></div>
+          <h3>도쿄 · 하코네</h3>
+          <p class="hd-jp-region">간토 · 아이 동반 · 커플</p>
+          <p>3월 초는 벚꽃보다 매화(우메) 철입니다. 도쿄 근교 온천과 하코네를 묶으면 짧은 연휴에도 일정이 찹니다.</p>
+          <p class="hd-place-tip"><b>팁</b> 도쿄 벚꽃은 보통 3월 말~4월 초라 삼일절 연휴에는 이릅니다. 벚꽃을 보려면 연차 4~5일을 붙여 3월 말로 잡으세요. 일본도 3월 20~22일이 연휴입니다.</p>
+        </article>
+        <article class="hd-jp-card">
+          <div class="hd-jp-top"><span class="hd-fit hd-fit-need">연차 필요</span><span class="hd-jp-align">4월 초 (한국 공휴일 없음)</span></div>
+          <h3>도쿄 · 교토 벚꽃</h3>
+          <p class="hd-jp-region">간토·간사이 · 커플 · 힐링</p>
+          <p>교토 철학의 길·마루야마공원, 도쿄 우에노공원·치도리가후치가 4월 초순 절정입니다. 2027년 4월에는 한국 공휴일이 없어 연차로만 만들 수 있습니다.</p>
+          <p class="hd-place-tip"><b>팁</b> 벚꽃 시즌은 일본에서도 최고 성수기라 항공·숙소가 크게 오릅니다. 개화 예상은 1월 말에 발표되니 그 뒤에 날짜를 확정하세요.</p>
+        </article>
+        <article class="hd-jp-card">
+          <div class="hd-jp-top"><span class="hd-fit hd-fit-busy">성수기 주의</span><span class="hd-jp-align">5월 1~9일 (연차 붙이기)</span></div>
+          <h3>오사카 · 후쿠오카</h3>
+          <p class="hd-jp-region">간사이·규슈 · 아이 동반 · 커플</p>
+          <p>유니버설 스튜디오 재팬과 후쿠오카 하카타·텐진은 아이와 2박 3일로 다니기 좋습니다. 부산에서는 배로도 갈 수 있습니다.</p>
+          <p class="hd-place-tip"><b>팁</b> 5월 1~5일은 일본도 골든위크 5연휴라 항공·숙소가 가장 비쌉니다. 같은 연차라면 5월 13~16일(부처님오신날 연휴)로 미루는 편이 쌈니다.</p>
+        </article>
+        <article class="hd-jp-card">
+          <div class="hd-jp-top"><span class="hd-fit hd-fit-busy">성수기 주의</span><span class="hd-jp-align">광복절 8월 14~16일</span></div>
+          <h3>오키나와</h3>
+          <p class="hd-jp-region">오키나와 · 아이 동반 · 커플</p>
+          <p>8월 중순은 해수욕과 스노클링이 가장 좋은 시기입니다. 리조트 풀과 바다를 오가며 아이와 머무는 일정이 많습니다.</p>
+          <p class="hd-place-tip"><b>팁</b> 8월 13~16일은 일본 오봉 연휴라 일본 국내선까지 만원입니다. 항공·숙소는 4~5개월 전에 잡고, 태풍철이라 일정에 여유를 두세요.</p>
+        </article>
+        <article class="hd-jp-card">
+          <div class="hd-jp-top"><span class="hd-fit hd-fit-ok">딱 맞음</span><span class="hd-jp-align">추석 9월 14~16일</span></div>
+          <h3>교토 · 오사카 (추석)</h3>
+          <p class="hd-jp-region">간사이 · 커플 · 힐링</p>
+          <p>9월 중순은 늦더위가 꺾이고 사람이 덜 몰리는 시기입니다. 교토 기온·청수사, 오사카 도톤보리를 3박 4일로 둘러보기 좋습니다.</p>
+          <p class="hd-place-tip"><b>팁</b> 일본 9월 연휴는 9월 18~20일(경로의 날)이라 추석 연휴(14~16일)는 그보다 앞이라 상대적으로 한산합니다. 연차를 붙여 20일까지 늘리면 일본 연휴와 겹칩니다.</p>
+        </article>
+        <article class="hd-jp-card">
+          <div class="hd-jp-top"><span class="hd-fit hd-fit-need">연차 필요</span><span class="hd-jp-align">개천절 10월 2~4일 · 한글날 10월 9~11일</span></div>
+          <h3>닛코 · 도쿄 단풍</h3>
+          <p class="hd-jp-region">간토 · 커플 · 힐링</p>
+          <p>닛코 이로하자카와 주젠지호는 10월 중순부터 단풍이 듭니다. 도쿄에서 2시간 안팎이라 2박 3일로 다녀오기 좋습니다.</p>
+          <p class="hd-place-tip"><b>팁</b> 10월 초 연휴에는 닛코도 단풍 초입입니다. 절정을 보려면 10월 중·하순으로 미루고, 10월 9~11일은 일본 스포츠의 날 연휴라 겹칩니다.</p>
+        </article>
+        <article class="hd-jp-card">
+          <div class="hd-jp-top"><span class="hd-fit hd-fit-ok">딱 맞음</span><span class="hd-jp-align">성탄 12월 25~27일</span></div>
+          <h3>도쿄 · 삿포로 (연말)</h3>
+          <p class="hd-jp-region">간토·홋카이도 · 아이 동반 · 커플</p>
+          <p>12월 도쿄는 일루미네이션과 디즈니 크리스마스 시즌이고, 삿포로는 스키 시즌 초입입니다.</p>
+          <p class="hd-place-tip"><b>팁</b> 일본 연말연시 성수기는 12월 29일~1월 3일이라 12월 27일까지 돌아오면 상대적으로 덜 붐빕니다. 귀국편은 27일 오전으로 잡으세요.</p>
+        </article>
+      </div>
+      <p class="fine">항공권·숙소 가격은 시점마다 달라지므로 이 페이지는 시기 적합성만 짚었습니다. 여권 유효기간과 입국 규정은 외교부 해외안전여행에서 확인하세요.</p>
+    </div>
+  </section>
+
+  <!-- ── 여행 준비물 ──────────────────────────────────────── -->
+  <section class="section section-alt" id="prep">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>연휴 여행 준비물 체크리스트</h2>
+        <p>국내는 전날 한 번, 일본은 일주일 전에 한 번 점검하면 빠뜨리는 일이 줄어듭니다. 아이 동반 기준으로 추렸습니다.</p>
+      </div>
+      <div class="hd-check-grid">
+        <div class="hd-check">
+          <h3>국내 · 1박 2일</h3>
+          <ul>
+            <li>기차·렌터카·숙소 예약 확인서</li>
+            <li>아이 건강보험증(모바일 건강보험증 가능)</li>
+            <li>유모차 또는 아기띠, 아이 여벌옷</li>
+            <li>이유식·간식·물, 휴대용 식기</li>
+            <li>해열제·체온계 등 상비약</li>
+            <li>보조배터리, 충전기</li>
+          </ul>
+        </div>
+        <div class="hd-check">
+          <h3>일본 · 2박 3일</h3>
+          <ul>
+            <li>여권 (유효기간 6개월 이상 권장)</li>
+            <li>항공·숙소 예약 확인서(이메일 저장)</li>
+            <li>Visit Japan Web 입국·세관 QR</li>
+            <li>엔화 소액 현금, 해외 결제 카드</li>
+            <li>eSIM 또는 로밍, 여행자보험</li>
+            <li>상비약과 처방전, 100V 콘센트 확인</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hd-aff">
+        <h3>여행 필수품, 이렇게 준비합니다</h3>
+        <ul class="hd-aff-list">
+          <li data-coupang-slot="travel-esim">
+            <b>eSIM·로밍</b>
+            <span>출발 전에 개통하고 공항에서 바로 쓰는 편이 쌉니다. 일본은 3~5일권이면 충분합니다.</span>
+          </li>
+          <li data-coupang-slot="travel-battery">
+            <b>보조배터리</b>
+            <span>기내 반입만 되고 위탁 수하물은 안 됩니다. 10,000mAh 안팎이 하루 일정에 맞습니다.</span>
+          </li>
+          <li data-coupang-slot="travel-stroller-cover">
+            <b>유모차 방한·레인커버</b>
+            <span>2월 삿포로와 8월 오키나와 모두 필요합니다. 접이식 유모차에 맞는 규격을 확인하세요.</span>
+          </li>
+          <li data-coupang-slot="travel-kit">
+            <b>여행 상비약 파우치</b>
+            <span>해열제·밴드·소화제를 한 파우치에. 액체류는 기내 100ml 제한을 확인하세요.</span>
+          </li>
+        </ul>
+        <p class="pick-disclosure">여행 준비물 목록은 정보 제공용입니다. 쿠팡 파트너스 제휴 링크는 준비되는 대로 이 자리에 연결합니다.</p>
+        <!--
+          제휴 링크 연결 방법 (쿠팡파트너스 AF2364261)
+          1) 쿠팡파트너스에서 상품 단축링크를 만듭니다.
+          2) 아래 li 안의 <b> 앞에 <a href="https://link.coupang.com/a/XXXX" target="_blank" rel="noopener noreferrer sponsored"> 를,
+             </span> 뒤에 </a> 를 넣어 li 전체를 링크로 감쌉니다. (index.html 의 .pick-item 구조와 같음)
+          3) 링크를 넣은 li 에 class="is-live" 를 붙이면 아래 CSS가 화살표와 강조를 켭니다.
+          대상 슬롯: travel-esim, travel-battery, travel-stroller-cover, travel-kit
+        -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 목표 한 줄 플래너 ───────────────────────────────── -->
+  <section class="section" id="planner">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>2027년 목표 한 줄 플래너 (미리보기)</h2>
+        <p>올해 이루고 싶은 일을 한 줄로 적으면, 위에서 계산한 휴가 일정에 붙여 인쇄할 수 있는 문장으로 만들어 드립니다. 저장이나 전송 없이 화면에서만 만들어집니다.</p>
+      </div>
+      <div class="hd-planner">
+        <div class="field">
+          <label for="goalInput">2027년 목표 한 줄</label>
+          <input type="text" id="goalInput" maxlength="60" placeholder="예: 도현이와 첫 바다 여행 다녀오기" autocomplete="off">
+          <p class="help">60자까지. 비워 두면 휴가 계획만 정리합니다.</p>
+        </div>
+        <div class="hd-plan-out" id="planOut" aria-live="polite"></div>
+        <div class="calc-actions">
+          <button type="button" class="btn btn-primary" id="copyPlan">문장 복사</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="resetBtn">입력 지우기</button>
+          <span class="hd-copy-done" id="copyDone" role="status"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 새해 플래너 상품 ───────────────────────────────── -->
+  <section class="section">
+    <div class="wrap">
+      <div class="promo promo-planner">
+        <div class="promo-body">
+          <p class="promo-tag">후즈 · 새해 계획 · 가계부 PDF</p>
+          <h2>연휴 계획은 세웠으니,<br>돈 나가는 곳도 한 번에 정리해 두세요</h2>
+          <p>새해에 <strong>구독·고정비를 한 번에 훑고 비상금 30일 챌린지</strong>를 굴려 보는 워크북과, <strong>2026~2027 육아 지원금·육아휴직 가계부</strong>를 PDF로 만들었습니다. A4로 인쇄하거나 태블릿에 넣어 쓸 수 있습니다.</p>
+          <ul class="promo-points">
+            <li>A4 PDF · 5,900원부터</li>
+            <li>고정비·구독 정리표 포함</li>
+            <li>결제 후 이메일로 파일 발송</li>
+          </ul>
+          <a class="btn btn-primary" href="https://whosdaman.cafe24.com/surl/P/57?utm_source=yukahannun&utm_medium=banner&utm_campaign=holiday" target="_blank" rel="noopener">고정비·비상금 30일 워크북 보기 →</a>
+          <p class="promo-fine">운영하는 쇼핑몰의 자사 상품입니다. 육아 가계부는 <a href="https://whosdaman.cafe24.com/surl/P/54?utm_source=yukahannun&utm_medium=banner&utm_campaign=holiday" target="_blank" rel="noopener">이쪽</a>에 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ ────────────────────────────────────────────── -->
+  <section class="section" id="faq">
+    <div class="wrap narrow">
+      <h2>자주 묻는 질문</h2>
+      <details class="faq">
+        <summary>2027년 공휴일은 며칠인가요?</summary>
+        <p>이름이 붙은 공휴일이 대체공휴일까지 <b>24일</b>입니다. 여기에 매주 일요일 52일을 더하면 76일이지만, 설날(2월 7일)·현충일(6월 6일)·광복절(8월 15일)·개천절(10월 3일)이 일요일과 겹쳐 실제로 이름이 붙은 날은 <b>72일</b>이 됩니다. 주5일제로 토요일까지 쉬면 <b>119일</b>입니다.</p>
+      </details>
+      <details class="faq">
+        <summary>2027년 가장 긴 연휴는 언제인가요?</summary>
+        <p>설날 연휴입니다. <b>2월 6일(토)부터 2월 9일(화)까지 나흘</b>이고, 설날이 일요일과 겹쳐 2월 9일이 대체공휴일이 되면서 생긴 연휴입니다. 연차를 쓰지 않고 쉬는 3일 이상 연휴는 모두 <b>10번</b>입니다.</p>
+      </details>
+      <details class="faq">
+        <summary>연차를 하루만 써서 가장 길게 쉬는 방법은?</summary>
+        <p>추석 연휴에 하루를 붙이는 조합입니다. <b>9월 11일(토)~9월 16일(목) 6일</b>을 연차 1일로 쉬거나, 9월 13일(월) 하루를 써서 <b>9월 11일~9월 19일 9일</b>을 쉬는 조합도 가능합니다. 계산기에 보유 연차를 넣으면 이런 조합을 순서대로 보여 줍니다.</p>
+      </details>
+      <details class="faq">
+        <summary>2027년에 노동절과 제헌절도 공휴일인가요?</summary>
+        <p>네. 2026년 4월 30일 개정된 「관공서의 공휴일에 관한 규정」으로 <b>5월 1일 노동절</b>과 <b>7월 17일 제헌절</b>이 공휴일이 됐고, 두 날 모두 대체공휴일 적용 대상입니다. 2027년에는 노동절이 토요일이라 5월 3일, 제헌절이 토요일이라 7월 19일이 대체공휴일입니다.</p>
+      </details>
+      <details class="faq">
+        <summary>임시공휴일이 생기면 계산 결과도 바뀌나요?</summary>
+        <p>바뀔 수 있습니다. 이 계산기는 2026년 6월 29일 발표된 2027년 월력요항과 현행 규정으로 <b>확정된 날만</b> 넣었습니다. 정부가 임시공휴일을 지정하면 휴일이 늘어나므로, 발표 뒤에 다시 확인해 주세요.</p>
+      </details>
+      <details class="faq">
+        <summary>회사가 토요일에 쉬지 않으면 어떻게 되나요?</summary>
+        <p>이 계산기는 <b>주5일제(토·일 휴무)</b> 기준입니다. 토요일이 근무일이면 토요일과 겹친 공휴일에 대체공휴일이 생기지 않는 경우가 있어 실제 쉬는 날이 달라집니다. 회사 취업규칙과 근로계약을 먼저 확인하세요.</p>
+      </details>
+      <details class="faq">
+        <summary>추천 조합은 어떤 순서로 고르나요?</summary>
+        <p>연휴 앞뒤로 연차를 붙여 만들 수 있는 휴가를 모두 계산한 뒤, <b>연차 1일당 쉬는 날이 많은 순서</b>로 고릅니다. 같은 연휴에서 나온 비슷한 조합은 하나만 남기고, 기간이 겹치는 휴가는 넣지 않습니다. 한 번의 휴가에 쓰는 연차는 5일, 휴가 길이는 12일까지만 봅니다.</p>
+      </details>
+      <details class="faq">
+        <summary>입력한 연차 일수가 저장되나요?</summary>
+        <p>계산은 브라우저 안에서만 이루어지고 입력값은 서버로 전송되지 않습니다. 다시 방문했을 때 편하도록 이 브라우저에만 저장하며, <b>‘입력 지우기’</b>를 누르면 지워집니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ── 계산 기준 ───────────────────────────────────────── -->
+  <section class="section section-alt" id="sources">
+    <div class="wrap narrow">
+      <h2>계산 기준과 출처</h2>
+      <p class="fine">기준일 <b>2026년 12월 17일</b>, 대상은 <b>2027년 1월 1일~12월 31일</b>입니다. 아래 공식 자료로 확인했고, 임시공휴일·선거일은 확정된 것이 없어 넣지 않았습니다.</p>
+      <ul class="src-list">
+        <li><a href="https://www.kasa.go.kr/prog/plcyBrf/brief/kor/sub01_01_04/view.do?plcyBrfNo=431" target="_blank" rel="noopener nofollow">우주항공청 · 「2027년 월력요항」 발표(2026. 6. 29.)</a> — 공휴일 72일, 주5일제 휴일 119일, 3일 이상 연휴 10번, 설날 2월 7일·추석 9월 15일·부처님오신날 5월 13일</li>
+        <li><a href="https://www.law.go.kr" target="_blank" rel="noopener nofollow">국가법령정보센터 · 「관공서의 공휴일에 관한 규정」</a> — 제2조(공휴일), 제3조(대체공휴일), 대통령령 제36290호(2026. 4. 30. 공포, 2026. 5. 1. 시행)</li>
+        <li><a href="https://www.astro.kasi.re.kr" target="_blank" rel="noopener nofollow">한국천문연구원 천문우주지식정보</a> — 음력 공휴일(설날·부처님오신날·추석) 날짜 대조</li>
+        <li><a href="https://royal.khs.go.kr" target="_blank" rel="noopener nofollow">국가유산청 궁능유적본부</a> — 경복궁 야간관람 예매 방식·관람 인원·요금(2026년 하반기 안내)</li>
+        <li><a href="https://www.yangtte.co.kr" target="_blank" rel="noopener nofollow">대관령양떼목장</a> — 겨울철 운영 시간과 입장료</li>
+        <li><a href="https://www.forest.go.kr" target="_blank" rel="noopener nofollow">산림청 · 한반도 단풍절정 예측지도</a> — 10월 초 강원 북부부터 단풍 시작, 전국 절정 10월 하순</li>
+        <li><a href="https://korean.visitseoul.net" target="_blank" rel="noopener nofollow">서울 공식 관광정보 · 연등회</a> — 부처님오신날 전후 연등행렬·전통등 전시</li>
+      </ul>
+      <p class="fine">이 도구는 정보 제공용 참고 계산기입니다. 회사 휴무일·연차 규정은 취업규칙과 근로계약이 우선하며, 명소 운영 정보는 방문 전 각 기관 공식 안내로 확인하세요.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <p class="foot-logo">육아한눈</p>
+      <p class="foot-desc">육아수당·보육료·육아휴직·연말정산을 한 화면에.<br>운영 <a href="https://whosdaman.cafe24.com/?utm_source=yukahannun&utm_medium=footer" target="_blank" rel="noopener">후즈</a></p>
+    </div>
+    <div class="foot-links">
+      <a href="./">육아수당·접종 계산기</a>
+      <a href="nursery.html">어린이집 보육료 계산기</a>
+      <a href="leave.html">육아휴직급여 계산기</a>
+      <a href="tax.html">연말정산 계산기</a>
+      <a href="medical.html">실손보험·의료비 계산기</a>
+      <a href="holiday.html">2027 공휴일·연차 계산기</a>
+      <a href="guide.html">2026 육아수당·접종 총정리</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="mailto:whosdamen@gmail.com">문의 whosdamen@gmail.com</a>
+    </div>
+    <div class="foot-biz">
+      <p>상호 후즈 · 대표 유혁재 · 사업자등록번호 874-28-01670</p>
+      <p>통신판매업 신고: 간이과세자로 면제 · 이메일 whosdamen@gmail.com</p>
+      <p class="copy">© 2026 후즈. 이 사이트의 계산 결과는 참고용입니다.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="holiday.js"></script>
+</body>
+</html>
