@@ -110,7 +110,7 @@ def money_items(m):
     elif m <= 23:
         items.append(("부모급여", "월 50만 원", "12~23개월 구간입니다. 24개월부터는 지급이 끝나 보육료·양육수당으로 바뀝니다.", "parent"))
     else:
-        items.append(("부모급여 종료", "", "24개월부터 부모급여는 나오지 않습니다. 어린이집은 보육료 지원, 가정양육은 양육수당으로 바뀝니다.", "parent"))
+        items.append(("부모급여 종료 → 보육료·양육수당", "지급 종료", "24개월부터 부모급여는 나오지 않습니다. 어린이집은 보육료 지원, 가정양육은 양육수당을 확인하세요.", "parent"))
 
     items.append(("아동수당", "월 10만 원", "2026년 기준 만 9세 미만 아동에게 매월 25일에 지급됩니다.", "child"))
 
@@ -155,7 +155,7 @@ def fmt_money_stat(m):
         return "월 110만 원", "부모급여 100 + 아동수당 10"
     if m <= 23:
         return "월 60만 원", "부모급여 50 + 아동수당 10"
-    return "월 10만 원", "아동수당 10 · 부모급여 종료"
+    return "월 10만 원", "아동수당 10 (부모급여 종료)"
 
 
 def month_nav(cur):
@@ -225,10 +225,9 @@ def todo_html(m):
     money_li = ""
     for i, (name, amt, note, key) in enumerate(money):
         cid = f"m{m}-money-{key}"
-        amt_html = f' <span class="t-amt">{e(amt)}</span>' if amt else ""
         money_li += (
             f'<label class="todo-item"><input type="checkbox" data-check="{cid}">'
-            f'<span class="t-body"><span class="t-name">{e(name)}{amt_html}</span>'
+            f'<span class="t-body"><span class="t-name">{e(name)} <span class="t-amt">{e(amt)}</span></span>'
             f'<span class="t-meta">{e(note)}</span></span></label>'
         )
 
