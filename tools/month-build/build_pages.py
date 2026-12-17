@@ -448,6 +448,7 @@ FOOT_TMPL = """
       <a href="../guide.html">2026 육아수당·접종 총정리</a>
       <a href="../medical.html">실손보험·의료비 계산기</a>
       <a href="../holiday.html">2027 공휴일·연차 계산기</a>
+      <a href="../wage.html">2027 최저임금·실수령액 계산기</a>
       <a href="../privacy.html">개인정보처리방침</a>
       <a href="mailto:whosdamen@gmail.com">문의 whosdamen@gmail.com</a>
     </div>
