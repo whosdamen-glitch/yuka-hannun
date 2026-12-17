@@ -29,6 +29,9 @@
 | `holiday.js` | 공휴일 데이터(24일)와 연차 조합 로직(휴가 창 생성·효율 정렬·3가지 스타일), 일본 공휴일·겹침 표, 명소 데이터 + 화면 렌더링 |
 | `aimaji.html` | 2027 아이맞이지원금·아동기본수당 계산기 (결과 카드 3개, 2027년 1~6월생 소급 정산 카드, 시기별 수령 흐름 표, 제도 비교, 우대지역 후보 명단, FAQ) |
 | `aimaji.js` | 아이맞이지원금·아동기본수당 계산 로직(2027년 예산 기준 예상치) — 순위·지역별 총액과 분기 4회, 아동기본수당 월액·현금/상품권 분리, 0~1세 가정양육 가산, 소급 차액 정산, 13세까지 156개월 월별 엔진 + 화면 렌더링 |
+| `prep.html` | 출산·조리원 준비물 체크리스트 — 8묶음 125개(가방·옷·위생·외출·분유·모유·6개월 이유식·12개월 유아식), localStorage 진행률, 필수만·미구매만 필터, 품목 검색, 참고용 쿠팡 링크 20곳, FAQ 9문항 |
+| `prep.css` | 체크리스트 전용 스타일 (탭·토글·진행률·품목 카드·주차 타임라인) |
+| `prep.js` | 체크 상태 저장·복원, 진행률·묶음별 완료 수, 탭·필터·검색, 남은 필수 품목 복사, 초기화 |
 | `guide.html` | SEO용 콘텐츠 페이지 — 2026 육아수당·표준예방접종일정표 총정리 |
 | `month/index.html` | 월령별 가이드 허브 — 0~24개월 25편으로 가는 카드 목록 |
 | `month/{0~24}.html` | 월령별 가이드 25편 — 성장도표 표·즉석 백분위 판정기·발달·돈/접종/준비물 체크리스트·부모 고민형 Q&A (생성 파일, `tools/month-build/build_pages.py`) |
@@ -316,11 +319,23 @@ Chromium(Playwright)으로 198개 항목을 확인해 전부 통과했습니다(
 - 화면: 390px·1,280px 가로 넘침 0, 콘솔 오류 0, 연차 입력·스타일 변경·필터(대상별)·목표 플래너·복사·입력 지우기 동작
 - 일곱 페이지 내비·도구 카드·푸터 상호 연결, `sitemap.xml`에 `holiday.html` 추가
 
+### 출산·조리원 준비물 체크리스트(prep.html) 확인 기록 — 2026-12-18
+
+구조·동작 66개 항목(`web-tools/prep-tests/test.py`)을 통과했습니다.
+
+- 125개 품목·8묶음·필수 54개, 품목마다 재질·단계·용량·사용 시점 기준을 한 줄로 함께 적음 (예: 젖병 PPSU·유리, 젖꼭지 0단계, 분유 70℃ 조유, 폴더매트 PU·4cm)
+- 쿠팡파트너스 링크 20곳은 이미 발급·검증된 간편링크만 사용(302 → `lptag=AF2364261` 확인). 새 링크를 만들지 않았고, 버튼은 `참고용 보기`로 담백하게 표기, 대가성 문구·`rel="noopener noreferrer sponsored"` 유지
+- 체크 → 진행률(카드·묶음별 미니 바)·localStorage 저장 → 새로고침 복원, 필수만(54)·미구매만(124)·탭(예: 분유수유 14)·검색(젖병)·초기화(확인창) 모두 동작
+- 남은 필수 품목 복사는 참고 링크까지 함께 복사되어 카톡으로 그대로 보낼 수 있음
+- JSON-LD `FAQPage` 9문항이 화면 FAQ와 문구까지 일치, `WebPage`·`BreadcrumbList` 포함
+- 320·390·768·1,280px 가로 넘침 0, 콘솔 오류 0
+- 헤더 내비·푸터·도구 카드(index·guide)·다음 단계 카드(aimaji·leave·nursery)·월령 허브에서 연결, `sitemap.xml`에 `prep.html` 추가
+
 ### 테스트 스크립트 (다시 돌려 볼 때)
 
 `../_test-shots/run_test.py`(계산값·레이아웃), `test2.py`(체크·저장·탭·복사·인쇄), `shots.py`(구역별 스크린샷).
 다음 단계 카드·공유 버튼은 `work/nextstep_check.py`가 6개 페이지를 돌며 결과 노출·문구·링크· 폭별 레이아웃·콘솔 오류를 확인합니다(69항목). 월령별 가이드는 `web-tools/month-tests/test.py`(587항목)가 25편 구조·백분위 계산·체크리스트 저장·모바일 넘침·sitemap까지 확인합니다(서버는 스크립트가 직접 띄웁니다).
-육아휴직급여 계산기는 `web-tools/leave-tests/test.py`, 어린이집 보육료 계산기는 `web-tools/nursery-tests/test.py` 하나로 계산 엔진·화면·링크·레이아웃을 모두 확인합니다(서버는 스크립트가 직접 띄웁니다). 연말정산 계산 엔진은 `web-tools/tax-tests/run_engine_test.py`(quickjs 러너)로 확인합니다. 실손·의료비 계산 엔진은 `web-tools/medical-tests/engine-test.js`(+`run_engine_test.py`)와 `page_test.py`로 확인합니다. 2027 공휴일·연차 계산기는 `web-tools/holiday-tests/run_engine_test.py`(173항목)와 `render_check.py`(390·1,280px 화면·상호작용), `zoom_check.py`(구역 확대 캡처)로 확인합니다.
+육아휴직급여 계산기는 `web-tools/leave-tests/test.py`, 어린이집 보육료 계산기는 `web-tools/nursery-tests/test.py` 하나로 계산 엔진·화면·링크·레이아웃을 모두 확인합니다(서버는 스크립트가 직접 띄웁니다). 연말정산 계산 엔진은 `web-tools/tax-tests/run_engine_test.py`(quickjs 러너)로 확인합니다. 실손·의료비 계산 엔진은 `web-tools/medical-tests/engine-test.js`(+`run_engine_test.py`)와 `page_test.py`로 확인합니다. 2027 공휴일·연차 계산기는 `web-tools/holiday-tests/run_engine_test.py`(173항목)와 `render_check.py`(390·1,280px 화면·상호작용), `zoom_check.py`(구역 확대 캡처)로 확인합니다. 출산·조리원 준비물 체크리스트는 `web-tools/prep-tests/test.py`(66항목)가 구조·링크·FAQ·체크 저장·필터·복사·레이아웃·내부 연결을 확인합니다.
 Playwright와 Chromium이 필요합니다(이 워크스페이스는 `LD_LIBRARY_PATH=/workspace/.libs/usr/lib/x86_64-linux-gnu` 필요).
 
 ```bash
