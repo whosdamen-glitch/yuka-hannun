@@ -121,6 +121,8 @@
 }
 .pgroup-head h3::before{content:"";width:5px;height:16px;border-radius:3px;background:var(--sage-mid)}
 .pgroup-sub{margin:0 0 7px;font-size:13.5px;color:var(--ink-soft);line-height:1.6;max-width:60em}
+.pgroup-tip{margin:0 0 8px;font-size:12.8px;color:var(--ink-soft);line-height:1.6;max-width:64em;background:var(--sage-soft);border-left:3px solid var(--sage-mid);border-radius:0 8px 8px 0;padding:7px 11px}
+.pgroup-tip b{color:var(--sage-deep);font-weight:800;margin-right:4px}
 .pgroup-meta{margin:0;display:flex;flex-wrap:wrap;gap:6px;font-size:12px;font-weight:700;color:var(--ink-dim);font-variant-numeric:tabular-nums}
 .pgroup-meta .dot{color:var(--line-strong)}
 .pgroup-done{color:var(--sage-deep)}
