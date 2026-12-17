@@ -73,7 +73,7 @@
 
 /* ── 성장도표 표 ──────────────────────────────────────── */
 .m-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--r-md);overflow:hidden;font-variant-numeric:tabular-nums;font-size:13.5px;min-width:520px}
-.m-table caption{text-align:left;font-size:13px;color:var(--ink-soft);padding:0 0 8px;caption-side:top}
+.m-table-cap{margin:0 0 8px;font-size:12.5px;line-height:1.45;color:var(--ink-soft);word-break:keep-all}
 .m-table th,.m-table td{padding:10px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 .m-table thead th{background:var(--bg-alt);color:var(--ink-soft);font-size:12px;font-weight:700;text-align:right}
 .m-table thead th:first-child,.m-table tbody th{text-align:left}
