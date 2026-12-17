@@ -731,12 +731,30 @@
     state.style = picked ? picked.value : 'balance';
   }
 
-  function tripHTML(t, i) {
+  /* 같은 시즌 휴가가 여러 번이면 명소를 돌아가며 보여 줍니다 */
+  var PLACE_HINT = { '부처님오신날': '조계사', '현충일': '현충원' };
+
+  function placeFor(t, seen) {
+    var s = season(t.season);
+    if (!s) return '';
+    var labels = (t.labels || []).join(' ');
+    for (var hint in PLACE_HINT) {
+      if (labels.indexOf(hint) === -1) continue;
+      for (var i = 0; i < s.places.length; i++) {
+        if (s.places[i].name.indexOf(PLACE_HINT[hint]) !== -1) return s.places[i].name;
+      }
+    }
+    var n = seen[t.season] || 0;
+    seen[t.season] = n + 1;
+    return s.places[n % s.places.length].name;
+  }
+
+  function tripHTML(t, i, seen) {
     var s = season(t.season);
     var effTxt = t.cost ? '연차 1일당 ' + (Math.round((t.total / t.cost) * 10) / 10) + '일' : '';
     var place = '';
     if (s) {
-      place = '<p class="hd-trip-season">이 시즌엔 <b>' + esc(s.places[0].name) + '</b> — <a href="#season-' + s.id + '">' + esc(s.label) + ' 명소 보기</a></p>';
+      place = '<p class="hd-trip-season">이 시즌엔 <b>' + esc(placeFor(t, seen)) + '</b> — <a href="#season-' + s.id + '">' + esc(s.label) + ' 명소 보기</a></p>';
       var jp = jpFor(t.season);
       if (jp) place += '<p class="hd-trip-season">해외로 본다면 <b>' + esc(jp.title) + '</b> (' + esc(jp.fit) + ') — <a href="#japan">일본 카드 보기</a></p>';
     }
@@ -774,7 +792,8 @@
     } else {
       $('planHeadline').textContent = '연차 ' + p.used + '일을 쓰고 ' + p.totalDays + '일을 쉬는 조합입니다(' + p.styleLabel + ').' +
         (p.remaining > 0 ? ' 남은 연차 ' + p.remaining + '일은 개인 일정용으로 남겨 두었습니다.' : '');
-      $('planTrips').innerHTML = p.trips.map(tripHTML).join('');
+      var seen = {};
+      $('planTrips').innerHTML = p.trips.map(function (t, i) { return tripHTML(t, i, seen); }).join('');
     }
 
     /* 가성비 표 */
@@ -800,10 +819,11 @@
     var goal = ($('goalInput').value || '').trim();
     var out = '<span class="hd-plan-big">' + (goal ? '2027년 목표 — ' + esc(goal) : '2027년 목표 — 한 줄 목표를 적어 보세요') + '</span>';
     if (p.trips.length) {
+      var seenP = {};
       out += p.trips.map(function (t, i) {
-        var s = season(t.season);
+        var nm = placeFor(t, seenP);
         return (i + 1) + '. ' + esc(rangeLabel(t.start, t.end)) + ' · ' + t.total + '일 (연차 ' + t.cost + '일)' +
-          (s ? ' — ' + esc(s.places[0].name) : '');
+          (nm ? ' — ' + esc(nm) : '');
       }).join('\n');
       out += '\n연차 ' + p.used + '일로 ' + p.totalDays + '일을 쉽니다. 연차 없이 쉬는 3일 이상 연휴는 ' + p.freeBreaks.length + '번(' + p.freeDays + '일)입니다.';
     } else {
