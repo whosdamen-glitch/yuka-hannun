@@ -77,6 +77,11 @@ b,strong{font-weight:700}
 @media (max-width:719px){
   .head-nav a:not(.nav-cta){display:none}
 }
+@media (min-width:720px) and (max-width:1060px){
+  .head-nav{gap:clamp(7px,1.1vw,13px)}
+  .head-nav a{font-size:13px}
+  .head-nav .nav-cta{font-size:12.5px;padding:6px 11px}
+}
 
 /* ── 히어로 ───────────────────────────────────────────── */
 .hero{padding:clamp(24px,4.4vw,52px) 0 clamp(20px,3vw,28px)}
