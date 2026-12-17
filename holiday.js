@@ -811,6 +811,27 @@
     }).join('');
 
     renderPlanner(p);
+    renderNext(p);
+  }
+
+  /* 다음 단계 카드 — 가장 긴 휴가의 시즌으로 연결 */
+  function renderNext(p) {
+    if (!window.YHNextStep) return;
+    var t = p.bestSingle;
+    if (!t) {
+      window.YH_SHARE_TEXT = '2027년 연차 없이 쉬는 3일 이상 연휴 ' + p.freeBreaks.length + '번(' + p.freeDays + '일)';
+      return;
+    }
+    var s = season(t.season);
+    var id = t.season || 'newyear';
+    YHNextStep.set('season', {
+      kicker: '가장 긴 휴가',
+      title: rangeLabel(t.start, t.end) + ' · ' + t.total + '일',
+      sub: (s ? s.label : '') + ' — 그 계절에 맞는 곳만 골라 두었습니다.',
+      href: '#season-' + id
+    });
+    window.YH_SHARE_TEXT = '2027년 연차 ' + p.used + '일로 ' + p.totalDays + '일 쉽니다 — ' +
+      rangeLabel(t.start, t.end) + ' (' + t.total + '일)';
   }
 
   /* 목표 한 줄 플래너 */

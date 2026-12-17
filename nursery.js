@@ -400,6 +400,17 @@
     /* 4) 월령별 표 */
     renderTable(inp, region, regime, shown);
 
+    /* 5) 다음 단계 카드 — 보내는 형태에 맞춰 */
+    if (window.YHNextStep) {
+      YHNextStep.set('product', {
+        sub: inp.mode === 'daycare'
+          ? '이미 어린이집을 보내고 있다면 — 입소 준비물과 첫 2주 루틴을 점검해 보세요.'
+          : '어린이집 보내기로 정했다면 입소 준비물부터 챙기세요.'
+      });
+    }
+    window.YH_SHARE_TEXT = (inp.mode === 'daycare' ? '지금은 어린이집 · ' : '지금은 가정양육 · ') +
+      '현금 ' + won(cur.home.cash) + ' → ' + won(cur.dc.cash) + ', 총 자원가치 차이 ' + (totalDiff === 0 ? '없음' : plus(totalDiff));
+
     F._inp = inp;
     F._cur = cur;
     F._sum = sum;

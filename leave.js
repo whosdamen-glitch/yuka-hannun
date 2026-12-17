@@ -293,6 +293,17 @@
     /* 4) 월별 표 */
     renderTable(data, inp);
 
+    /* 5) 다음 단계 카드 — 휴직 기간·금액에 맞춰 */
+    if (window.YHNextStep) {
+      var perMonth = Math.round(data.self.total / data.self.months);
+      YHNextStep.set('ledger', {
+        title: '휴직 ' + inp.months + '개월 — 달마다 ' + manwon(perMonth),
+        sub: '월별 수령액과 양육비를 한 장에 적는 플래너(6,900원)입니다.'
+      });
+    }
+    window.YH_SHARE_TEXT = '육아휴직 ' + inp.months + '개월 급여 ' + won(data.self.total) +
+      ' (월평균 ' + manwon(Math.round(data.self.total / data.self.months)) + ')';
+
     F._data = data;
     F._mode = mode;
     F._inp = inp;

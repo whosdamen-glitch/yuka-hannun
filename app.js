@@ -426,6 +426,48 @@
     renderProgress(vacs, chks);
     renderKv(birth, pb, ca, fm, np, age);
     renderPicks(age.months);
+    renderNext(age);
+  }
+
+  /* 다음 단계 카드 — 아이 월령에 맞는 준비물·PDF·계산기로 잇습니다 */
+  var NEXT_PRODUCTS = {
+    baby: {
+      href: 'https://whosdaman.cafe24.com/surl/P/51?utm_source=yukahannun&utm_medium=nextstep&utm_campaign=index',
+      title: '수유·수면·예방접종 올인원 기록지',
+      sub: '신생아 때부터 하루 기록이 가장 오래 남습니다.'
+    },
+    food: {
+      href: 'https://whosdaman.cafe24.com/surl/P/52?utm_source=yukahannun&utm_medium=nextstep&utm_campaign=index',
+      title: '6~18개월 이유식 식단표',
+      sub: '초기·중기·후기 식단과 알레르기 반응을 함께 적는 표입니다.'
+    },
+    play: {
+      href: 'https://whosdaman.cafe24.com/surl/P/56?utm_source=yukahannun&utm_medium=nextstep&utm_campaign=index',
+      title: '12~24개월 오감놀이·언어발달 활동지',
+      sub: '집에서 바로 쓰는 놀이 카드 40장과 주간 활동지입니다.'
+    },
+    care: {
+      href: 'https://whosdaman.cafe24.com/surl/P/53?utm_source=yukahannun&utm_medium=nextstep&utm_campaign=index',
+      title: '어린이집 입소 준비물 체크리스트',
+      sub: '첫 등원 전 2주 루틴까지 정리한 체크리스트입니다.'
+    }
+  };
+
+  function renderNext(age) {
+    var m = age.totalDays < 0 ? 0 : age.months;
+    var band = m <= 6 ? '0~6개월' : m <= 12 ? '7~12개월' : m <= 24 ? '13~24개월' : '24개월 이후';
+    var key = m <= 6 ? 'baby' : m <= 12 ? 'food' : m <= 24 ? 'play' : 'care';
+    var p = NEXT_PRODUCTS[key];
+    if (window.YHNextStep) {
+      YHNextStep.set('pick', { sub: '지금 ' + band + ' 단계 카드를 맨 위에 올려 두었습니다.' });
+      YHNextStep.set('product', { href: p.href, title: p.title, sub: p.sub });
+    }
+    var money = el.monthTotal ? el.monthTotal.textContent : '';
+    window.YH_SHARE_TEXT = age.totalDays < 0
+      ? '출산예정 D-' + Math.abs(age.totalDays) + ' · 태어나면 받는 육아수당 미리 계산'
+      : (m >= 24
+        ? '우리 아이 ' + Math.floor(m / 12) + '세 ' + (m % 12) + '개월 · 이번 달 육아수당 ' + money
+        : '우리 아이 ' + m + '개월 · 이번 달 육아수당 ' + money);
   }
 
   /* 월령별 준비물 — 지금 단계 카드 강조 */
