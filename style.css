@@ -1217,3 +1217,17 @@ h2{
 @media print{
   .nextstep,.share-btn,.share-toast{display:none !important}
 }
+
+/* 월령별 가이드 바로가기 (index.html · guide.html) */
+.month-chips{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.month-chips a{
+  display:inline-block;text-decoration:none;font-size:13px;font-weight:700;color:var(--ink-soft);
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;
+  font-variant-numeric:tabular-nums;line-height:1.3;
+}
+.month-chips a:hover{border-color:var(--sage-mid);color:var(--sage-deep);background:var(--sage-soft)}
+.month-chips .chip-all{background:var(--sage);border-color:var(--sage);color:#fff;margin-left:2px}
+.month-chips .chip-all:hover{background:var(--sage-deep);border-color:var(--sage-deep);color:#fff}
+@media (max-width:480px){
+  .month-chips a{font-size:12.5px;padding:6px 10px}
+}
