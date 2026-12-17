@@ -594,6 +594,17 @@
     return s && s.places.length ? s.places[0].name : '';
   }
 
+  var JP_BY_SEASON = {
+    seollal: 'sapporo', earlyspring: 'tokyo-ume', may: 'osaka-gw', summer: 'okinawa',
+    chuseok: 'kyoto-autumn', autumn: 'nikko', yearend: 'tokyo-xmas'
+  };
+
+  function jpFor(seasonId) {
+    var id = JP_BY_SEASON[seasonId];
+    for (var i = 0; i < JP_TRIPS.length; i++) if (JP_TRIPS[i].id === id) return JP_TRIPS[i];
+    return null;
+  }
+
   function season(id) {
     for (var i = 0; i < SEASONS.length; i++) if (SEASONS[i].id === id) return SEASONS[i];
     return null;
@@ -637,6 +648,7 @@
     windows: windows,
     recommend: recommend,
     season: season,
+    jpFor: jpFor,
     seasonForRun: seasonForRun,
     label: label,
     rangeLabel: rangeLabel,
@@ -725,6 +737,8 @@
     var place = '';
     if (s) {
       place = '<p class="hd-trip-season">이 시즌엔 <b>' + esc(s.places[0].name) + '</b> — <a href="#season-' + s.id + '">' + esc(s.label) + ' 명소 보기</a></p>';
+      var jp = jpFor(t.season);
+      if (jp) place += '<p class="hd-trip-season">해외로 본다면 <b>' + esc(jp.title) + '</b> (' + esc(jp.fit) + ') — <a href="#japan">일본 카드 보기</a></p>';
     }
     return '<article class="hd-trip">' +
       '<div><div class="hd-trip-top"><span class="hd-trip-rank">' + (i + 1) + '번째</span>' +
