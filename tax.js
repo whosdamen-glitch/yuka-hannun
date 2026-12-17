@@ -781,6 +781,17 @@
     /* 8) 계산 과정 */
     renderSteps(r);
 
+    /* 9) 다음 단계 카드 — 이번 계산의 절세액을 그대로 보여 줍니다 */
+    if (window.YHNextStep) {
+      YHNextStep.set('product', {
+        sub: data.saving > 0
+          ? '이번 계산에서 절세 ' + won(data.saving) + ' — 빠뜨린 항목이 없는지 체크리스트로 확인하세요.'
+          : '카드·의료비·교육비를 넣으면 절세액이 계산됩니다. 빠뜨린 항목 점검에도 쓸 수 있습니다.'
+      });
+    }
+    window.YH_SHARE_TEXT = '연말정산 결정세액 ' + won(r.decidedTax) + ' (지방세 포함 ' + won(r.totalTax) + ')' +
+      (data.saving > 0 ? ' · 절세 ' + won(data.saving) : '');
+
     F._data = data;
     F._inp = inp;
   }

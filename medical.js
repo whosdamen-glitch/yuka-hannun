@@ -788,6 +788,15 @@
         (row[2] ? '<small>' + row[2] + '</small>' : '') + '</span><b>' + row[1] + '</b></li>';
     }).join('');
 
+    /* 9) 다음 단계 카드 — 실손을 뺀 공제액을 그대로 이어 줍니다 */
+    if (window.YHNextStep) {
+      YHNextStep.set('tool', {
+        sub: '실손 ' + won(est.payable) + '을 빼면 의료비 공제는 ' + won(ded.credit) + '. 연말정산 전체로 계산해 보세요.'
+      });
+    }
+    window.YH_SHARE_TEXT = '실손 예상 청구 ' + won(est.payable) + ' · 의료비 세액공제 ' + won(ded.credit) +
+      ' (지방세 포함 ' + won(ded.creditLocal) + ')';
+
     F._data = data;
     F._inp = inp;
   }

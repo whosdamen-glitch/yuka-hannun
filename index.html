@@ -296,6 +296,36 @@ gtag('config', 'G-C4Y4EF5WC3');
         </article>
       </div>
 
+      <!-- ── 다음 단계: 결과에 맞춘 행동 카드 (2026-12-17 추가) ── -->
+      <section class="nextstep" id="nextstep" aria-label="결과에 이어서 할 일">
+        <div class="ns-head">
+          <p class="ns-eyebrow">다음 단계</p>
+          <h2 class="ns-title">계산은 끝났습니다 — 지금 단계에서 챙길 세 가지</h2>
+          <p class="ns-sub" id="nsSub">아이 월령에 맞춰 준비물·기록지·보육료 계산을 한 번에 정리했습니다.</p>
+        </div>
+        <div class="ns-grid">
+          <a class="ns-card" data-ns="pick" href="#picks">
+            <span class="ns-k">지금 단계</span>
+            <b>월령별 준비물 24가지</b>
+            <small>이 시기에 실제로 쓰는 것만 골라 표로 정리했습니다.</small>
+            <span class="ns-go">준비물 보기 →</span>
+          </a>
+          <a class="ns-card ns-product" data-ns="product" href="https://whosdaman.cafe24.com/surl/P/51?utm_source=yukahannun&utm_medium=nextstep&utm_campaign=index" target="_blank" rel="noopener">
+            <span class="ns-k">PDF 5,900원</span>
+            <b>수유·수면·예방접종 올인원 기록지</b>
+            <small>A4 인쇄·태블릿 겸용, 결제 후 바로 내려받는 PDF입니다.</small>
+            <span class="ns-go">자세히 보기 →</span>
+          </a>
+          <a class="ns-card" data-ns="tool" href="nursery.html">
+            <span class="ns-k">이어서 계산</span>
+            <b>어린이집 보내면 얼마나 차이날까</b>
+            <small>부모급여·보육료·양육수당을 86개월까지 비교합니다.</small>
+            <span class="ns-go">보육료 계산 →</span>
+          </a>
+        </div>
+        <p class="ns-note" id="nsNote">PDF 상품은 운영하는 쇼핑몰의 자사 상품입니다. 가격·구성은 판매 페이지 기준입니다.</p>
+      </section>
+
       <!-- 광고 슬롯 1 — 애드센스 <ins class="adsbygoogle"> 코드를 이 div 안에 붙여 넣으세요 -->
       <div class="ad-slot" data-slot="1" aria-label="광고">
         <span class="ad-tag">AD</span>
@@ -305,7 +335,8 @@ gtag('config', 'G-C4Y4EF5WC3');
       <div class="action-row">
         <button class="btn btn-ghost btn-sm" id="copyBtn" type="button">결과 복사</button>
         <button class="btn btn-ghost btn-sm" id="printBtn" type="button">인쇄 / PDF 저장</button>
-        <a class="btn btn-ghost btn-sm" href="#picks">이 단계 준비물 보기</a>
+        <button class="btn btn-ghost btn-sm share-btn" type="button" data-share="native">카톡·공유</button>
+        <button class="btn btn-ghost btn-sm share-btn" type="button" data-share="copy">링크 복사</button>
         <span class="action-note" id="copyDone" role="status"></span>
       </div>
     </div>
@@ -707,7 +738,7 @@ gtag('config', 'G-C4Y4EF5WC3');
           <img src="assets/whoz-record-cover.png" alt="후즈 수유·수면·예방접종 올인원 육아 기록지 표지" width="360" height="509" loading="lazy">
         </div>
         <div class="promo-body">
-          <p class="promo-tag">후즈 · 안심과 편안함의 육아용품</p>
+          <p class="promo-tag">후즈 · 육아 기록·가계부 PDF</p>
           <h2>접종 날짜는 계산했으니,<br>매일의 수유·수면은 기록해 두세요</h2>
           <p>신생아부터 24개월까지 <strong>수유·수면·배변, 이유식·알레르기 반응, 국가 예방접종 체크, 월령별 발달 메모</strong>를 한 권에 담은 PDF 기록지입니다. A4로 인쇄하거나 태블릿에 넣어 바로 쓰고, 몇 번이든 다시 인쇄할 수 있어요.</p>
           <ul class="promo-points">
@@ -810,6 +841,8 @@ gtag('config', 'G-C4Y4EF5WC3');
   </div>
 </footer>
 
+<script src="nextstep.js"></script>
+<script src="share.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -535,6 +535,36 @@ gtag('config', 'G-C4Y4EF5WC3');
         </article>
       </div>
 
+      <!-- ── 다음 단계: 결과에 맞춘 행동 카드 (2026-12-17 추가) ── -->
+      <section class="nextstep" id="nextstep" aria-label="결과에 이어서 할 일">
+        <div class="ns-head">
+          <p class="ns-eyebrow">다음 단계</p>
+          <h2 class="ns-title">청구하기 전에 — 서류와 순서만 확인하세요</h2>
+          <p class="ns-sub" id="nsSub">실손 청구와 의료비 공제는 순서가 바뀌면 받을 돈이 줄어듭니다.</p>
+        </div>
+        <div class="ns-grid">
+          <a class="ns-card" data-ns="post" href="https://whozlife.tistory.com/10" target="_blank" rel="noopener">
+            <span class="ns-k">청구 전에</span>
+            <b>실손보험 청구, 빠뜨리는 항목</b>
+            <small>청구 단계와 준비 서류를 정리한 글입니다.</small>
+            <span class="ns-go">글 보기 →</span>
+          </a>
+          <a class="ns-card" data-ns="tool" href="tax.html">
+            <span class="ns-k">이어서 계산</span>
+            <b>연말정산 계산기</b>
+            <small>실손을 뺀 의료비 공제가 결정세액을 얼마나 줄이는지 계산합니다.</small>
+            <span class="ns-go">연말정산 계산 →</span>
+          </a>
+          <a class="ns-card" data-ns="anchor" href="#silson24">
+            <span class="ns-k">이 페이지에서</span>
+            <b>실손24 청구 절차·필요 서류</b>
+            <small>병원비를 한 번에 넘기는 방법과 서류 목록입니다.</small>
+            <span class="ns-go">확인하기 →</span>
+          </a>
+        </div>
+        <p class="ns-note" id="nsNote">실손 지급액은 보험사 약관에 따라 달라집니다. 계산 결과는 참고값입니다.</p>
+      </section>
+
       <!-- 광고 슬롯 1 -->
       <div class="ad-slot" data-slot="m1" aria-label="광고">
         <span class="ad-tag">AD</span>
@@ -544,6 +574,8 @@ gtag('config', 'G-C4Y4EF5WC3');
       <div class="action-row">
         <button class="btn btn-ghost btn-sm" id="copyBtn" type="button">결과 복사</button>
         <button class="btn btn-ghost btn-sm" id="printBtn" type="button">인쇄 / PDF 저장</button>
+        <button class="btn btn-ghost btn-sm share-btn" type="button" data-share="native">카톡·공유</button>
+        <button class="btn btn-ghost btn-sm share-btn" type="button" data-share="copy">링크 복사</button>
         <span class="action-note" id="copyDone" role="status"></span>
       </div>
     </div>
@@ -959,6 +991,8 @@ gtag('config', 'G-C4Y4EF5WC3');
   </div>
 </footer>
 
+<script src="nextstep.js"></script>
+<script src="share.js"></script>
 <script src="medical.js"></script>
 </body>
 </html>
