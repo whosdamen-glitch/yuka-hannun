@@ -84,6 +84,18 @@ PRODUCTS = {
     56: ("놀이 활동지", "집에서 바로 쓰는 실내 놀이 활동지 PDF", "play"),
 }
 
+# 스마트스토어 '후즈 라이프' 상품 URL (2026-12-18 카페24에서 전환)
+SMARTSTORE_PRODUCTS = {
+    51: "https://smartstore.naver.com/whozlife/products/13957847639",
+    52: "https://smartstore.naver.com/whozlife/products/13957851917",
+    53: "https://smartstore.naver.com/whozlife/products/13957854478",
+    54: "https://smartstore.naver.com/whozlife/products/13957857046",
+    55: "https://smartstore.naver.com/whozlife/products/13957859523",
+    56: "https://smartstore.naver.com/whozlife/products/13957861601",
+    57: "https://smartstore.naver.com/whozlife/products/13957863990",
+    58: "https://smartstore.naver.com/whozlife/products/13957865707",
+}
+
 
 def product_for(m):
     if m <= 6:
@@ -313,7 +325,7 @@ def next_html(m):
         ("계산기", "아기 생년월일로 접종·검진·수당 한 번에", "지금 우리 아이 일정 다시 계산하기", "../index.html", ""),
         ("보육료", "어린이집 보내면 현금이 얼마나 달라질까", "부모급여·보육료·양육수당 비교", "../nursery.html", ""),
         ("육아휴직", "휴직급여와 급여 사후지급 확인", "육아휴직급여 계산하기", "../leave.html", ""),
-        (f"PDF · {pname}", pdesc, "자세히 보기", f"https://whosdaman.cafe24.com/surl/P/{pid}?utm_source=yukahannun&utm_medium=month&utm_campaign={pcamp}", "is-product"),
+        (f"PDF · {pname}", pdesc, "자세히 보기", f"{SMARTSTORE_PRODUCTS[pid]}?utm_source=yukahannun&utm_medium=month&utm_campaign={pcamp}", "is-product"),
     ]
     out = ""
     for k, title, sub, href, cls in cards:
@@ -427,7 +439,7 @@ gtag('config', 'G-C4Y4EF5WC3');
       <a href="../leave.html">육아휴직급여</a>
       <a href="../tax.html">연말정산</a>
       <a href="../guide.html">총정리</a>
-      <a class="nav-cta" href="https://whosdaman.cafe24.com/surl/P/51?utm_source=yukahannun&utm_medium=nav&utm_campaign=record" target="_blank" rel="noopener">육아 기록지</a>
+      <a class="nav-cta" href="https://smartstore.naver.com/whozlife/products/13957847639?utm_source=yukahannun&utm_medium=nav&utm_campaign=record" target="_blank" rel="noopener">육아 기록지</a>
     </nav>
   </div>
 </header>
@@ -438,7 +450,7 @@ FOOT_TMPL = """
   <div class="wrap foot-in">
     <div class="foot-brand">
       <p class="foot-logo">육아한눈</p>
-      <p class="foot-desc">아기 월령·접종·검진·육아수당을 한 화면에.<br>운영 <a href="https://whosdaman.cafe24.com/?utm_source=yukahannun&utm_medium=footer" target="_blank" rel="noopener">후즈</a></p>
+      <p class="foot-desc">아기 월령·접종·검진·육아수당을 한 화면에.<br>운영 <a href="https://smartstore.naver.com/whozlife?utm_source=yukahannun&utm_medium=footer" target="_blank" rel="noopener">후즈</a></p>
     </div>
     <div class="foot-links">
       <a href="index.html">월령별 가이드 (0~24개월)</a>

@@ -432,22 +432,22 @@
   /* 다음 단계 카드 — 아이 월령에 맞는 준비물·PDF·계산기로 잇습니다 */
   var NEXT_PRODUCTS = {
     baby: {
-      href: 'https://whosdaman.cafe24.com/surl/P/51?utm_source=yukahannun&utm_medium=nextstep&utm_campaign=index',
+      href: 'https://smartstore.naver.com/whozlife/products/13957847639?utm_source=yukahannun&utm_medium=nextstep&utm_campaign=index',
       title: '수유·수면·예방접종 올인원 기록지',
       sub: '신생아 때부터 하루 기록이 가장 오래 남습니다.'
     },
     food: {
-      href: 'https://whosdaman.cafe24.com/surl/P/52?utm_source=yukahannun&utm_medium=nextstep&utm_campaign=index',
+      href: 'https://smartstore.naver.com/whozlife/products/13957851917?utm_source=yukahannun&utm_medium=nextstep&utm_campaign=index',
       title: '6~18개월 이유식 식단표',
       sub: '초기·중기·후기 식단과 알레르기 반응을 함께 적는 표입니다.'
     },
     play: {
-      href: 'https://whosdaman.cafe24.com/surl/P/56?utm_source=yukahannun&utm_medium=nextstep&utm_campaign=index',
+      href: 'https://smartstore.naver.com/whozlife/products/13957861601?utm_source=yukahannun&utm_medium=nextstep&utm_campaign=index',
       title: '12~24개월 오감놀이·언어발달 활동지',
       sub: '집에서 바로 쓰는 놀이 카드 40장과 주간 활동지입니다.'
     },
     care: {
-      href: 'https://whosdaman.cafe24.com/surl/P/53?utm_source=yukahannun&utm_medium=nextstep&utm_campaign=index',
+      href: 'https://smartstore.naver.com/whozlife/products/13957854478?utm_source=yukahannun&utm_medium=nextstep&utm_campaign=index',
       title: '어린이집 입소 준비물 체크리스트',
       sub: '첫 등원 전 2주 루틴까지 정리한 체크리스트입니다.'
     }
