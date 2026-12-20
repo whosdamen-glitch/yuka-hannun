@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아기 시주·오행 간단 보기 (재미용) — 태어난 시각별 기질과 오행 비율 | 육아한눈</title>
+<meta name="description" content="양력 생년월일과 태어난 시각으로 아기의 사주 네 기둥(입춘·12절기 기준)과 오행(목·화·토·금·수) 비율, 일간 10종 기질, 시주 12지지 한 줄 메시지를 재미로 살펴보는 무료 도구입니다. 지역 보정·조자시·야자시 선택, 입력한 정보는 서버로 전송·저장되지 않습니다.">
+<meta name="keywords" content="아기 시주, 시주 계산기, 아기 사주, 오행 계산기, 오행 비율, 태어난 시각, 시진 시간표, 입춘, 24절기, 조자시, 야자시, 일간, 사주 기둥, 무료 사주 재미">
+<meta name="author" content="후즈">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#F9F6EE">
+<!-- Google Analytics 4 (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C4Y4EF5WC3"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-C4Y4EF5WC3');
+</script>
+<link rel="canonical" href="https://yukahannun.com/saju.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="육아한눈">
+<meta property="og:title" content="아기 시주·오행 간단 보기 (재미용) — 태어난 시각별 기질과 오행 비율">
+<meta property="og:description" content="양력 생년월일과 태어난 시각으로 사주 네 기둥과 오행 비율, 일간 10종 기질, 시주 한 줄 메시지를 재미로 살펴보세요. 입력한 정보는 서버로 전송되지 않습니다.">
+<meta property="og:url" content="https://yukahannun.com/saju.html">
+<meta property="og:image" content="https://yukahannun.com/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="아기 시주·오행 간단 보기 (재미용) — 태어난 시각별 기질과 오행 비율">
+<meta name="twitter:description" content="입춘·12절기 기준 사주 네 기둥, 오행 비율, 일간 10종 기질, 시주 12지지 한 줄 메시지. 재미로 가볍게 보는 무료 도구입니다.">
+<meta name="twitter:image" content="https://yukahannun.com/assets/og-cover.png">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="saju.css">
+
+<!--
+  ─────────────────────────────────────────────────────────────
+   전통문화·재미로 보는 참고용 페이지입니다.
+   쿠팡·제휴 링크, 광고 배너, 유료 사주 링크를 넣지 않았습니다.
+   입력한 생년월일·시각은 브라우저 안에서만 계산하며 서버로 보내지 않습니다.
+  ─────────────────────────────────────────────────────────────
+-->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://yukahannun.com/saju.html#app",
+      "name": "아기 시주·오행 간단 보기 (재미용)",
+      "url": "https://yukahannun.com/saju.html",
+      "description": "양력 생년월일과 태어난 시각으로 사주 네 기둥(입춘·12절기 기준)과 오행(목·화·토·금·수) 비율, 일간 10종 기질, 시주 12지지 한 줄 메시지를 재미로 살펴보는 무료 웹 도구. 입력한 정보는 브라우저 안에서만 계산합니다.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "웹 브라우저(HTML·CSS·JavaScript)",
+      "browserRequirements": "JavaScript 필요",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "author": {
+        "@type": "Organization",
+        "name": "후즈"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "후즈",
+        "url": "https://smartstore.naver.com/whozlife"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "육아한눈",
+        "url": "https://yukahannun.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "육아한눈",
+          "item": "https://yukahannun.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "아기 시주·오행 간단 보기",
+          "item": "https://yukahannun.com/saju.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "아기 시주·오행 보기는 어떤 건가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "태어난 양력 날짜와 시각으로 사주 네 기둥(년주·월주·일주·시주)과 오행(목·화·토·금·수)의 개수를 가볍게 살펴보는 재미용 도구입니다. 전통문화를 이해하는 참고용이며, 아이의 성격이나 미래를 단정하지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "연주(해)는 왜 1월 1일이 아니라 입춘에 바뀌나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "전통 사주에서는 해의 경계를 1월 1일이나 설날이 아니라 봄이 시작하는 절기인 입춘(立春)으로 봅니다. 예를 들어 2026년 입춘은 2월 4일 05:02이므로, 그 전에 태어났다면 2026년(병오)이 아니라 2025년(을사) 해로 계산합니다. 이 페이지는 태양의 겉보기 황경(황도 315°)을 계산하고 한국천문연구원 「24기 입기 시각」과 대조해 입춘 시각을 구합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "월주는 어떻게 정하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "한 달을 12절기(입춘·경칩·청명·입하·망종·소서·입추·백로·한로·입동·대설·소한)로 나누고, 태어난 순간이 속한 절기의 달(인월~축월)을 지지로 삼습니다. 천간은 해의 천간에 따라 정해지는 오호둔법(年上起月)으로 붙입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "태어난 시각을 모르면 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "‘태어난 시각을 몰라요’를 체크하면 시주를 빼고 년주·월주·일주 3기둥 6자로 보여드립니다. 오행 개수도 6자 기준으로 세며, 시주 한 줄 메시지는 나오지 않습니다. 다만 절입일(입춘 등)에 태어났다면 시각에 따라 해·달 기둥이 달라질 수 있어 정오 기준으로 계산하고 화면에 안내를 함께 표시합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "지역 보정(−32분)은 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "사주에서는 태어난 곳의 실제 태양 시각에 가깝게 맞추기 위해 표준시를 경도만큼 보정합니다. 우리나라 표준시는 동경 135° 기준이라 서울(동경 126.98°)은 약 32분, 전국 평균은 약 30분 시계보다 느립니다. 기본값은 서울 기준 −32분이며, 전국 평균(−30분)·보정 안 함·지역 모름 중에서 고를 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "조자시와 야자시는 무엇이 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "자정 무렵 자시(子時, 23:00~01:00)를 어느 날짜로 보느냐에 대한 두 가지 전통 이론입니다. 조자시는 보정 후 23시부터 다음날 자시로 보아 일주(일진)를 다음날로 넘기고(기본값), 야자시는 23시~24시를 ‘야자시’로 보아 그날 일주를 유지합니다. 기본 설정(서울 −32분 보정 + 조자시)에서는 시계 기준 약 23:32부터 다음날 자시로 계산합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "오행 개수는 어떻게 세나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "천간과 지지마다 오행을 하나씩 셉니다. 천간은 갑·을=목, 병·정=화, 무·기=토, 경·신=금, 임·계=수이고, 지지는 자·해=수, 인·묘=목, 사·오=화, 신·유=금, 진·술·축·미=토입니다. 시간을 알면 8자, 모르면 6자로 세며 지장간이나 가중치는 반영하지 않은 간단한 방식입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "절입 시각과 가까울 때는 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "절입 시각은 한국천문연구원 24기 입기 시각(분 단위 반올림)을 기준으로 합니다. 1950~2030년 972개 절기 시각 가운데 921개가 분 단위까지 같았고, 나머지 51개는 1분 차이였습니다. 태어난 시각이 절입 시각과 5분 이내로 가까우면 화면에 안내가 표시되니, 그때는 시간을 조금 더 정확히 확인해 보세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 정보는 어디로 가나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "생년월일과 시각은 사용자의 브라우저 안에서만 계산되며 서버로 전송되거나 저장되지 않습니다. 외부 API도 쓰지 않습니다. 페이지를 닫거나 새로고침하면 입력값은 남지 않습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#calc-top">본문으로 바로가기</a>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="./" aria-label="육아한눈 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M12 21c0-5 3.2-8.2 8-8.6-.2 4.8-3.4 8-8 8.6Z" fill="currentColor" opacity=".9"/><path d="M12 21c0-5-3.2-8.2-8-8.6.2 4.8 3.4 8 8 8.6Z" fill="currentColor" opacity=".55"/><path d="M12 21V9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-txt">육아한눈<small>후즈</small></span>
+    </a>
+    <nav class="head-nav" aria-label="주요 메뉴">
+      <a href="./">육아수당 계산기</a>
+      <a href="nursery.html">보육료</a>
+      <a href="leave.html">육아휴직</a>
+      <a href="tax.html">연말정산</a>
+      <a class="nav-wage" href="wage.html">최저임금</a>
+      <a href="medical.html">실손·의료</a>
+      <a href="holiday.html">공휴일</a>
+      <a href="guide.html">총정리</a>
+      <a href="prep.html">준비물</a>
+      <a class="nav-cta" href="https://smartstore.naver.com/whozlife/products/13957847639?utm_source=yukahannun&utm_medium=nav&utm_campaign=record" target="_blank" rel="noopener">육아 기록지</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ── 히어로 + 입력 ───────────────────────────────────── -->
+  <section class="hero" id="calc-top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">2026년 12월 21일 기준 · 전통문화 재미용</p>
+        <h1>아기 시주·오행,<br class="only-pc"> <span class="hl">재미로 가볍게</span> 보기</h1>
+        <p class="lede">양력 생년월일과 태어난 시각만 넣으면 <strong>사주 네 기둥(년주·월주·일주·시주)</strong>과 <strong>오행(목·화·토·금·수) 비율</strong>, <strong>일간 10종 기질</strong>, <strong>시주 한 줄 메시지</strong>를 브라우저 안에서 바로 계산해 드립니다.</p>
+        <p class="saju-badge" role="note">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.7"/><path d="M10 6v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="14" r="1.1" fill="currentColor"/></svg>
+          <span>전통문화·재미로 가볍게 보는 참고용입니다. 아이의 성격과 미래를 단정하지 않으며, 입력한 정보는 서버로 전송·저장되지 않습니다.</span>
+        </p>
+        <ul class="hero-points">
+          <li>
+            <span class="hp-i" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M5 10.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span><b>입춘·12절기 기준</b> 해와 달의 경계를 절입 시각으로 정확히</span>
+          </li>
+          <li>
+            <span class="hp-i" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M5 10.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span><b>서울 −32분 기본</b> 지역 보정과 조자시·야자시 선택</span>
+          </li>
+          <li>
+            <span class="hp-i" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M5 10.5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span><b>카드 이미지·텍스트</b> 결과를 그림이나 글로 저장·공유</span>
+          </li>
+        </ul>
+      </div>
+
+      <form class="calc-card" id="saju-form" novalidate>
+        <div class="field">
+          <label for="birth-date">양력 생년월일</label>
+          <input type="date" id="birth-date" name="birth-date" min="1950-01-01" max="2030-12-31" required>
+          <p class="help">1950년 1월 1일 ~ 2030년 12월 31일 사이의 양력 날짜입니다. (음력 날짜는 양력으로 바꿔 넣어 주세요.)</p>
+        </div>
+
+        <div class="field">
+          <label for="birth-hour">태어난 시각 <span class="opt">한국 표준시</span></label>
+          <div class="field-row saju-time-row">
+            <select id="birth-hour" name="birth-hour" aria-label="태어난 시"></select>
+            <select id="birth-minute" name="birth-minute" aria-label="태어난 분"></select>
+          </div>
+          <label class="saju-check" for="time-unknown">
+            <input class="chk" type="checkbox" id="time-unknown" name="time-unknown">
+            <span>태어난 시각을 몰라요 — 시주 없이 3기둥 6자로 보기</span>
+          </label>
+        </div>
+
+        <details class="more" id="saju-options">
+          <summary>지역 보정·자정 경계 설정 <span class="sum-val" id="saju-opt-summary">서울 −32분 · 조자시</span></summary>
+          <div class="field-row">
+            <div class="field">
+              <label for="saju-corr">지역(경도) 보정</label>
+              <select id="saju-corr" name="saju-corr">
+                <option value="seoul" selected>서울 기준 (−32분)</option>
+                <option value="general">전국 평균 (−30분)</option>
+                <option value="none">보정 안 함 (표준시 그대로)</option>
+                <option value="unknown">지역 모름 (전국 평균 −30분)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="saju-boundary">자정 경계 (조자시·야자시)</label>
+              <select id="saju-boundary" name="saju-boundary">
+                <option value="jo" selected>조자시 (기본)</option>
+                <option value="ya">야자시</option>
+              </select>
+            </div>
+          </div>
+          <p class="help">우리나라 표준시(동경 135°)보다 서울(동경 126.98°)은 약 32분, 전국 평균은 약 30분 느립니다. 기본 설정(서울 −32분 · 조자시)이면 시계 기준 <b>23:32</b>부터 다음날 자시(子時)로 계산합니다. <b>조자시</b>는 보정 후 23시부터 다음날 일주로 넘기고, <b>야자시</b>는 23~24시에 태어나면 그날 일주를 유지합니다.</p>
+        </details>
+
+        <p class="saju-error" id="saju-error" role="alert" hidden></p>
+
+        <div class="calc-actions">
+          <button type="submit" class="btn btn-primary" id="saju-submit">시주·오행 보기</button>
+          <button type="button" class="btn btn-ghost" id="saju-reset">입력 지우기</button>
+        </div>
+
+        <p class="privacy-note">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true"><path d="M6 10V8a6 6 0 1 1 12 0v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><rect x="4" y="10" width="16" height="11" rx="2.5" stroke="currentColor" stroke-width="1.7"/></svg>
+          입력한 생년월일·시각은 이 브라우저 안에서만 계산됩니다. 서버로 보내거나 저장하지 않습니다.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ── 결과 ────────────────────────────────────────────── -->
+  <section class="section saju-result" id="saju-result" hidden aria-live="polite">
+    <div class="wrap narrow">
+      <div class="saju-result-head">
+        <p class="eyebrow">재미로 보는 결과</p>
+        <h2 id="saju-result-title">결과</h2>
+        <p class="saju-result-sub" id="saju-result-sub"></p>
+      </div>
+
+      <div class="saju-pillars" id="saju-pillars"></div>
+
+      <div class="card saju-ohaeng-card">
+        <h3 class="card-h">오행 비율</h3>
+        <div class="ohaeng-list" id="saju-ohaeng"></div>
+        <p class="help ohaeng-summary" id="saju-ohaeng-summary"></p>
+      </div>
+
+      <div class="dash saju-cards">
+        <div class="saju-card" id="saju-day-card"></div>
+        <div class="saju-card saju-hour-card" id="saju-hour-card"></div>
+      </div>
+
+      <div class="saju-actions">
+        <button type="button" class="btn btn-primary" id="saju-share-image">카드 이미지 저장·공유</button>
+        <button type="button" class="btn btn-ghost" id="saju-share-text">결과 텍스트 복사</button>
+        <span class="action-note" id="saju-action-note" role="status" aria-live="polite"></span>
+      </div>
+
+      <details class="more saju-notes-box">
+        <summary>계산 기준 자세히 보기</summary>
+        <ul class="saju-notes" id="saju-notes"></ul>
+      </details>
+
+      <p class="fine">이 결과는 전통문화를 재미로 살펴보는 참고용입니다. 아이의 성격과 미래를 단정하지 않아요.</p>
+    </div>
+  </section>
+
+  <!-- ── 계산 방법 ───────────────────────────────────────── -->
+  <section class="section section-alt" id="how">
+    <div class="wrap narrow">
+      <h2>이렇게 계산해요</h2>
+      <p>사주에서 흔히 쓰는 규칙을 그대로 브라우저 자바스크립트로 옮겼습니다. 외부 API 없이 기기 안에서만 계산합니다.</p>
+      <ol class="saju-steps">
+        <li><b>연주(年柱) — 입춘 기준.</b> 해의 간지는 1월 1일이나 설날이 아니라 봄이 시작하는 절기 <b>입춘(立春)</b>에 바뀝니다. 태양의 겉보기 황경이 315°가 되는 순간을 VSOP87 지구 궤도식으로 계산해 1950~2030년 12절기 시각을 구하고, 한국천문연구원 「24기 입기 시각(1920~2100)」 972개와 전수 대조했습니다(921개 분 단위 일치, 나머지 51개는 1분 차이).</li>
+        <li><b>월주(月柱) — 12절기와 오호둔법.</b> 입춘·경칩·청명·입하·망종·소서·입추·백로·한로·입동·대설·소한 열두 절입 시각으로 달을 나누고(인월~축월), 해의 천간에 따라 첫 달 천간을 정하는 오호둔법(年上起月)으로 천간을 붙입니다.</li>
+        <li><b>일주(日柱) — 60갑자 일진.</b> 2000년 1월 1일이 戊午(무오)일임을 기준으로, 율리우스일(JDN)의 차이를 60으로 나눈 나머지로 일진을 구합니다.</li>
+        <li><b>시주(時柱) — 보정 시각과 오서둔법.</b> 지역 경도만큼 보정한 시각으로 두 시간 단위의 시진(자~해시)을 정하고, 일간에 따라 자시의 천간을 정하는 오서둔법(日上起時)으로 천간을 붙입니다. 자정 경계는 조자시(기본)와 야자시 중에서 고릅니다.</li>
+        <li><b>오행(五行) — 8자 또는 6자 개수.</b> 천간과 지지 각각에 오행을 하나씩 매겨 목·화·토·금·수의 개수와 비율을 셉니다. 지장간이나 가중치를 더한 방식은 쓰지 않은 간단한 계산입니다.</li>
+      </ol>
+      <div class="card notice">
+        <h3>이 도구가 하지 않는 것</h3>
+        <p>운세·적성·건강·진로를 예측하거나 점수를 매기지 않습니다. 유료 사주·운세 링크나 광고, 제휴 링크도 넣지 않았습니다. 결과 문구는 아이의 기질을 따뜻하게 비유해 보는 재미용 표현입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 시진 표 ─────────────────────────────────────────── -->
+  <section class="section" id="sijin">
+    <div class="wrap narrow">
+      <h2>태어난 시각별 시진(時辰) 한눈에 보기</h2>
+      <p>하루를 두 시간씩 열둘로 나눈 시진입니다. 아래 시계 기준 범위는 <b>서울 −32분 보정 + 조자시(기본)</b>를 적용한 한국 표준시 기준이며, 보정 옵션을 바꾸면 경계가 2분씩 달라집니다.</p>
+      <div class="table-wrap">
+        <table class="plain plain-bordered sched-static saju-sijin-table">
+          <thead>
+            <tr><th>시진</th><th>시계 기준 (서울 −32분)</th><th>재미로 보는 한 줄</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>자시 子時</td><td>23:32 ~ 01:31</td><td>고요한 밤의 기운 — 혼자 생각을 가다듬는 시간이 많은 차분한 아이</td></tr>
+            <tr><td>축시 丑時</td><td>01:32 ~ 03:31</td><td>깊은 밤을 지나며 단단해진 기운 — 느려도 끝까지 해내는 끈기의 아이</td></tr>
+            <tr><td>인시 寅時</td><td>03:32 ~ 05:31</td><td>동이 트는 기운 — 호기심이 먼저 발을 움직이는 용감한 아이</td></tr>
+            <tr><td>묘시 卯時</td><td>05:32 ~ 07:31</td><td>아침이 열리는 기운 — 웃음이 먼저 번지는 사교적인 아이</td></tr>
+            <tr><td>진시 辰時</td><td>07:32 ~ 09:31</td><td>하루가 시작되는 기운 — 하고 싶은 일이 많은 씩씩한 아이</td></tr>
+            <tr><td>사시 巳時</td><td>09:32 ~ 11:31</td><td>해가 높아지는 기운 — 표현이 풍부하고 에너지가 넘치는 아이</td></tr>
+            <tr><td>오시 午時</td><td>11:32 ~ 13:31</td><td>한낮의 기운 — 밝고 활기차게 주변을 끌어당기는 아이</td></tr>
+            <tr><td>미시 未時</td><td>13:32 ~ 15:31</td><td>오후의 여유 — 살갑고 잘 챙겨 주는 다정한 아이</td></tr>
+            <tr><td>신시 申時</td><td>15:32 ~ 17:31</td><td>활기 도는 기운 — 질문과 궁리가 많은 재치있는 아이</td></tr>
+            <tr><td>유시 酉時</td><td>17:32 ~ 19:31</td><td>해 질 녘의 기운 — 감각이 예쁘고 정리 정돈을 좋아하는 아이</td></tr>
+            <tr><td>술시 戌時</td><td>19:32 ~ 21:31</td><td>저녁의 기운 — 책임감과 의리가 있는 든든한 아이</td></tr>
+            <tr><td>해시 亥時</td><td>21:32 ~ 23:31</td><td>깊어 가는 밤의 기운 — 상상력이 커서 늘 자기만의 세계를 가진 아이</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">자시는 보정 시각 23시부터 새벽 1시까지입니다. 기본 조자시 설정에서는 시계 23:32부터 다음날 일주(일진)로 넘어가고, 야자시 설정에서는 시계 23:32~24:00 사이에 태어나면 그날 일주를 유지합니다.</p>
+    </div>
+  </section>
+
+  <!-- ── 자주 묻는 질문 · 출처 ───────────────────────────── -->
+  <section class="section section-alt" id="faq">
+    <div class="wrap narrow">
+      <h2>자주 묻는 질문</h2>
+
+      <details class="faq">
+        <summary>아기 시주·오행 보기는 어떤 건가요?</summary>
+        <p>태어난 양력 날짜와 시각으로 사주 네 기둥(년주·월주·일주·시주)과 오행(목·화·토·금·수)의 개수를 가볍게 살펴보는 재미용 도구입니다. 전통문화를 이해하는 참고용이며, 아이의 성격이나 미래를 단정하지 않습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>연주(해)는 왜 1월 1일이 아니라 입춘에 바뀌나요?</summary>
+        <p>전통 사주에서는 해의 경계를 1월 1일이나 설날이 아니라 봄이 시작하는 절기인 <b>입춘(立春)</b>으로 봅니다. 예를 들어 2026년 입춘은 2월 4일 05:02이므로, 그 전에 태어났다면 2026년(병오)이 아니라 2025년(을사) 해로 계산합니다. 이 페이지는 태양의 겉보기 황경(황도 315°)을 계산하고 한국천문연구원 「24기 입기 시각」과 대조해 입춘 시각을 구합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>월주는 어떻게 정하나요?</summary>
+        <p>한 달을 12절기(입춘·경칩·청명·입하·망종·소서·입추·백로·한로·입동·대설·소한)로 나누고, 태어난 순간이 속한 절기의 달(인월~축월)을 지지로 삼습니다. 천간은 해의 천간에 따라 정해지는 <b>오호둔법(年上起月)</b>으로 붙입니다.</p>
+      </details>
+      <details class="faq">
+        <summary>태어난 시각을 모르면 어떻게 되나요?</summary>
+        <p>‘태어난 시각을 몰라요’를 체크하면 시주를 빼고 년주·월주·일주 <b>3기둥 6자</b>로 보여드립니다. 오행 개수도 6자 기준으로 세며, 시주 한 줄 메시지는 나오지 않습니다. 다만 절입일(입춘 등)에 태어났다면 시각에 따라 해·달 기둥이 달라질 수 있어 정오 기준으로 계산하고 화면에 안내를 함께 표시합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>지역 보정(−32분)은 무엇인가요?</summary>
+        <p>사주에서는 태어난 곳의 실제 태양 시각에 가깝게 맞추기 위해 표준시를 경도만큼 보정합니다. 우리나라 표준시는 동경 135° 기준이라 서울(동경 126.98°)은 약 32분, 전국 평균은 약 30분 시계보다 느립니다. 기본값은 서울 기준 −32분이며, 전국 평균(−30분)·보정 안 함·지역 모름 중에서 고를 수 있습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>조자시와 야자시는 무엇이 다른가요?</summary>
+        <p>자정 무렵 자시(子時, 23:00~01:00)를 어느 날짜로 보느냐에 대한 두 가지 전통 이론입니다. <b>조자시</b>는 보정 후 23시부터 다음날 자시로 보아 일주(일진)를 다음날로 넘기고(기본값), <b>야자시</b>는 23시~24시를 ‘야자시’로 보아 그날 일주를 유지합니다. 기본 설정(서울 −32분 보정 + 조자시)에서는 시계 기준 약 23:32부터 다음날 자시로 계산합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>오행 개수는 어떻게 세나요?</summary>
+        <p>천간과 지지마다 오행을 하나씩 셉니다. 천간은 갑·을=목, 병·정=화, 무·기=토, 경·신=금, 임·계=수이고, 지지는 자·해=수, 인·묘=목, 사·오=화, 신·유=금, 진·술·축·미=토입니다. 시간을 알면 8자, 모르면 6자로 세며 지장간이나 가중치는 반영하지 않은 간단한 방식입니다.</p>
+      </details>
+      <details class="faq">
+        <summary>절입 시각과 가까울 때는 어떻게 되나요?</summary>
+        <p>절입 시각은 한국천문연구원 24기 입기 시각(분 단위 반올림)을 기준으로 합니다. 1950~2030년 972개 절기 시각 가운데 921개가 분 단위까지 같았고, 나머지 51개는 1분 차이였습니다. 태어난 시각이 절입 시각과 5분 이내로 가까우면 화면에 안내가 표시되니, 그때는 시간을 조금 더 정확히 확인해 보세요.</p>
+      </details>
+      <details class="faq">
+        <summary>입력한 정보는 어디로 가나요?</summary>
+        <p>생년월일과 시각은 사용자의 브라우저 안에서만 계산되며 서버로 전송되거나 저장되지 않습니다. 외부 API도 쓰지 않습니다. 페이지를 닫거나 새로고침하면 입력값은 남지 않습니다.</p>
+      </details>
+
+      <h2 id="sources">출처</h2>
+      <ul class="src-list">
+        <li><a href="https://astro.kasi.re.kr/life/post/calendarData?year=2026" target="_blank" rel="noopener nofollow">한국천문연구원 천문우주정보 · 2026년 달력자료(24절기 날짜·시각)</a></li>
+        <li><a href="https://astro.kasi.re.kr/kor/almanac/solarTerms/download" target="_blank" rel="noopener nofollow">한국천문연구원 · 24기 입기 시각(1920~2100) 자료(2026년 12월 17일 판) — 1950~2030년 12절기 972개 대조</a></li>
+        <li><a href="https://ftp.imcce.fr/pub/ephem/planets/vsop87/" target="_blank" rel="noopener nofollow">IMCCE · VSOP87 행성 이론(지구 황경·거리 계수, VSOP87D.ear)</a></li>
+        <li><a href="https://astro.kasi.re.kr/" target="_blank" rel="noopener nofollow">한국천문연구원 천문우주지식정보</a></li>
+      </ul>
+      <p class="fine">이 페이지는 2026년 12월 21일 기준으로 정리한 전통문화 재미용 도구입니다. 절기 시각은 분 단위 반올림으로 한국천문연구원 발표값과 1분 안팎 차이가 날 수 있고, 유파에 따라 자정 경계·월주 계산법이 다를 수 있습니다. 아이의 성격과 미래를 단정하지 않으며, 의료·교육·진로에 관한 판단은 전문가와 상담해 주세요.</p>
+
+      <div class="cta-box">
+        <p><b>우리 아기 개월수도 함께 챙기기</b><br>생년월일을 넣으면 지금 월령과 다음 접종·검진 일정, 이번 달 육아수당이 나옵니다. 출산 전이라면 준비물 체크리스트와 함께 보세요.</p>
+        <a class="btn btn-primary" href="./">육아 월령 계산기 열기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 함께 보면 좋은 도구 ──────────────────────────────── -->
+  <section class="section" id="tools">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>함께 보면 좋은 도구</h2>
+        <p>아이 개월수와 준비물, 장비 선택 가이드를 한 페이지에서 이어서 확인하세요. 모두 무료이고 입력한 값은 서버로 보내지 않습니다.</p>
+      </div>
+      <div class="tool-grid">
+        <a class="tool-card" href="./">
+          <span class="tool-tag">1호 · 월령</span>
+          <b>아기 월령·예방접종·검진·육아수당 계산기</b>
+          <small>생년월일 하나로 이번 달 부모급여·아동수당과 다음 접종·검진 날짜를 함께 확인합니다.</small>
+          <span class="tool-go">계산기 열기 →</span>
+        </a>
+        <a class="tool-card" href="prep.html">
+          <span class="tool-tag">준비물 · 125개</span>
+          <b>출산·산후조리원 준비물 체크리스트</b>
+          <small>출산 가방부터 분유·모유수유, 6개월 초기 이유식, 12개월 유아식까지 단계별로 체크합니다.</small>
+          <span class="tool-go">체크리스트 열기 →</span>
+        </a>
+        <a class="tool-card" href="gear.html">
+          <span class="tool-tag">장비 가이드</span>
+          <b>카시트·유모차 종류별 선택 가이드</b>
+          <small>질문 3개로 우리 아이·우리 집 동선에 맞는 카시트·유모차 타입을 골라 보세요.</small>
+          <span class="tool-go">가이드 보기 →</span>
+        </a>
+        <a class="tool-card" href="month/index.html">
+          <span class="tool-tag">월령별</span>
+          <b>0~24개월 월령별 가이드 25편</b>
+          <small>그 달의 평균 키·몸무게와 백분위 계산, 예방접종·검진, 육아수당 체크리스트를 한 페이지에 모았습니다.</small>
+          <span class="tool-go">가이드 열기 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <p class="foot-logo">육아한눈</p>
+      <p class="foot-desc">아기 월령·접종·검진·육아수당을 한 화면에.<br>운영 <a href="https://smartstore.naver.com/whozlife?utm_source=yukahannun&utm_medium=footer" target="_blank" rel="noopener">후즈</a></p>
+    </div>
+    <div class="foot-links">
+      <a href="gear.html">카시트·유모차 선택 가이드</a>
+      <a href="prep.html">출산·조리원 준비물 체크리스트</a>
+      <a href="month/index.html">월령별 가이드 (0~24개월)</a>
+      <a href="./">육아수당·접종 계산기</a>
+      <a href="nursery.html">어린이집 보육료 계산기</a>
+      <a href="leave.html">육아휴직급여 계산기</a>
+      <a href="tax.html">2026 연말정산 계산기</a>
+      <a href="medical.html">실손보험·의료비 계산기</a>
+      <a href="holiday.html">2027 공휴일·연차 계산기</a>
+      <a href="aimaji.html">2027 아이맞이지원금 계산기</a>
+      <a href="wage.html">2027 최저임금·실수령액 계산기</a>
+      <a href="guide.html">2026 육아수당·접종 총정리</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="mailto:whosdamen@gmail.com">문의 whosdamen@gmail.com</a>
+    </div>
+    <div class="foot-biz">
+      <p>상호 후즈 · 사업자등록번호 874-28-01670</p>
+      <p>통신판매업 신고: 간이과세자로 면제 · 이메일 whosdamen@gmail.com</p>
+      <p class="copy">© 2026 후즈. 이 사이트의 정보·계산 결과는 참고용입니다.</p>
+    </div>
+  </div>
+</footer>
+
+<noscript><p style="padding:16px;text-align:center">시주·오행 계산은 자바스크립트가 켜져 있어야 동작합니다. 계산 방법과 시진 표는 아래에서 그대로 볼 수 있습니다.</p></noscript>
+<script src="saju.js" defer></script>
+</body>
+</html>

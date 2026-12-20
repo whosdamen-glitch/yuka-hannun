@@ -1,0 +1,139 @@
+/* ============================================================
+   육아한눈 — 아기 시주·오행 간단 보기 (saju.html) 전용 스타일
+   style.css의 색·글꼴 변수를 그대로 쓰고, saju- 접두사로만 추가합니다.
+   ============================================================ */
+
+/* ── 안내 배지 ─────────────────────────────────────────── */
+.saju-badge{
+  margin:0 0 14px;display:flex;gap:9px;align-items:flex-start;
+  background:var(--gold-soft);border:1px solid #EBDCB6;border-radius:var(--r-md);
+  padding:11px 13px;font-size:13px;line-height:1.65;color:#5C512F;
+  max-width:44em;
+}
+.saju-badge svg{flex:none;margin-top:2px;color:#A9822F}
+.saju-badge b{color:#57481B}
+
+/* ── 입력 폼 ───────────────────────────────────────────── */
+.saju-time-row{grid-template-columns:1fr 1fr;max-width:300px}
+.saju-check{
+  display:flex;gap:8px;align-items:center;margin-top:2px;
+  font-size:13.5px;font-weight:600;color:var(--ink-soft);cursor:pointer;user-select:none;
+}
+/* .field input 규칙(넓이 100%·min-height 50px)을 덮어써서 체크박스를 22px로 되돌립니다 */
+.field .saju-check input.chk{
+  width:22px;height:22px;min-height:0;padding:0;margin:0;flex:none;border-radius:7px;
+  background:#fff;font-size:inherit;
+}
+.field .saju-check input.chk:checked{background:var(--sage);border-color:var(--sage)}
+.field .saju-check input.chk:focus-visible{outline:2px solid var(--sage-mid);outline-offset:2px}
+.saju-check span{min-width:0;line-height:1.45}
+.field select:disabled{opacity:.5;background:#F4F1EA}
+.saju-error{
+  margin:0;padding:10px 12px;border-radius:var(--r-sm);
+  background:var(--peach-soft);border:1px solid #F2D6C6;color:#9A4524;
+  font-size:13.5px;font-weight:700;line-height:1.5;
+}
+.saju-error[hidden]{display:none}
+
+/* ── 결과 ──────────────────────────────────────────────── */
+.saju-result{background:var(--bg-alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.saju-result[hidden]{display:none}
+.saju-result-head h2{margin:0 0 4px;font-size:clamp(22px,3.6vw,30px)}
+.saju-result-sub{margin:0 0 16px;font-size:13.5px;color:var(--ink-soft);line-height:1.6}
+
+.saju-pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 14px}
+@media (max-width:560px){ .saju-pillars{grid-template-columns:repeat(2,1fr)} }
+.pillar{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);
+  padding:14px 8px 12px;text-align:center;box-shadow:var(--shadow-sm);
+  display:grid;gap:2px;justify-items:center;min-width:0;
+}
+.pillar.is-day{border-color:#9CCBB4;background:linear-gradient(180deg,#F2F8F4,#EAF3ED)}
+.pillar.is-unknown{border-style:dashed;border-color:var(--line-strong);background:#FCFAF5;box-shadow:none}
+.pillar-label{font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--ink-soft)}
+.pillar-han{
+  display:flex;justify-content:center;gap:8px;margin:6px 0 0;
+  font-size:clamp(30px,7.4vw,38px);font-weight:850;line-height:1.15;letter-spacing:0;
+}
+.pillar-han .st{color:var(--ink)}
+.pillar-han .br{color:var(--sage-deep)}
+.pillar.is-unknown .pillar-han{color:#C9C2B3}
+.pillar-ko{font-size:13.5px;font-weight:800;color:var(--ink-soft);letter-spacing:.02em}
+.pillar.is-unknown .pillar-ko{font-weight:600;color:var(--ink-dim)}
+.pillar-el{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:6px}
+.el-dot{
+  display:inline-block;font-size:11px;font-weight:700;border-radius:999px;
+  padding:2px 7px;background:var(--bg-alt);color:var(--ink-soft);white-space:nowrap;
+}
+.el-dot.el-wood{background:#E3F0E6;color:#2F6B43}
+.el-dot.el-fire{background:#FBEAE2;color:#A94F2D}
+.el-dot.el-earth{background:#F6EEDB;color:#87661F}
+.el-dot.el-metal{background:#ECEEF1;color:#5D636D}
+.el-dot.el-water{background:#E5EEF6;color:#38658D}
+
+.saju-ohaeng-card{margin-bottom:14px}
+.ohaeng-list{display:grid;gap:9px;margin:2px 0 10px}
+.ohaeng-row{display:grid;grid-template-columns:58px minmax(0,1fr) 78px;align-items:center;gap:10px}
+.ohaeng-name{font-size:14px;font-weight:800;color:var(--ink);white-space:nowrap}
+.ohaeng-name small{margin-left:3px;font-size:11.5px;font-weight:600;color:var(--ink-dim)}
+.ohaeng-track{height:12px;border-radius:99px;background:var(--bg-alt);overflow:hidden}
+.ohaeng-fill{height:100%;border-radius:99px;transition:width .45s ease;min-width:0}
+.ohaeng-fill.el-bg-wood{background:#4F8F5F}
+.ohaeng-fill.el-bg-fire{background:#D06A45}
+.ohaeng-fill.el-bg-earth{background:#C29A45}
+.ohaeng-fill.el-bg-metal{background:#8B8F98}
+.ohaeng-fill.el-bg-water{background:#4C7FA6}
+.ohaeng-num{font-size:12.5px;font-weight:600;color:var(--ink-soft);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ohaeng-summary{margin:0;font-size:13px;color:var(--ink-soft)}
+
+.saju-cards{margin-bottom:2px}
+.saju-card{
+  background:linear-gradient(180deg,#F2F8F4,#EAF3ED);border:1px solid #CFE3D6;
+  border-radius:var(--r-lg);padding:clamp(16px,3vw,22px);box-shadow:var(--shadow-sm);
+  display:grid;gap:8px;align-content:start;min-width:0;
+}
+.saju-card.saju-hour-card{background:#fff;border-color:var(--line)}
+.saju-card-tag{
+  justify-self:start;display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;
+  color:var(--sage-deep);background:#fff;border:1px solid #CFE3D6;border-radius:999px;padding:3px 9px;
+}
+.saju-hour-card .saju-card-tag{color:var(--ink-soft);border-color:var(--line-strong)}
+.saju-card h3.saju-card-title{
+  margin:0;font-size:clamp(19px,3vw,23px);font-weight:850;letter-spacing:-.03em;
+  color:var(--ink);line-height:1.35;
+}
+.saju-kw{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.saju-kw li{
+  font-size:12px;font-weight:700;color:var(--sage-deep);background:#fff;
+  border:1px solid #CFE3D6;border-radius:999px;padding:3px 10px;
+}
+.saju-card-desc{margin:0;font-size:14.5px;color:var(--ink-soft);line-height:1.75}
+.saju-card-fine{margin:2px 0 0;font-size:12px;color:var(--ink-dim);line-height:1.55}
+
+.saju-actions{margin:14px 0 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.saju-actions .btn{min-height:44px;padding:10px 16px;font-size:14px;border-radius:999px;flex:0 1 auto}
+.saju-actions .action-note{font-size:12.5px}
+
+.saju-notes-box{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px}
+.saju-notes-box[open]{padding-bottom:14px}
+.saju-notes{margin:10px 0 0;padding-left:18px;display:grid;gap:6px}
+.saju-notes li{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+
+/* ── 계산 방법 ─────────────────────────────────────────── */
+.saju-steps{margin:0 0 18px;padding-left:20px;display:grid;gap:10px}
+.saju-steps li{font-size:14.5px;color:var(--ink-soft);line-height:1.75}
+.saju-steps li b{color:var(--ink);font-weight:750}
+
+/* ── 시진 표 ───────────────────────────────────────────── */
+.saju-sijin-table td:first-child{font-weight:800;white-space:nowrap}
+.saju-sijin-table td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:650;color:var(--sage-deep)}
+.saju-sijin-table td:nth-child(3){color:var(--ink-soft)}
+@media (max-width:600px){
+  .saju-sijin-table td:nth-child(2){white-space:normal}
+}
+
+/* ── 인쇄 ──────────────────────────────────────────────── */
+@media print{
+  .saju-actions,.saju-notes-box{display:none !important}
+  .saju-card,.pillar{box-shadow:none;break-inside:avoid}
+}
