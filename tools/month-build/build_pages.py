@@ -462,11 +462,11 @@ FOOT_TMPL = """
       <a href="../holiday.html">2027 공휴일·연차 계산기</a>
       <a href="../wage.html">2027 최저임금·실수령액 계산기</a>
       <a href="../privacy.html">개인정보처리방침</a>
-      <a href="mailto:whosdamen@gmail.com">문의 whosdamen@gmail.com</a>
+      <a href="mailto:whozstudio.kr@gmail.com">문의 whozstudio.kr@gmail.com</a>
     </div>
     <div class="foot-biz">
       <p>상호 후즈 · 사업자등록번호 874-28-01670</p>
-      <p>통신판매업 신고: 간이과세자로 면제 · 이메일 whosdamen@gmail.com</p>
+      <p>통신판매업 신고: 간이과세자로 면제 · 이메일 whozstudio.kr@gmail.com</p>
       <p class="copy">© 2026 후즈. 성장도표·접종·수당 안내는 참고용이며, 진단과 판단은 의료진·기관 안내를 따르세요.</p>
     </div>
   </div>
