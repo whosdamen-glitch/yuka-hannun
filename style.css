@@ -381,8 +381,8 @@ h2{
   .sched .v-range{display:inline;font-size:11.5px;margin-left:4px}
   .sched td:nth-child(2) .v-range{display:block;margin-left:0}
   .sched tr.is-now{border-color:var(--sage-mid);background:var(--sage-soft)}
-  .row-empty{display:block}
-  .row-empty td{text-align:center;padding:24px 10px;display:block}
+  .sched tr.row-empty{display:block}
+  .sched tr.row-empty td{display:block;text-align:center;padding:24px 10px}
 }
 
 /* ── 육아수당 상세 ────────────────────────────────────── */
@@ -1416,7 +1416,8 @@ h2{
 .gear-table td:first-child{font-weight:750;color:var(--ink);white-space:nowrap}
 .gear-table td:first-child small{display:block;font-weight:500;color:var(--ink-dim);font-size:11px;white-space:normal}
 @media (max-width:600px){
-  .gear-table td:first-child{white-space:normal}
+  .gear-table{min-width:840px}
+  .gear-table td:first-child{white-space:nowrap}
 }
 @media print{
   .gear-quiz .tabs,.gear-reset{display:none !important}
