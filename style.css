@@ -1209,6 +1209,28 @@ h2{
   .ns-card{grid-template-rows:auto;padding:13px 14px}
 }
 
+/* 토스 앱 미니앱 크로스링크 (계산 결과 아래 컴팩트 카드) — 2026-12-28 추가 */
+.app-link{
+  display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:13px 16px;
+  background:linear-gradient(180deg,#F2F8F4,#EAF3ED);border:1px solid #CFE3D6;
+  border-radius:var(--r-md);text-decoration:none;color:var(--ink);
+  transition:border-color .15s, box-shadow .15s, transform .12s;
+}
+.app-link:hover,.app-link:focus-visible{border-color:var(--sage-mid);box-shadow:var(--shadow-sm);transform:translateY(-1px)}
+.app-link-badge{
+  flex:none;font-size:11px;font-weight:850;letter-spacing:.04em;color:#fff;
+  background:#1B64DA;border-radius:999px;padding:4px 10px;white-space:nowrap;
+}
+.app-link-body{flex:1 1 auto;min-width:0;display:grid;gap:2px}
+.app-link-body b{font-size:14.5px;font-weight:800;letter-spacing:-.02em;line-height:1.42;color:var(--ink);word-break:keep-all}
+.app-link-body small{font-size:12.5px;color:var(--ink-soft);line-height:1.5}
+.app-link-go{flex:none;font-size:12.5px;font-weight:800;color:var(--sage-deep);white-space:nowrap}
+@media (max-width:520px){
+  .app-link{gap:10px;padding:12px 13px;flex-wrap:wrap}
+  .app-link-go{display:none}
+}
+@media print{ .app-link{display:none !important} }
+
 /* 공유 버튼 · 안내 토스트 */
 .share-toast{
   position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);
